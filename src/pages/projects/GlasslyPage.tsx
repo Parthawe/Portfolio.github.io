@@ -20,8 +20,8 @@ const base = '/Assets/Projects/Glassly'
 const sections = [
   { id: 'cs-summary', label: 'Overview' },
   { id: 'glassly-product', label: 'Product story' },
-  { id: 'glassly-hardware', label: 'App, widget and hardware' },
-  { id: 'glassly-demo', label: 'Try the demo' },
+  { id: 'glassly-hardware', label: 'Website' },
+  { id: 'glassly-demo', label: 'Demo and setup' },
   { id: 'glassly-brand', label: 'Brand system' },
   { id: 'glassly-interaction', label: 'Interaction rules' },
   { id: 'glassly-delivery', label: 'Delivery' },
@@ -51,15 +51,14 @@ export default function GlasslyPage() {
         visualSummary="Miniapps on your phone. Useful information in view on your glasses."
         liveUrl="https://glassly.ai" liveLabel="Glassly website" showHeaderSummary={false} />
       <ProjectQuickSummary slug="glassly" title="Project overview" viewMode={viewMode} onViewModeChange={setViewMode} variant="open" proofLimit={0} />
-      <div className="wrap glassly-case-actions">
-        <Link className="glass-action" to="/glassly/onboarding">Explore the Glassly onboarding study ↗</Link>
-        <Link className="glass-action" to="/glassly/onboarding#pairing-recovery">Try the pairing recovery ↗</Link>
+      <div className="wrap glassly-case-actions glassly-review-actions">
+        <Link className="glass-action" to="/glassly/onboarding">Try the setup flow ↗</Link>
         <a className="glass-action" href={`${base}/homepage-supplied.webp`} target="_blank" rel="noopener noreferrer">Open the full homepage ↗</a>
       </div>
       <CsExpandPreview expanded={viewMode==='full'} onExpand={()=>setViewMode('full')} cta="Read the full case study" previewImage={`${base}/homepage-hero.webp`} sectionIds={sections.map(section=>section.id)}>
         <section id="glassly-product" className="glassly-case-section"><div className="wrap">
           <h2>Start with the phone, then explain the glasses</h2>
-          <div className="glassly-case-intro"><p>The homepage puts “Download the app” and “Explore the demo” beside the explanation of phone-based miniapps. It then shows the Store, a home-screen widget, the relationship between the app and accessories, and the hardware catalog.</p><p>I wanted people to understand what they could do on their phone before choosing glasses. The Store and Android widget sections give that path concrete interfaces, while manufacturer names keep the hardware identities clear.</p></div>
+          <div className="glassly-case-intro"><p>Glassly runs miniapps on your phone and connects them to compatible glasses. I put the phone experience first so visitors could understand the app before choosing hardware.</p><p>The website follows that path through the Store, a home-screen widget, supported devices and the developer SDK.</p></div>
           <details className="service-source-details">
             <summary>Inspect the full Glassly homepage</summary>
             <p className="glassly-case-note">Scroll through the complete capture. Use the arrow keys or Page Down when the image viewport is focused.</p>
@@ -70,26 +69,28 @@ export default function GlasslyPage() {
           </details>
         </div></section>
         <section id="glassly-hardware" className="glassly-case-section"><div className="wrap">
-          <h2>Connect discovery, everyday access and hardware</h2>
-          <p className="glassly-case-intro">The selected homepage moves from finding a miniapp to keeping it available on the home screen. The ecosystem section explains where the app runs and how glasses and accessories connect. The developer path follows that product explanation.</p>
+          <h2>Explore the website</h2>
+          <p className="glassly-case-intro">Choose a section to see the design. Open any image for a closer look.</p>
           <div className="glassly-homepage-explorer">
           <CsScreenExplorer format="landscape" label="Inspect sections of the selected Glassly homepage" screens={[
-            {title:'Miniapp Store',label:'Browse, install and use',src:`${base}/homepage-store.webp`,alt:'Selected Glassly homepage Store section with an iPhone miniapp preview and Browse, Install and Use steps',caption:'Selected homepage section. The Store preview is labelled illustrative.',decision:{question:'What can someone do before connecting glasses?',choice:'Explain miniapp discovery through Browse, Install and Use.',evidence:'The section places the phone-first explanation beside an iPhone Store preview.'}},
-            {title:'Home-screen widget',label:'Keep miniapps in reach',src:`${base}/homepage-widget.webp`,alt:'Selected Glassly homepage Android widget showing glasses connection, battery and running miniapps beside Open, Widget, Pin and Launch steps',caption:'Selected homepage section.',decision:{question:'How does someone get back to a running miniapp?',choice:'Show the widget and pinned-app path on the home screen.',evidence:'The Android example pairs the widget with Open, Widget, Pin and Launch steps.',limit:'This capture presents the interaction. Live widget behavior has not been retested.'}},
-            {title:'Ecosystem',label:'App and connected hardware',src:`${base}/homepage-ecosystem.webp`,alt:'Selected Glassly ecosystem section connecting miniapps, the Glassly App and glasses and accessories',caption:'Selected homepage section.',decision:{question:'Which part runs the miniapp?',choice:'Place the Glassly App between miniapps and connected hardware.',evidence:'The diagram names Miniapps, Glassly App, and Glasses & accessories.'}},
-            {title:'Hardware',label:'Devices and manufacturers',src:`${base}/homepage-hardware.webp`,alt:'Selected Glassly hardware catalog with Even Realities, Mentra, RayNeo, MemoMind and Nimo names and separate hardware category tabs',caption:'Selected homepage section. Product listings reflect the capture.',decision:{question:'Which hardware belongs to which maker?',choice:'Keep manufacturer names beside device names and separate catalog categories.',evidence:'The catalog distinguishes Smart glasses, Accessories and Coming soon.',limit:'The capture does not verify current availability or compatibility.'}},
-            {title:'Developer SDK',label:'Quickstart and example',src:`${base}/homepage-developer.webp`,alt:'Selected Glassly developer section with Start building, Quickstart, Install CLI, Publish and Update controls beside a miniapp code example',caption:'Selected homepage section.',decision:{question:'What can a developer do after understanding the platform?',choice:'Show a quickstart and example miniapp beside the developer action.',evidence:'The section includes setup commands and a registerMiniapp example.',limit:'The displayed commands are source imagery. This case study has not run the SDK.'}},
+            {title:'Miniapp Store',label:'Browse, install and use',src:`${base}/homepage-store.webp`,alt:'Selected Glassly homepage Store section with an iPhone miniapp preview and Browse, Install and Use steps',caption:'Browse, install and use miniapps on a phone. The Store preview is illustrative.'},
+            {title:'Home-screen widget',label:'Keep miniapps in reach',src:`${base}/homepage-widget.webp`,alt:'Selected Glassly homepage Android widget showing glasses connection, battery and running miniapps beside Open, Widget, Pin and Launch steps',caption:'Keep the glasses connection and running miniapps within reach. Widget behavior is shown in the capture.'},
+            {title:'Ecosystem',label:'App and connected hardware',src:`${base}/homepage-ecosystem.webp`,alt:'Selected Glassly ecosystem section connecting miniapps, the Glassly App and glasses and accessories',caption:'Miniapps run in the Glassly App; connected glasses display their output.'},
+            {title:'Hardware',label:'Devices and manufacturers',src:`${base}/homepage-hardware.webp`,alt:'Selected Glassly hardware catalog with Even Realities, Mentra, RayNeo, MemoMind and Nimo names and separate hardware category tabs',caption:'Device names stay beside their manufacturers. Availability and compatibility reflect the capture.'},
+            {title:'Developer SDK',label:'Quickstart and example',src:`${base}/homepage-developer.webp`,alt:'Selected Glassly developer section with Start building, Quickstart, Install CLI, Publish and Update controls beside a miniapp code example',caption:'A quickstart and code example give developers a way in. SDK commands have not been tested here.'},
           ]} />
           </div>
         </div></section>
         <section id="glassly-demo" className="glassly-case-section"><div className="wrap">
           <h2>Show the phone and glasses together</h2>
-          <p className="glassly-case-intro">Choose Home, Captions, Navigation, Notifications, Assist or Terminal. This earlier website demonstration changes the phone interface and glasses output together. Manual selection pauses playback, and the larger mirror keeps the selected scene.</p>
+          <p className="glassly-case-intro">Switch scenes to see the phone and glasses change together in the earlier website demo.</p>
           <GlasslyDemo />
+          <p className="glassly-case-note">For the first-use experience, try phone-only setup or recover from a simulated pairing failure.</p>
+          <div className="glassly-case-actions"><Link className="glass-action" to="/glassly/onboarding#pairing-recovery">Try the pairing recovery ↗</Link></div>
         </div></section>
         <section id="glassly-brand" className="glassly-case-section"><div className="wrap">
-          <h2>Carry the brand rules into the product story</h2>
-          <p className="glassly-case-intro">The earlier brand guide records the palette, typography, hardware attribution and illustrative-content rules. The selected homepage carries the cobalt actions into a lighter grid, outlined glasses and device presentations. The guide remains an earlier project artifact.</p>
+          <h2>The brand behind the website</h2>
+          <p className="glassly-case-intro">Cobalt actions, light typography and clear hardware credits connect the website to the earlier brand guide. The guide below records those original rules.</p>
           <CsImage src={`${base}/brand-13.webp`} aspectRatio="16 / 9" alt="Original Glassly imagery rules: natural proportions, separate sample captions and Even Realities hardware attribution" />
           <details id="glassly-interaction" className="service-source-details">
             <summary>Inspect the visual and interaction guidelines</summary>
@@ -104,8 +105,8 @@ export default function GlasslyPage() {
           </details>
         </div></section>
         <section id="glassly-delivery" className="glassly-case-section"><div className="wrap">
-          <h2>Delivered artifacts and open questions</h2>
-          <p className="glassly-case-intro">The case study brings together the selected homepage, its Store and widget presentations, the hardware and developer paths, an earlier six-scene demonstration and the original brand guide. The captured website and illustrative demos document the design. Adoption, conversion and live hardware behavior still need evaluation.</p>
+          <h2>What I delivered</h2>
+          <p className="glassly-case-intro">Website design, an illustrative phone-and-glasses demo, a brand guide and a setup prototype. The next step is to test whether people can find the right download and continue when pairing fails. Adoption, conversion and live hardware behavior have not been measured here.</p>
           <div className="glassly-case-actions"><a className="glass-action" href={`${base}/brand-guidelines.pdf`} target="_blank" rel="noopener noreferrer">Read the original brand guidelines ↗</a><a className="glass-action" href="https://glassly.ai" target="_blank" rel="noopener noreferrer">Glassly website ↗</a></div>
           <p className="cs-caption">The complete capture is the visual reference for this case study. The external website may show a different revision.</p>
         </div></section>

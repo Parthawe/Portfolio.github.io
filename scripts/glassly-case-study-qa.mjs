@@ -24,7 +24,9 @@ try{
    assert(await image.evaluate(img=>{const box=img.getBoundingClientRect();return Math.abs(box.width/box.height-img.naturalWidth/img.naturalHeight)<.01}),'Image remains uncropped')
   }
   const gallery=page.locator('.glassly-homepage-explorer')
-  await gallery.getByRole('button',{name:'Home-screen widget Keep miniapps in reach',exact:true}).click()
+  await gallery.getByRole('button',{name:/^Home-screen widget/}).click()
+  await gallery.locator('img').scrollIntoViewIfNeeded();await expect.poll(()=>gallery.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true)
+  await gallery.scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/gallery-${width}-${theme}.png`})
   await expect(gallery.locator('img')).toHaveAttribute('src',/homepage-widget\.webp$/)
   await expect(gallery.getByRole('link',{name:'Open original image in a new tab'})).toHaveAttribute('href',/homepage-widget\.webp$/)
   await expect(page.getByRole('link',{name:'Open the full homepage ↗',exact:true})).toHaveAttribute('href',/homepage-supplied\.webp$/)

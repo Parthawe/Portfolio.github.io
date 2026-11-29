@@ -23,21 +23,22 @@
 .glassly-homepage-capture:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .glassly-homepage-capture .cs-img-full { margin: 0; }
 
-/* Wide website captures keep their navigation beside the visible evidence. */
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer { display: block; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button { display: block; min-height: 72px; padding: 12px; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices strong { font-size: 16px; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices small { font-size: 13px; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__number,
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button > span:last-child { display: none; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__image { aspect-ratio: auto; height: auto; padding: 0; border: 0; background: transparent; }
-.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__image img { height: auto; max-height: 760px; object-fit: contain; }
-.project-main--glassly .glassly-homepage-explorer .screen-decision dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Keep section controls compact so the website imagery leads. */
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer { display: block; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button { display: block; min-height: 48px; padding: 12px; text-align: center; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices strong { font-size: 16px; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices small { display: none; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__number,
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button > span:last-child { display: none; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__image { aspect-ratio: auto; height: auto; padding: 0; border: 0; background: transparent; }
+.project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__image img { height: auto; max-height: 760px; object-fit: contain; }
 @media (max-width: 700px) {
-  .project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices { display: flex; overflow-x: auto; padding: 4px 4px 12px; scroll-snap-type: x proximity; scrollbar-color: var(--ink-40) var(--bg-alt); }
-  .project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button { flex: 0 0 156px; scroll-snap-align: start; }
-  .project-main--glassly .glassly-homepage-explorer .screen-decision dl { grid-template-columns: 1fr; }
+  .project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; }
+  .project-main.project-main--glassly .glassly-homepage-explorer .cs-screen-explorer__choices button { min-width: 0; }
   .glassly-case-actions { gap: 10px; }
   .glassly-case-actions > .glass-action { flex: 1 1 100%; text-align: center; }
 }
+
+.project-main--glassly .glassly-review-actions > a:first-child { background: #004dfc; border-color: #004dfc; color: white; }
+.project-main--glassly .glassly-review-actions > a:last-child { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
