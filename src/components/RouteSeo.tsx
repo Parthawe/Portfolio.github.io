@@ -163,6 +163,18 @@ function getRouteMeta(pathname: string): RouteMeta {
     }
   }
 
+  if (pathname === '/links') {
+    return {
+      title: 'Links · Parth Pawar',
+      description: 'Selected work, project links, and ways to connect with Parth Pawar.',
+      image: toAbsoluteUrl(DEFAULT_IMAGE),
+      url: `${SITE_URL}/links`,
+      type: 'website',
+      robots,
+      imageAlt: DEFAULT_OG_IMAGE_ALT,
+    }
+  }
+
   if (pathname === '/about') {
     return {
       title: 'About · Parth Pawar',

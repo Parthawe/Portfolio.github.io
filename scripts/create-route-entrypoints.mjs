@@ -21,6 +21,7 @@ const routeLabels = new Map([
   ['after-hours', 'After Hours'],
   ['work', 'Work'],
   ['about', 'About'],
+  ['links', 'Links'],
   ['notes', 'Notes'],
   ['accessibility', 'Accessibility'],
   ['ux-design', 'UX Design'],
@@ -67,6 +68,7 @@ const routeLabels = new Map([
   ['dna-speculative', 'DNA Speculative Design'],
 ])
 const routeDescriptions = new Map([
+  ['links', 'Selected work, project links, and ways to connect with Parth Pawar.'],
   ['after-hours', 'An endless isometric floor of original animated workshops by Parth Pawar. Drag, zoom and explore the rooms.'],
   ['glassly', 'Glassly: product storytelling, brand guidelines and the original synchronized phone-and-glasses website demo by Parth Pawar.'],
   ['notes', 'Visitor notes and feedback on Parth Pawar’s portfolio. Leave a hello or share a thought.'],
