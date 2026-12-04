@@ -71,7 +71,7 @@ export default function RootLayout() {
   const [siteToolsMounted, setSiteToolsMounted] = useState(false);
   const [canvasChromePreferred, setCanvasChromePreferred] = useState(() => prefersCanvasChrome());
   const isStudioRoute = location.pathname === '/studio';
-  const isUtilityRoute = location.pathname === '/book' || location.pathname === '/graveyard';
+  const isUtilityRoute = location.pathname === '/book' || location.pathname === '/graveyard' || /^\/links\/?$/.test(location.pathname);
   const enablePortfolioInteractions = !isStudioRoute && !isUtilityRoute;
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)', true);
   const coarsePointer = useMediaQuery('(hover: none), (pointer: coarse)');
