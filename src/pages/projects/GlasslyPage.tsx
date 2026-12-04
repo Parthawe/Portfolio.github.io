@@ -1,6 +1,7 @@
 import CsScreenExplorer from '../../components/case-study/CsScreenExplorer'
 import '../../components/case-study/service-decisions.css'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import Nav from '../../components/Nav'
 import Footer from '../../components/Footer'
@@ -12,64 +13,84 @@ import CsThanks from '../../components/case-study/CsThanks'
 import BottomNav from '../../components/case-study/BottomNav'
 import NextProject from '../../components/case-study/NextProject'
 import GlasslyDemo from '../../components/GlasslyDemo'
+import { scrollEvidenceViewport } from '../../components/case-study/evidenceKeyboard'
 import '../../styles/glassly-case-study.css'
 
 const base = '/Assets/Projects/Glassly'
 const sections = [
   { id: 'cs-summary', label: 'Overview' },
   { id: 'glassly-product', label: 'Product story' },
-  { id: 'glassly-demo', label: 'Try the demo' },
-  { id: 'glassly-hardware', label: 'Hardware & miniapps' },
+  { id: 'glassly-hardware', label: 'Website' },
+  { id: 'glassly-demo', label: 'Demo and setup' },
   { id: 'glassly-brand', label: 'Brand system' },
   { id: 'glassly-interaction', label: 'Interaction rules' },
   { id: 'glassly-delivery', label: 'Delivery' },
 ]
 
 export default function GlasslyPage() {
-  const [viewMode, setViewMode] = useState<'summary' | 'full'>('summary')
+  const [viewMode, setViewMode] = useState<'summary' | 'full'>('full')
   return <>
     <Helmet>
       <title>Glassly · Parth Pawar</title>
-      <meta name="description" content="Glassly: product storytelling, brand guidelines and a working website demo for a wearable miniapp platform. Original interfaces and design evidence." />
+      <meta name="description" content="Glassly website design connecting phone-first miniapps, a home-screen widget, compatible glasses and the developer path, with the selected homepage and earlier design artifacts." />
+      <link rel="canonical" href="https://designwhich.works/glassly" />
       <meta property="og:title" content="Glassly · Parth Pawar" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://designwhich.works/Assets/Projects/Glassly/cover.webp" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="900" />
+      <meta property="og:image" content="https://designwhich.works/Assets/Projects/Glassly/homepage-hero.webp" />
+      <meta property="og:image:width" content="2328" />
+      <meta property="og:image:height" content="1356" />
     </Helmet>
     <Nav />
     <main id="main-content" className="project-main project-main--glassly" style={{'--project-color':'#004DFC'} as React.CSSProperties}>
       <ProjectHeader backLink="/work" backLabel="Back to work" categorySlug="ai-wearables"
-        tags={['Wearables','Product website','Brand system','Design engineering']}
+        tags={['Product website','Brand system','Design engineering']}
         title="Glassly" subtitle="Making a wearable miniapp platform understandable before someone puts on the glasses."
-        info={[{label:'Scope',value:'Product story, brand system and website'},{label:'Period',value:'2026'},{label:'Surfaces',value:'Web, phone and glasses demonstration'}]}
-        heroExperience="visual" visualHeroImage={`${base}/cover.webp`} visualHeroAlt="Glassly identity with Even Realities G2 partner hardware"
+        info={[{label:'Role',value:'Product story, brand system and website'},{label:'Context',value:'Web, phone and glasses demonstration'},{label:'Year',value:'2026'}]}
+        heroExperience="visual" heroFraming="image" visualHeroImage={`${base}/homepage-hero.webp`} visualHeroAlt="Selected Glassly homepage with an outlined glasses hero, Download the app and Explore the demo actions, and partner hardware names"
+        heroCaption="Opening of the selected Glassly homepage. The full capture is available in the case study."
         visualSummary="Miniapps on your phone. Useful information in view on your glasses."
         liveUrl="https://glassly.ai" liveLabel="Glassly website" showHeaderSummary={false} />
       <ProjectQuickSummary slug="glassly" title="Project overview" viewMode={viewMode} onViewModeChange={setViewMode} variant="open" proofLimit={0} />
-      <CsExpandPreview expanded={viewMode==='full'} onExpand={()=>setViewMode('full')} cta="Read the full case study" previewImage={`${base}/website-hero.webp`} sectionIds={sections.map(section=>section.id)}>
+      <div className="wrap glassly-case-actions glassly-review-actions">
+        <Link className="glass-action" to="/glassly/onboarding">Try the setup flow ↗</Link>
+        <a className="glass-action" href={`${base}/homepage-supplied.webp`} target="_blank" rel="noopener noreferrer">Open the full homepage ↗</a>
+      </div>
+      <CsExpandPreview expanded={viewMode==='full'} onExpand={()=>setViewMode('full')} cta="Read the full case study" previewImage={`${base}/homepage-hero.webp`} sectionIds={sections.map(section=>section.id)}>
         <section id="glassly-product" className="glassly-case-section"><div className="wrap">
-          <h2>Explain the platform through everyday use</h2>
-          <div className="glassly-case-intro"><p>Glassly connects miniapps on a phone to supported wearable hardware. The website needed to explain that relationship before asking visitors to explore devices or request early access.</p><p>The story starts with captions, directions and notifications. A wide product image gives the hardware room; a separate sample caption shows the idea without pretending to reproduce the optics of a lens.</p></div>
-          <CsImage src={`${base}/website-hero.webp`} aspectRatio="1440 / 744" alt="Original Glassly homepage with the platform headline, Even Realities G2 photograph and a separately labelled sample caption" caption="Original website. Glassly is the platform; Even Realities makes the pictured hardware." />
-        </div></section>
-        <section id="glassly-demo" className="glassly-case-section"><div className="wrap">
-          <h2>Let people see what a miniapp changes</h2>
-          <p className="glassly-case-intro">Choose Home, Captions, Navigation, Notifications, Assist or Terminal. The original website demonstration changes the phone interface and glasses output together. Manual selection pauses playback, and the larger mirror keeps the selected scene.</p>
-          <GlasslyDemo />
+          <h2>Start with the phone, then explain the glasses</h2>
+          <div className="glassly-case-intro"><p>Glassly runs miniapps on your phone and connects them to compatible glasses. I put the phone experience first so visitors could understand the app before choosing hardware.</p><p>The website follows that path through the Store, a home-screen widget, supported devices and the developer SDK.</p></div>
+          <details className="service-source-details">
+            <summary>Inspect the full Glassly homepage</summary>
+            <p className="glassly-case-note">Scroll through the complete capture. Use the arrow keys or Page Down when the image viewport is focused.</p>
+            <div className="glassly-homepage-capture" tabIndex={0} aria-label="Full selected Glassly homepage, scroll to inspect" onKeyDown={scrollEvidenceViewport}>
+              <CsImage src={`${base}/homepage-supplied.webp`} alt="Full selected Glassly homepage from the smart-glasses hero through miniapp Store, Android widget, ecosystem, hardware catalog, SDK quickstart, community, FAQ and footer" />
+            </div>
+            <div className="glassly-case-actions"><a className="glass-action" href={`${base}/homepage-supplied.webp`} target="_blank" rel="noopener noreferrer">Open the complete capture ↗</a></div>
+          </details>
         </div></section>
         <section id="glassly-hardware" className="glassly-case-section"><div className="wrap">
-          <h2>Separate the platform from the device</h2>
-          <p className="glassly-case-intro">The product story moves from “start with your phone” to supported wearables, then to miniapps and the developer path. Hardware keeps its manufacturer identity. The device catalog distinguishes available hardware, accessories and coming-soon integrations.</p>
-          <CsScreenExplorer format="landscape" label="Inspect original Glassly platform screens" screens={[
-            {title:'Choose hardware without losing its identity',label:'Device catalog',src:`${base}/devices.webp`,alt:'Original Glassly device catalog with manufacturer names and smart-glasses, accessories and coming-soon filters',caption:'Original website catalog.',decision:{question:'Which part belongs to Glassly, and which belongs to a hardware maker?',choice:'Keep manufacturer names visible and separate device categories and availability.',evidence:'The catalog names Even Realities and other manufacturers, with separate Smart glasses, Accessories and Coming soon filters.',limit:'Availability reflects this captured website; compatibility has not been independently retested.'}},
-            {title:'Explain a miniapp through its job',label:'Miniapp discovery',src:`${base}/miniapps.webp`,alt:'Original Glassly miniapp section with Translation, Teleprompter, Recorder and a Terminal illustration',caption:'Original miniapp presentation.',decision:{question:'What would someone use the platform for?',choice:'Describe familiar tasks before introducing the SDK.',evidence:'Translation, Teleprompter and Recorder have short descriptions beside a phone illustration.',limit:'These are product descriptions, not a test of the services or their advertised language coverage.'}},
-            {title:'Give builders a separate next step',label:'Developer entry point',src:`${base}/developers.webp`,alt:'Original Glassly developer section linking builders to miniapp SDK documentation',caption:'Original developer section.',decision:{question:'Where does a developer go after understanding the product?',choice:'Offer a dedicated SDK path after the consumer story.',evidence:'The developer section has its own documentation entry point.'}},
+          <h2>Explore the website</h2>
+          <p className="glassly-case-intro">Choose a section to see the design. Open any image for a closer look.</p>
+          <div className="glassly-homepage-explorer">
+          <CsScreenExplorer format="landscape" label="Inspect sections of the selected Glassly homepage" screens={[
+            {title:'Miniapp Store',label:'Browse, install and use',src:`${base}/homepage-store.webp`,alt:'Selected Glassly homepage Store section with an iPhone miniapp preview and Browse, Install and Use steps',caption:'Browse, install and use miniapps on a phone. The Store preview is illustrative.'},
+            {title:'Home-screen widget',label:'Keep miniapps in reach',src:`${base}/homepage-widget.webp`,alt:'Selected Glassly homepage Android widget showing glasses connection, battery and running miniapps beside Open, Widget, Pin and Launch steps',caption:'Keep the glasses connection and running miniapps within reach. Widget behavior is shown in the capture.'},
+            {title:'Ecosystem',label:'App and connected hardware',src:`${base}/homepage-ecosystem.webp`,alt:'Selected Glassly ecosystem section connecting miniapps, the Glassly App and glasses and accessories',caption:'Miniapps run in the Glassly App; connected glasses display their output.'},
+            {title:'Hardware',label:'Devices and manufacturers',src:`${base}/homepage-hardware.webp`,alt:'Selected Glassly hardware catalog with Even Realities, Mentra, RayNeo, MemoMind and Nimo names and separate hardware category tabs',caption:'Device names stay beside their manufacturers. Availability and compatibility reflect the capture.'},
+            {title:'Developer SDK',label:'Quickstart and example',src:`${base}/homepage-developer.webp`,alt:'Selected Glassly developer section with Start building, Quickstart, Install CLI, Publish and Update controls beside a miniapp code example',caption:'A quickstart and code example give developers a way in. SDK commands have not been tested here.'},
           ]} />
+          </div>
+        </div></section>
+        <section id="glassly-demo" className="glassly-case-section"><div className="wrap">
+          <h2>Show the phone and glasses together</h2>
+          <p className="glassly-case-intro">Switch scenes to see the phone and glasses change together in the earlier website demo.</p>
+          <GlasslyDemo />
+          <p className="glassly-case-note">For the first-use experience, try phone-only setup or recover from a simulated pairing failure.</p>
+          <div className="glassly-case-actions"><Link className="glass-action" to="/glassly/onboarding#pairing-recovery">Try the pairing recovery ↗</Link></div>
         </div></section>
         <section id="glassly-brand" className="glassly-case-section"><div className="wrap">
-          <h2>Keep the demonstration honest</h2>
-          <p className="glassly-case-intro">The imagery rules keep sample captions outside the lenses, identify illustrative content and credit Even Realities for the pictured G2 hardware. That distinction carries from the homepage into the brand guide.</p>
+          <h2>The brand behind the website</h2>
+          <p className="glassly-case-intro">Cobalt actions, light typography and clear hardware credits connect the website to the earlier brand guide. The guide below records those original rules.</p>
           <CsImage src={`${base}/brand-13.webp`} aspectRatio="16 / 9" alt="Original Glassly imagery rules: natural proportions, separate sample captions and Even Realities hardware attribution" />
           <details id="glassly-interaction" className="service-source-details">
             <summary>Inspect the visual and interaction guidelines</summary>
@@ -84,10 +105,10 @@ export default function GlasslyPage() {
           </details>
         </div></section>
         <section id="glassly-delivery" className="glassly-case-section"><div className="wrap">
-          <h2>Delivered artifacts and open questions</h2>
-          <p className="glassly-case-intro">The archive contains the website, its six-scene demonstration and the original brand guide. The demonstration illustrates paired interfaces without connecting to glasses. Adoption, conversion and live hardware behavior are not established here.</p>
+          <h2>What I delivered</h2>
+          <p className="glassly-case-intro">Website design, an illustrative phone-and-glasses demo, a brand guide and a setup prototype. The next step is to test whether people can find the right download and continue when pairing fails. Adoption, conversion and live hardware behavior have not been measured here.</p>
           <div className="glassly-case-actions"><a className="glass-action" href={`${base}/brand-guidelines.pdf`} target="_blank" rel="noopener noreferrer">Read the original brand guidelines ↗</a><a className="glass-action" href="https://glassly.ai" target="_blank" rel="noopener noreferrer">Glassly website ↗</a></div>
-          <p className="cs-caption">Current external website availability is unverified.</p>
+          <p className="cs-caption">The complete capture is the visual reference for this case study. The external website may show a different revision.</p>
         </div></section>
         <CsThanks contactCta />
       </CsExpandPreview>
