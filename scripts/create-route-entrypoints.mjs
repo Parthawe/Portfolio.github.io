@@ -44,6 +44,7 @@ const routeLabels = new Map([
   ['medimorpho', 'NYU Langone'],
   ['mentra-miniapps', 'Mentra MiniApps'],
   ['glassly', 'Glassly'],
+  ['said-over-dinner', 'Said Over Dinner'],
   ['transfi-project', 'TransFi'],
   ['clawed-chat', 'Clawed'],
   ['executivelens', 'ExecutiveLens'],
@@ -71,6 +72,7 @@ const routeDescriptions = new Map([
   ['links', 'Selected work, project links, and ways to connect with Parth Pawar.'],
   ['after-hours', 'An endless isometric floor of original animated workshops by Parth Pawar. Drag, zoom and explore the rooms.'],
   ['glassly', 'Glassly: product storytelling, brand guidelines and the original synchronized phone-and-glasses website demo by Parth Pawar.'],
+  ['said-over-dinner', 'A two-person touchscreen installation for the MoMA × Anthropic Creative Sprint, where meal memories become one illustrated dish.'],
   ['notes', 'Visitor notes and feedback on Parth Pawar’s portfolio. Leave a hello or share a thought.'],
   ['work', 'Selected work by Parth Pawar across AI wearables, fintech, UX design, creative technology, installations, and brand systems.'],
   ['about', 'About Parth Pawar, Product Designer and Head of UI/UX at Mentra.'],
@@ -103,6 +105,12 @@ const routeDescriptions = new Map([
   ['page-not-found', 'The requested page is not available in the public portfolio.'],
 ])
 const routeSocialPreviews = new Map([
+  ['said-over-dinner', {
+    image: '/Assets/Projects/SaidOverDinner/cover-wide.webp',
+    alt: 'Three illustrated plates on a warm tablecloth, with a painted meal on the shared plate.',
+    width: 1440,
+    height: 810,
+  }],
   ['glassly', {
     image: '/Assets/Projects/Glassly/cover.webp',
     alt: 'Glassly identity with attributed Even Realities G2 partner hardware.',

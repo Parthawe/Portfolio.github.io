@@ -1,5 +1,41 @@
 [
   {
+    "slug": "said-over-dinner",
+    "artifacts": [
+      {
+        "id": "said-over-dinner-meal-turn",
+        "title": "Orient each place setting toward its seat",
+        "src": "/Assets/Projects/SaidOverDinner/meal-turn.webp",
+        "alt": "Opposing place settings with a glowing blue plate and a Marathi caption at the warm seat.",
+        "stage": "decision",
+        "caption": "The active plate glows. A caption card beside the other plate shows the current speaker’s words in the listener’s language.",
+        "sourceHref": "https://saidoverdinner.com/replay",
+        "creator": "Parth Pawar and Alfonssette"
+      },
+      {
+        "id": "said-over-dinner-shared-plate",
+        "title": "Give both seats a way to name the dish",
+        "src": "/Assets/Projects/SaidOverDinner/shared-plate.webp",
+        "alt": "A single painted dish centered between two opposing on-screen keyboards.",
+        "stage": "decision",
+        "caption": "The dish sits between the two people, with a keyboard oriented toward each person.",
+        "sourceHref": "https://saidoverdinner.com/about",
+        "creator": "Parth Pawar and Alfonssette"
+      },
+      {
+        "id": "said-over-dinner-finished-table",
+        "title": "Pe’je Maggi",
+        "src": "/Assets/Projects/SaidOverDinner/finished-table.webp",
+        "alt": "The named shared dish with ingredients, MoMA collection pairings, and two save choices.",
+        "stage": "outcome",
+        "caption": "The finished plate in the sample replay brings crisp fish and vegetable Maggi together.",
+        "sourceHref": "https://saidoverdinner.com/credits",
+        "creator": "Parth Pawar and Alfonssette",
+        "evidenceNote": "The replay uses an authored test encounter."
+      }
+    ]
+  },
+  {
     "slug": "raahi-project",
     "artifacts": [
       {

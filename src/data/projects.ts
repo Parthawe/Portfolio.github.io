@@ -138,6 +138,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
 
 const IMG = '/Assets/images'
 const NDA_COVER = `${IMG}/nda-cover.svg`
+const SAID_OVER_DINNER = '/Assets/Projects/SaidOverDinner'
 export const NDA_PROJECT_SLUGS = [
   'transfi-project',
   'zentipay',
@@ -148,6 +149,32 @@ export const NDA_PROJECT_SLUGS = [
 const defaultCardMockup = (slug: string) => `/Assets/mockups/projects/${slug}.webp`
 
 export const projects: Project[] = [
+  {
+    slug: 'said-over-dinner',
+    name: 'Said Over Dinner',
+    image: `${SAID_OVER_DINNER}/cover-wide.webp`,
+    cover16x9: `${SAID_OVER_DINNER}/cover-wide.webp`,
+    cardMockup: `${SAID_OVER_DINNER}/cover-portrait.webp`,
+    cardMockupSquare: `${SAID_OVER_DINNER}/cover-square.webp`,
+    cardMockupAlt: 'Three illustrated plates on a warm tablecloth, with a painted meal on the shared plate.',
+    tag: 'Interactive installation',
+    year: '2026',
+    desc: 'Two people share meal memories across a touchscreen table and make one illustrated dish.',
+    category: 'install',
+    page: () => import('../pages/projects/SaidOverDinnerPage'),
+    tier: 'a',
+    selected: true,
+    summaryRole: 'Co-creator',
+    summaryTeam: 'Parth Pawar and Alfonssette',
+    summaryTimeline: 'December 2026',
+    summaryProblem: 'For the MoMA × Anthropic Creative Sprint’s Create Connections prompt, we asked how a shared screen could help two people start a conversation and listen closely to each other.',
+    summaryOutcome: 'We built a face-to-face table that turns two food memories into a dish the pair can name and keep together.',
+    storyline: {
+      challenge: 'Give two people a concrete way into a personal conversation across a shared screen.',
+      approach: 'Use meal prompts, two oriented place settings and visible turn-taking. Bring both stories together in a plate composed by Claude from painted food forms.',
+      result: 'A working touchscreen table and a public replay of an authored test encounter.',
+    },
+  },
   /* ── Featured (homepage hero grid) ── */
   {
     slug: 'mentra',
@@ -1800,6 +1827,7 @@ const WORK_PRIORITY_SLUGS = [
   'transfi-project',
   'clawed-chat',
   'raahi-project',
+  'said-over-dinner',
   'zentipay',
   'executivelens',
   'mentra-miniapps',
@@ -1851,7 +1879,7 @@ const WORK_HIDDEN_SLUGS = new Set<string>([
   'org-dashboard',
 ])
 
-const WORK_SELECTED_COUNT = 6
+const WORK_SELECTED_COUNT = 7
 const HOMEPAGE_SELECTED_ARCHIVE_COUNT = 8
 const WORK_PRIORITY = new Map<string, number>(WORK_PRIORITY_SLUGS.map((slug, index) => [slug, index]))
 const WORK_SELECTED_SLUGS = new Set<string>(WORK_PRIORITY_SLUGS.slice(0, WORK_SELECTED_COUNT))

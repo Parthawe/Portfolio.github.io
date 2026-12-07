@@ -1,5 +1,6 @@
 /** Public evidence boundaries, independent of the portfolio's editorial rating. */
 export const projectRecords: Record<string, { kind: string; evidence: string; boundary?: string }> = {
+  'said-over-dinner': { kind: 'Built interactive installation', evidence: 'Live touchscreen table, illustrated place settings, and a replay of an authored test encounter.' },
   'mentra': { kind: 'Product case study', evidence: 'Original companion-app screens, runtime explorations, and launch work.', boundary: 'Testing comparisons are directional; study dates and sample sizes are not part of the public record.' },
   'mentra-miniapps': { kind: 'Platform design study', evidence: 'Original app screens and phone-to-glasses interaction decisions.', boundary: 'Original Store and app-use screens are distinct from proposed developer and permission flows. No end-to-end usability result is established.' },
   'transfi-project': { kind: 'Public preview', evidence: 'Merchant dashboard and payment-flow screens.', boundary: 'Detailed case-study material requires a reviewer code.' },

@@ -10,6 +10,7 @@ type ProjectRoute = {
  * publicly routable entries in projects.ts; the route QA checks every entry.
  */
 export const projectRoutes: ProjectRoute[] = [
+  { slug: 'said-over-dinner', page: () => import('../pages/projects/SaidOverDinnerPage') },
   { slug: 'mentra', page: () => import('../pages/projects/MentraPage') },
   { slug: 'mentra-miniapps', page: () => import('../pages/projects/MentraMiniAppsPage') },
   { slug: 'transfi-project', page: () => import('../pages/projects/TransfiPage') },
