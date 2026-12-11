@@ -2,8 +2,9 @@ export const standardPath = '/guidelines/standard.md'
 export const starterCssPath = '/guidelines/web-tokens.css'
 
 export const standardSections = [
-  { id: 'start', title: 'Start a project', copyLabel: 'Copy kickoff instruction' },
-  { id: 'brief', title: 'Project brief', copyLabel: 'Copy brief template' },
+  { id: 'start', title: 'Frame the work', copyLabel: 'Copy kickoff instruction' },
+  { id: 'brief', title: 'Decision brief', copyLabel: 'Copy brief template' },
+  { id: 'practice', title: 'Try it on real work' },
   { id: 'rules', title: 'Required design rules' },
   { id: 'defaults', title: 'Platform defaults' },
   { id: 'decisions', title: 'Record project decisions', copyLabel: 'Copy decision template' },
