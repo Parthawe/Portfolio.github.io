@@ -7,7 +7,7 @@ Use the existing playbook, portfolio design system, shared CSS tokens, and publi
 - Add an entry for each addition to the public listings in `src/pages/guidelines/projectGuides.ts`. Record the context, one design decision, a public artifact with credits, and a concrete review prompt. Keep proposal and prototype labels from the source.
 - Keep request-access notes grounded in the public glimpse. The guidelines must contain only material that can ship on a public static site.
 - Add public UI sources and families to `componentCatalog.ts` and record the purpose of each component in `componentPurposes.ts`. Run `bun run docs:components` to regenerate the portable reference. The catalog excludes infrastructure and reviewer-only implementations.
-- Add shared topics in `src/pages/guidelines/content.ts`. Preserve topic and section IDs when editing an existing guide. They are part of shared links such as `/guidelines/#guidelines/project-mentra/example`.
+- Add shared topics in `src/pages/guidelines/content.ts`. Preserve topic and section IDs when editing an existing guide. Add an entry in `guideAliases` when consolidating a previously published topic. They are part of shared links such as `/guidelines/#guidelines/project-mentra/example`.
 - Run `bun run qa:routes` for coverage and link checks, and `bun run build` to generate the GitHub Pages entrypoint.
 
 The shell follows the [NALEJ Design Guidelines](https://github.com/Parthawe/nalej-design-guidelines/tree/18d7cba74927fa410c9ede82803a50d6ddcbfbe1). Its grain and Lato subsets come from that template. The Lato license is included with the files. The Design for Studio brand kit is the existing studio export, with its bundled notices and font licenses.

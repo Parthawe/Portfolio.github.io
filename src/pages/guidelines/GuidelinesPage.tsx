@@ -39,8 +39,8 @@ function Icon({ name }: { name: string }) {
   </svg>
 }
 
-const startCards = [['start-project', 'violet'], ['design-principles', 'blue'], ['foundations', 'teal']] as const
-const exampleCards = [['components', 'blue'], ['projects', 'violet'], ['logos', 'blue']] as const
+const startCards = [['start-project', 'violet'], ['foundations', 'blue'], ['review-release', 'teal']] as const
+const exampleCards = [['components', 'blue'], ['patterns', 'violet'], ['projects', 'blue']] as const
 const artworkColors = new Map<string, string>([...startCards, ...exampleCards])
 
 function Artwork({ icon, color = 'blue' }: { icon?: string; color?: string }) {
@@ -177,7 +177,7 @@ function TopicNavigation({ active, onNavigate }: { active?: string; onNavigate?:
     {!count && <p>No matching topics.</p>}
     <ul className="gd-nav-groups">
       {matches.map(({ article: group, children }) => {
-        const open = Boolean(term) || (expanded[group.id] ?? (group.id !== 'projects' || active === group.id || children.some(topic => topic.id === active)))
+        const open = Boolean(term) || (expanded[group.id] ?? (active === group.id || children.some(topic => topic.id === active)))
         return <li key={group.id}>
           <div className="gd-nav-parent">
             {children.length > 0 && <button type="button" aria-expanded={open} aria-label={`${open ? 'Collapse' : 'Expand'} ${group.title}`} onClick={() => setExpanded(previous => ({ ...previous, [group.id]: !open }))}><Icon name="chevron" /></button>}
@@ -267,11 +267,11 @@ export default function GuidelinesPage() {
           <LandingCards cards={startCards} />
         </section>
         <section>
-          <h2>Examples and assets</h2>
+          <h2>Build and reference</h2>
           <LandingCards cards={exampleCards} />
         </section>
         <section id="all-topics">
-          <div className="gd-section-title"><h2>All topics</h2><a href={guideHash('brand', 'resources')}>Resources</a></div>
+          <div className="gd-section-title"><h2>All topics</h2><a href={guideHash('brand')}>Brand and assets</a></div>
           <ul className="gd-all-topics">
             {groups.map(({ article }) => <li key={article.id}>
               <a href={guideHash(article.id)}><strong>{article.title}</strong><span>{article.intro}</span><Icon name="chevron" /></a>
