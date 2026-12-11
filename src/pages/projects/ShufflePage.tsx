@@ -40,8 +40,9 @@ export default function ShufflePage() {
           heroFraming="image"
           subtitle="A motorized-fader board where every student-life priority has a cost"
           info={[
+            { label: 'Collaborator', value: 'Aarya Bansal' },
                 { label: 'Year', value: '2023' },
-            { label: 'Role', value: 'Interaction designer + fabricator' },
+            { label: 'Role', value: 'Co-creator, interaction design + fabrication' },
           ]}
         />
 

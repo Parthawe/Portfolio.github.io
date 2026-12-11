@@ -71,7 +71,7 @@ const groups = [
         name: 'Shuffle',
         image: '/Assets/mockups/projects/shuffle_16x9.webp',
         alt: 'The original Shuffle board with labeled motorized faders',
-        description: 'I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time. Moving one slider changes the others according to rules I set.',
+        description: 'Aarya Bansal and I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time. Moving one slider changes the others according to rules we set.',
         to: '/shuffle#cs-film',
         action: 'Watch the physical board in use',
       },
