@@ -1,6 +1,7 @@
 import { CATEGORY_LABELS, isRequestAccessProject, visibleProjects } from '../../data/projects'
 import { projectGuides } from './projectGuides'
 import { standardSections } from './standardContent'
+import { componentCatalog, componentReferencePath, familySources, familyStyles } from './componentCatalog'
 
 export type GuideLink = { label: string; to: string }
 export type GuideSection = {
@@ -10,6 +11,8 @@ export type GuideSection = {
   checks?: string[]
   links?: GuideLink[]
   tokens?: string[]
+  componentExample?: (typeof componentCatalog)[number]['example']
+  sources?: string[]
   demo?: 'mentra' | 'raahi' | 'jugalbandi' | 'evidence'
 }
 type GuideArticle = { id: string; title: string; intro: string; sections: GuideSection[]; icon?: string }
@@ -69,6 +72,27 @@ export const projectCategories = new Map(visibleProjects.map(project => [
   `project-${project.slug}`, CATEGORY_LABELS[project.category],
 ]))
 
+function catalogTopics(existing: GuideArticle[]) {
+  return componentCatalog.map(family => {
+    const previous = existing.find(item => item.id === family.id)
+    const sourcePaths = [...(familySources[family.id] || []), ...(familyStyles[family.id] || [])]
+    const sections: GuideSection[] = [
+      { id: 'preview', title: 'Preview', componentExample: family.example },
+      section('usage', 'When to use it', family.use),
+      { id: 'states', title: 'States and variants', checks: family.states },
+      section('review', 'Review checklist', family.checks),
+      ...(sourcePaths.length ? [{ id: 'implementation', title: 'Portfolio implementation', sources: sourcePaths }] : []),
+    ]
+    const specializedSections = previous?.sections || []
+    const merged = sections.map(current => {
+      const prior = specializedSections.find(item => item.id === current.id)
+      return prior ? { ...prior, ...current, text: current.text || prior.text } : current
+    })
+    return article(family.id, family.title, family.summary, previous?.icon || 'controls',
+      ...merged, ...specializedSections.filter(item => !sections.some(current => current.id === item.id)))
+  })
+}
+
 export const groups: GuideGroup[] = [
   index('getting-started', 'Getting started', 'Start with the decision someone needs to make and the evidence they need to make it.', 'layers', [
     article('start-project', 'Start a new project', 'Apply the shared rules from kickoff through release. Use the versioned standard and adapt the project-specific decisions to your audience, platform, and brand.', 'file', ...standardSections),
@@ -113,7 +137,7 @@ export const groups: GuideGroup[] = [
     section('spacing', 'Spacing', 'Align the frame and major sections to the outer gutter. Use smaller intervals to keep the caption and its artifact together.', { tokens: ['--gutter', '--radius-lg'] }),
     section('glass', 'Glass', 'Use glass for chrome that needs to sit above content. Verify that the content behind it leaves labels and controls readable.'),
   ]),
-  index('components', 'Components', 'Find the component or pattern that fits the task a visitor needs to complete.', 'layout', [
+  index('components', 'Components', 'Explore UI families, live examples, states, and the code that implements them in the portfolio.', 'layout', catalogTopics([
     article('evidence', 'Citations and evidence', 'Make it possible to inspect a claim and return to the point where it was made.', 'book',
       section('citation', 'Place the evidence near the claim', 'Give evidence a recognizable label and include attribution in the same reading context. Use an image, timestamp, or source passage that shows the relevant decision.', { demo: 'evidence' }),
       section('states', 'Describe the evidence state', 'Label proposed behavior, illustrative examples, and public glimpses at the point of use.', { links: [topicLink('ExecutiveLens project guide', 'project-executivelens'), topicLink('Clawed project guide', 'project-clawed-chat')] })),
@@ -142,7 +166,7 @@ export const groups: GuideGroup[] = [
         topicLink('Try a location decision', 'project-raahi-project', 'example'),
         topicLink('Try a gesture response', 'project-jugalbandi', 'example'),
       ] })),
-  ], [{ label: 'Browse the project reference', to: guideHash('projects') }], [
+  ]), [{ label: 'Read the plain-text component reference', to: componentReferencePath }, { label: 'Browse the project reference', to: guideHash('projects') }], [
     section('start-with-the-task', 'Start with the task', 'Use a project card when someone needs to choose what to read next. Use a chapter menu to move within a story. Open an overlay when someone needs to inspect an artifact and return to the same place.'),
   ]),
   index('projects', 'Projects', 'Examples of how shared principles apply to different products, platforms, and materials.', 'file', projectArticles),

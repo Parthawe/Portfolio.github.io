@@ -44,7 +44,7 @@ If a detail can be inferred from the project, record the assumption. Ask for inp
 
 For a new web project, start with the [web starter stylesheet](https://designwhich.works/guidelines/web-tokens.css). Copy it into the project, then map the named roles onto its theme or design-system variables. It provides accessible color pairings, consistent spacing and type, focus tokens, light and dark appearances, and reduced-motion timings.
 
-Use the [foundations](https://designwhich.works/guidelines/#guidelines/foundations) and [components](https://designwhich.works/guidelines/#guidelines/components) for application examples. For native apps and physical experiences, use the platform’s established controls and materials, then apply the required rules to the supported inputs, feedback, and recovery paths.
+Use the [foundations](https://designwhich.works/guidelines/#guidelines/foundations) and [components](https://designwhich.works/guidelines/#guidelines/components) for application examples. Use the [plain-text component reference](https://designwhich.works/guidelines/components.md) to choose the pattern, states, and checks for each surface in the primary journey. For native apps and physical experiences, use the platform’s established controls and materials, then apply the required rules to the supported inputs, feedback, and recovery paths.
 
 Typography families, brand accents, imagery, and density can follow the project’s existing identity. Confirm that the result preserves the roles and checks in this standard. Use the [project guides](https://designwhich.works/guidelines/#guidelines/projects) to see how those choices vary in practice.
 

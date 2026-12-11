@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
 import GuideExample from './Examples'
+import ComponentPreview from './ComponentPreview'
+import { componentReferencePath, familySources } from './componentCatalog'
 import ProjectStandard, { standardVersion } from './ProjectStandard'
 import { standardPath, starterCssPath } from './standardContent'
 import portfolioTokenSource from '../../styles/tokens.css?raw'
@@ -96,6 +98,25 @@ function TokenList({ tokens }: { tokens: string[] }) {
       })}
     </tbody>
   </table>
+}
+
+function ComponentIndex({ group }: { group: GuideGroup }) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
+  const matches = group.children.filter(child => [
+    child.title, child.intro, ...(familySources[child.id] || []),
+    ...child.sections.flatMap(section => [section.text || '', ...(section.checks || [])]),
+  ].some(value => value.toLowerCase().includes(term)))
+  return <div className="gd-component-index">
+    <label className="gd-filter">
+      <Icon name="filter" />
+      <input type="search" aria-label="Search component library" placeholder="Search components, states, or source files" value={query} onChange={event => setQuery(event.target.value)} />
+    </label>
+    <p role="status">{matches.length ? matches.length === 1 ? '1 component family' : `${matches.length} component families` : 'No matching components.'}</p>
+    <div className="gd-topic-list"><ul>{matches.map(child => (
+      <li key={child.id}><a href={guideHash(child.id, 'preview')}><strong>{child.title}</strong><Icon name="chevron" /><span>{child.intro}</span></a></li>
+    ))}</ul></div>
+  </div>
 }
 
 function TopicList({ group }: { group: GuideGroup }) {
@@ -282,6 +303,10 @@ export default function GuidelinesPage() {
         <header className="gd-article-header">
           <h1 ref={heading} tabIndex={-1}>{article.title}</h1>
           <p>{article.intro}</p>
+          {article.id === 'components' && <ul className="gd-standard-links">
+            <li><a href={guideHash('components', 'topics')}>Search the library</a></li>
+            <li><a href={componentReferencePath}>Read the plain-text reference</a></li>
+          </ul>}
           {article.id === 'start-project' && <ul className="gd-standard-links">
             <li>Version {standardVersion}</li>
             <li><a href={standardPath}>Read the plain-text standard</a></li>
@@ -294,10 +319,14 @@ export default function GuidelinesPage() {
           <h2>{item.title}</h2>
           {item.text && <p>{item.text}</p>}
           {article.id === 'start-project' && <ProjectStandard sectionId={item.id} />}
-          {group && item.id === 'topics' && <TopicList group={group} />}
+          {group && item.id === 'topics' && (article.id === 'components' ? <ComponentIndex group={group} /> : <TopicList group={group} />)}
           {item.tokens && <TokenList tokens={item.tokens} />}
           {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}
           {item.demo && <GuideExample kind={item.demo} />}
+          {item.componentExample && <ComponentPreview example={item.componentExample} />}
+          {item.sources && <ul className="gd-links gd-source-links">{item.sources.map(path => (
+            <li key={path}><a href={`https://github.com/Parthawe/Portfolio.github.io/blob/main/${path}`}><code>{path.replace(/^src\//, '')}</code><Icon name="arrow" /></a></li>
+          ))}</ul>}
           {item.links && <ul className="gd-links">{item.links.map(link => (
             <li key={link.to}><a href={link.to}>{link.label}<Icon name="arrow" /></a></li>
           ))}</ul>}

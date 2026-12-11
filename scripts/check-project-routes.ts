@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { experienceRegistry } from '../src/data/projectExperiences'
 import { isRequestAccessProject, routableProjects, visibleProjects } from '../src/data/projects'
 import { projectRoutes } from '../src/data/projectRoutes'
 import { articles, groups, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
 import { projectGuides } from '../src/pages/guidelines/projectGuides'
+import { componentCatalog, componentReference, componentReferencePath, familySources, familyStyles } from '../src/pages/guidelines/componentCatalog'
 import { readProjectStandard, standardPath, standardSections, starterCssPath } from '../src/pages/guidelines/standardContent'
 
 const registrySlugs = routableProjects.map((project) => project.slug)
@@ -76,3 +77,36 @@ for (const section of standardSections) {
 const kickoff = standard.bodies.get('Start a project')
 if (!kickoff?.includes(`https://designwhich.works${standardPath}`)) throw new Error('Kickoff snippet must reference the standalone project standard')
 console.log(`[guidelines] verified project standard v${standard.version}, copyable templates, and web starter version`)
+
+const catalogPath = new URL(`../public${componentReferencePath}`, import.meta.url)
+if (readFileSync(catalogPath, 'utf8') !== componentReference()) {
+  throw new Error('Component reference is stale. Run bun run docs:components.')
+}
+const sourceDirectory = new URL('../src/components/', import.meta.url)
+const sourcePaths = readdirSync(sourceDirectory, { recursive: true, encoding: 'utf8' })
+  .filter(path => path.endsWith('.tsx')).map(path => `src/components/${path}`)
+const internalOrRestricted = new Set([
+  'src/components/DraftReviewNav.tsx',
+  'src/components/ExperienceReviewIndex.tsx',
+  'src/components/PortfolioAnalytics.tsx',
+  'src/components/ProjectReturnContext.tsx',
+  'src/components/RouteSeo.tsx',
+  'src/components/case-study/NdaReviewerGallery.tsx',
+  'src/components/case-study/PrivatePrototypeStudy.tsx',
+])
+const documentedSources = Object.values(familySources).flat()
+const actualPublic = sourcePaths.filter(path => !internalOrRestricted.has(path))
+const undocumented = actualPublic.filter(path => !documentedSources.includes(path))
+const unexpectedSources = documentedSources.filter(path => !actualPublic.includes(path))
+if (undocumented.length || unexpectedSources.length || new Set(documentedSources).size !== documentedSources.length) {
+  throw new Error(`Component source coverage mismatch. Missing: ${undocumented.join(', ')}. Extra or restricted: ${unexpectedSources.join(', ')}.`)
+}
+for (const family of componentCatalog) {
+  if (!resolveGuide(`#guidelines/${family.id}/preview`).section?.componentExample || !family.states.length) {
+    throw new Error(`Component family is missing a demo or state guidance: ${family.id}`)
+  }
+  for (const path of familyStyles[family.id] || []) {
+    if (!existsSync(new URL(`../${path}`, import.meta.url))) throw new Error(`Missing component stylesheet: ${path}`)
+  }
+}
+console.log(`[guidelines] verified ${componentCatalog.length} component families and ${documentedSources.length} public component sources`)
