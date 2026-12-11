@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { experienceRegistry } from '../src/data/projectExperiences'
 import { isRequestAccessProject, routableProjects, visibleProjects } from '../src/data/projects'
 import { projectRoutes } from '../src/data/projectRoutes'
-import { articles, groups, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
+import { articles, groups, guideAliases, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
 import { projectGuides } from '../src/pages/guidelines/projectGuides'
 import { componentCatalog, componentEntries, componentReference, componentReferencePath, familySources, familyStyles } from '../src/pages/guidelines/componentCatalog'
 import { componentPurposes } from '../src/pages/guidelines/componentPurposes'
@@ -56,6 +56,13 @@ for (const article of articles.values()) {
         throw new Error(`Broken guideline link from ${article.id}/${section.id}: ${link.to}`)
       }
     }
+  }
+}
+for (const [from, to] of guideAliases) {
+  const [topic, section] = to.split('/')
+  const resolved = resolveGuide(`#guidelines/${from}`)
+  if (resolved.article?.id !== topic || (section && resolved.section?.id !== section)) {
+    throw new Error(`Moved guideline URL does not resolve correctly: ${from} → ${to}`)
   }
 }
 console.log(`[guidelines] verified ${listedSlugs.length} published guides and all internal topic links`)

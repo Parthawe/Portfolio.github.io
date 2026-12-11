@@ -27,15 +27,32 @@ function topicLink(label: string, topic: string, section?: string): GuideLink {
   return { label, to: guideHash(topic, section) }
 }
 
+export const guideAliases = new Map([
+  ['workbench', 'components/topics'],
+  ['getting-started', 'start-project'],
+  ['getting-started/topics', 'start-project/start'],
+  ['design-principles', 'start-project/start'],
+  ['design-principles/start-with-the-task', 'start-project/start'],
+  ['design-principles/show-evidence', 'start-project/practice'],
+  ['design-principles/retain-context', 'navigate-and-return/return'],
+  ['brand/topics', 'brand/portfolio'],
+  ['logos', 'brand'],
+  ['logos/portfolio', 'brand/portfolio'],
+  ['logos/studio', 'brand/studio'],
+  ['authoring', 'review-release/template'],
+  ['authoring/template', 'review-release/template'],
+  ['authoring/update', 'review-release/update'],
+])
+
 export function resolveGuide(hash: string) {
   const match = /^#guidelines\/([^/]+)(?:\/([^/]+))?$/.exec(hash)
   if (!match) return {}
-  const [, id, sectionId] = match
-  const article = articles.get(id === 'workbench' ? 'components' : id)
+  const [, topic, fragment] = match
+  const path = [topic, fragment].filter(Boolean).join('/')
+  const [id, sectionId] = (guideAliases.get(path) || guideAliases.get(topic) || path).split('/')
+  const article = articles.get(id)
   const component = article && componentEntries.find(entry => entry.family === article.id && entry.id === sectionId)
-  const section = article?.sections.find(section =>
-    section.id === (component ? 'implementation' : id === 'workbench' ? 'topics' : sectionId),
-  )
+  const section = article?.sections.find(section => section.id === (component ? 'implementation' : sectionId))
   return { article, section, component }
 }
 
@@ -101,18 +118,15 @@ function catalogTopics(existing: GuideArticle[]) {
 }
 
 export const groups: GuideGroup[] = [
-  index('getting-started', 'Getting started', 'Start with the decision someone needs to make and the evidence they need to make it.', 'layers', [
-    article('start-project', 'Frame the work', 'Start with the person, find the decision that matters, and prototype the behavior before committing to a direction.', 'file', ...standardSections),
-    article('design-principles', 'Design principles', 'Make the next step legible, show the work, and use prototypes to test the uncertain part.', 'layers',
-      section('start-with-the-task', 'Start with the task', 'Name what the person needs to decide. Keep the current object, state, and next action identifiable before refining the visual treatment.'),
-      section('show-evidence', 'Show the evidence near the claim', 'Pair decisions with a public artifact that lets a reader see what changed. Describe whether the artifact is a concept, a prepared demo, or a shipped experience.', { links: [topicLink('Citations and evidence', 'evidence')] }),
-      section('retain-context', 'Retain context', 'Keep the selected item, reading position, and next action when changing views. Use a prototype to check the handoff and recovery paths.', { links: [{ label: 'Read the design playbook', to: '/playbook' }] })),
+  {
+    article: article('start-project', 'Frame the work', 'Start with the person, find the decision that matters, and prototype the behavior before committing to a direction.', 'file', ...standardSections),
+    children: [],
+  },
+  index('foundations', 'Foundations', 'Use shared rules for layout, type, color, materials, media, motion, writing, and accessibility.', 'palette', [
     article('layout', 'Layouts and devices', 'Protect the content’s reading order and change the arrangement as available space changes.', 'layout',
       section('desktop', 'Desktop', 'Use the outer gutter for alignment. Give proof media the full content width when details need space, and keep long prose in a narrower reading measure.'),
       section('tablet', 'Tablet', 'Test both orientations. Move auxiliary columns below the text when they begin to compete with the reading measure.'),
       section('mobile', 'Mobile', 'Stack the case-study overview in narrative, role, team, and timeline order. Keep captions with media and chapter controls clear of the safe area.')),
-  ]),
-  index('foundations', 'Foundations', 'Color, typography, spacing, materials, media, motion, writing, and accessibility for the portfolio.', 'palette', [
     article('color', 'Color', 'Choose colors by their role on the surface and verify the pairing in both themes.', 'palette',
       section('roles', 'Color roles', 'Use canvas, elevated surface, and ink roles before choosing an accent. Verify muted body text against its actual background.', { tokens: ['--bg', '--surface', '--ink', '--ink-40'] }),
       section('project-accents', 'Project accents', 'Use a project color in its own evidence and supporting emphasis. Keep the surrounding controls readable in light and dark appearance.')),
@@ -176,19 +190,72 @@ export const groups: GuideGroup[] = [
   ]), [{ label: 'Read the plain-text component reference', to: componentReferencePath }, { label: 'Browse the project reference', to: guideHash('projects') }], [
     section('start-with-the-task', 'Start with the task', 'Use a project card when someone needs to choose what to read next. Use a chapter menu to move within a story. Open an overlay when someone needs to inspect an artifact and return to the same place.'),
   ]),
+  index('patterns', 'Patterns', 'Combine components into a complete journey, including the states between screens.', 'layers', [
+    article('navigate-and-return', 'Navigate and return', 'Help someone find a detail, inspect it, and resume the original task.', 'layout',
+      section('entry', 'Make the entry recognizable', 'Give the destination or object a specific name. Keep the current view, filters, and selection visible before someone opens a detail.', {
+        links: [topicLink('Navigation bars and wayfinding', 'navigation'), topicLink('Search, filters, and results', 'search-and-filters')],
+      }),
+      section('detail', 'Choose the detail surface', 'Use a separate page for a destination someone may bookmark. Use a lightbox, popover, or sheet when the original context still matters and the detail is brief.', {
+        links: [topicLink('Menus, dialogs, and sheets', 'overlays'), topicLink('Images and lightboxes', 'media-components')],
+      }),
+      section('return', 'Return to the same place', 'Close or leave the detail. Check that keyboard focus returns to the opener and that the original scroll position, filters, and selection are available.', {
+        links: [topicLink('Try the Raahi location decision', 'project-raahi-project', 'example')],
+      })),
+    article('submit-and-recover', 'Submit and recover', 'Make it clear what is ready, what has been sent, and what to do if the action fails.', 'controls',
+      section('before-submit', 'Before submission', 'Show what the action will change. Use visible field labels and put the expected format or consequence next to the input or button.', {
+        links: [topicLink('Forms and validation', 'forms-and-feedback'), topicLink('Buttons and links', 'buttons')],
+      }),
+      section('after-submit', 'After submission', 'Keep the request state visible while work is pending. Confirm once after success. If the action fails, preserve usable entries and make the retry path explicit.', {
+        links: [topicLink('Loading and feedback', 'status-and-loading'), topicLink('See the ZentiPay public guide', 'project-zentipay')],
+      }),
+      section('try-recovery', 'Try the failure path', 'Test invalid input, a slow response, and a failed request. Check that a second attempt produces a clear result and that a repeated activation cannot accidentally repeat an irreversible action.')),
+    article('review-ai-output', 'Review an AI suggestion', 'Make a suggested action inspectable before any external change is approved.', 'book',
+      section('suggest', 'Identify the suggestion', 'Identify the assistant and its scope. Show the proposed action, the object it affects, and the evidence supporting it in the same reading context.', {
+        links: [topicLink('AI assistants, chat, and review', 'ai-assistants'), topicLink('Evidence and citations', 'evidence')],
+      }),
+      section('review', 'Give the person a choice', 'Make it possible to inspect the source, edit or dismiss the suggestion, and explicitly approve a change. Keep a person’s input available when generation fails or stops.', {
+        links: [topicLink('See the ExecutiveLens evidence', 'project-executivelens', 'public-evidence'), topicLink('See the proposed Clawed approval flow', 'project-clawed-chat', 'public-evidence')],
+      }),
+      section('outcome', 'Confirm what happened', 'Show the recorded result after approval. Identify what the system did, what is still pending, and how a person can recover.')),
+  ]),
+  {
+    article: article('review-release', 'Review and release', 'Use the same checks when auditing an existing page, reviewing a change, or preparing a release.', 'accessibility',
+      section('audit-page', 'Audit an existing page', 'Start with the page’s primary task and identify the shared components it uses. Compare the rendered page and source against the foundation or component rule. Record the route, state, expected behavior, and observed behavior for each mismatch.', {
+        links: [topicLink('Search the component directory', 'components', 'topics'), topicLink('Read the accessibility foundation', 'accessibility')],
+      }),
+      section('review-flow', 'Review a changed flow', 'Walk the primary task and a realistic failure path. Verify keyboard and touch, reflow, theme contrast, reduced motion, and return focus where relevant. Capture the baseline and the result of the fix.', {
+        links: [topicLink('Choose a workflow pattern', 'patterns'), topicLink('Check layouts and devices', 'layout')],
+      }),
+      section('release', 'Before release', 'Record the standard version, exceptions, and verification evidence. Check the built output as well as the working preview. Use the release checklist for the detailed checks.', {
+        links: [topicLink('Review the standard’s release checklist', 'start-project', 'review')],
+      }),
+      section('template', 'Document a change', 'Capture the design decision, the public artifact that demonstrates it, and one check another person can run.', {
+        checks: ['Credit the source, distinguish shipped behavior from a proposal, and describe what remains unverified.'],
+        links: [topicLink('Copy the decision template', 'start-project', 'decisions')],
+      }),
+      section('update', 'Maintain the reference', 'Update the matching guide when a shared component, attribution, access level, or design decision changes. Preserve the topic and section IDs in shared links.'),
+    ),
+    children: [],
+  },
   index('projects', 'Projects', 'Examples of how shared principles apply to different products, platforms, and materials.', 'file', projectArticles),
-  index('brand', 'Brand', 'Use the published identity assets and preserve the context of each project.', 'palette', [
-    article('logos', 'Logos and identity', 'The Parth Pawar portfolio and Design for Studio each have their own identity assets.', 'palette',
+  {
+    article: article('brand', 'Brand and assets', 'Find the portfolio signature, the studio brand kit, and reusable downloads in one place.', 'palette',
       section('portfolio', 'Portfolio identity', 'Use the existing portfolio signature and editorial type. Keep original project marks and contributor credits together.', { links: [{ label: 'View the portfolio signature', to: '/Assets/favicon.svg' }] }),
       section('studio', 'Design for Studio', 'Use the stacked studio wordmark or the compact D where the studio name is already clear. The published kit includes identity rules, applications, type, and color tokens.', {
         links: [{ label: 'Download the existing studio brand kit', to: '/guidelines-assets/design-for-studio-brand-kit.zip' }],
-      })),
-    article('authoring', 'Authoring a guide', 'Record the decision, point to a public artifact, and give the reader a way to check it.', 'pen',
-      section('template', 'Guide template', 'Start with the project context. Write one actionable decision and describe why it belongs to this project.', {
-        checks: ['Link the public artifact and name the contributor or credit source.', 'Label whether the artifact is a concept, public glimpse, prepared demo, or shipped work.', 'End with a concrete review prompt someone can try.'],
       }),
-      section('update', 'Recheck when work changes', 'Update a guide when its evidence link, access level, attribution, or design decision changes. Keep the topic ID stable so shared URLs continue to work.')),
-  ], [{ label: 'NALEJ guidelines template', to: 'https://parthawe.github.io/nalej-design-guidelines/#guidelines/workbench' }, { label: 'Apple Human Interface Guidelines', to: 'https://developer.apple.com/design/human-interface-guidelines' }]),
+      { id: 'downloads', title: 'Reusable downloads', links: [
+        { label: 'Read the plain-text Project Design Standard', to: '/guidelines/standard.md' },
+        { label: 'Download the web starter tokens', to: '/guidelines/web-tokens.css' },
+        { label: 'Read the plain-text component reference', to: componentReferencePath },
+      ] },
+      { id: 'resources', title: 'Design references', links: [
+        { label: 'NALEJ guidelines template', to: 'https://parthawe.github.io/nalej-design-guidelines/#guidelines/workbench' },
+        { label: 'Apple Human Interface Guidelines', to: 'https://developer.apple.com/design/human-interface-guidelines' },
+      ] },
+    ),
+    children: [],
+  },
 ]
 
 export const articles = new Map(groups.flatMap(group =>
