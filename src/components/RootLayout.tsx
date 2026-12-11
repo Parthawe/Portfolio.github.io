@@ -71,6 +71,7 @@ export default function RootLayout() {
   const [siteToolsMounted, setSiteToolsMounted] = useState(false);
   const [canvasChromePreferred, setCanvasChromePreferred] = useState(() => prefersCanvasChrome());
   const isStudioRoute = location.pathname === '/studio';
+  const isGuidelinesRoute = /^\/guidelines\/?$/.test(location.pathname);
   const isMitRoute = /^\/mit\/?$/.test(location.pathname);
   const isUtilityRoute = location.pathname === '/book' || location.pathname === '/graveyard' || /^\/links\/?$/.test(location.pathname);
   const enablePortfolioInteractions = !isStudioRoute && !isUtilityRoute;
@@ -167,6 +168,8 @@ export default function RootLayout() {
     // Their query-string history entries must not reset the reading position.
     const preserveProcessPosition = location.pathname.startsWith('/process/') && previous?.pathname === location.pathname && previous.hash === location.hash;
     if (!preserveProcessPosition) clearBodyScrollLocks();
+    // Guidelines resolves its topic and section from the fragment before scrolling.
+    if (isGuidelinesRoute) return;
     const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
     const top = preserveProcessPosition ? window.scrollY : navigationType === 'POP' ? scrollPositions.get(location.key) ?? 0 : 0;
@@ -192,7 +195,7 @@ export default function RootLayout() {
       cancelAnimationFrame(frame);
       history.scrollRestoration = previousRestoration;
     };
-  }, [location.key, location.pathname, location.hash, navigationType]);
+  }, [location.key, location.pathname, location.hash, navigationType, isGuidelinesRoute]);
 
   // Rulers change page padding and fixed-control offsets. Apply the saved
   // preference in the commit, before the route's first visible frame.
