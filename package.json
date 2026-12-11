@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-pdf-worker.mjs && vite",
+    "docs:components": "bun scripts/write-component-reference.ts",
     "design:audit": "node scripts/audit-design-system.mjs",
     "qa:rendered": "node scripts/rendered-site-qa.mjs",
     "qa:project-pages": "node scripts/project-page-fixes-qa.mjs",
