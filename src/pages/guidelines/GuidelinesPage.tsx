@@ -1,0 +1,309 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Helmet } from 'react-helmet-async'
+import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
+import GuideExample from './Examples'
+import portfolioTokenSource from '../../styles/tokens.css?raw'
+import './guidelines.css'
+
+const icons: Record<string, string> = {
+  layers: 'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+  palette: 'M3 18V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v13a4.5 4.5 0 0 1-9 0ZM6.5 18h2M12 8l3-3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3l-8 8m6-6h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7.5',
+  book: 'M12 21c-2-4-5-4-9-4V4c4 0 7 0 9 4 2-4 5-4 9-4v4m-9 0v13c2-4 5-4 9-4v-2m-5-3 2 2 4-4',
+  layout: 'M3 4h18v16H3zM3 10h18M9 10v10',
+  activity: 'M3 5h18v14H3zM3 9h18m-15 5h3l2-3 2 5 2-2h3',
+  file: 'M6 3h9l4 4v14H6zM14 3v5h5m-9 4h5m-5 4h5',
+  type: 'M4 7V4h16v3M12 4v16m-4 0h8',
+  spacing: 'm3 9 6-6 12 12-6 6L3 9Zm5-1 3 3m0 0 2-2m-2 5 3-3m0 6 3-3',
+  pen: 'm3 21 5-1 13-13-4-4L4 16l-1 5Zm12-16 4 4',
+  accessibility: 'M12 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM4 8l8 2 8-2m-8 2v4m0 0-4 7m4-7 4 7',
+  controls: 'M4 6h7m4 0h5M4 12h3m4 0h9M4 18h10m4 0h2M11 4v4m-4 2v4m7 2v4',
+  desktop: 'M3 4h18v13H3zM12 17v4m-4 0h8',
+  tablet: 'M5 3h14v18H5zM11 18h2',
+  mobile: 'M7 2h10v20H7zM11 19h2',
+  filter: 'M3 6h18M6 12h12m-9 6h6',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  chevron: 'm9 6 6 6-6 6',
+  close: 'm6 6 12 12M18 6 6 18',
+}
+
+function Icon({ name }: { name: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={icons[name]} />
+  </svg>
+}
+
+const startCards = [['design-principles', 'violet'], ['foundations', 'blue'], ['evidence', 'teal']] as const
+const exampleCards = [['components', 'blue'], ['projects', 'violet'], ['logos', 'blue']] as const
+const artworkColors = new Map<string, string>([...startCards, ...exampleCards])
+
+function Artwork({ icon, color = 'blue' }: { icon?: string; color?: string }) {
+  return <span className="gd-card-art" data-color={color} aria-hidden="true">
+    <span className="gd-card-icon"><Icon name={icon || 'file'} /></span>
+  </span>
+}
+
+function Contents({ topic, items, current, className }: { topic: string; items: { id: string; title: string }[]; current: string; className?: string }) {
+  return <nav className={className} aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      {items.map(item => <li key={item.id}><a href={guideHash(topic, item.id)} aria-current={current === item.id ? 'location' : undefined}>{item.title}</a></li>)}
+    </ul>
+  </nav>
+}
+
+function LandingCards({ cards }: { cards: readonly (readonly [string, string])[] }) {
+  return <div className="gd-cards">
+    {cards.map(([id, color]) => {
+      const topic = articles.get(id)!
+      return <a className="gd-card" href={guideHash(id)} key={id}>
+        <Artwork icon={topic.icon} color={color} />
+        <span className="gd-card-label">{topic.title}<Icon name="arrow" /></span>
+      </a>
+    })}
+  </div>
+}
+
+function readTokens(block: string) {
+  return new Map(Array.from(block.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm), ([, name, value]) => [name, value.trim()]))
+}
+
+const lightTokens = readTokens(portfolioTokenSource.match(/(?:^|\n):root\s*\{([^}]+)\}/)?.[1] || '')
+const darkTokens = readTokens(portfolioTokenSource.match(/(?:^|\n)\[data-theme="dark"\]\s*\{([^}]+)\}/)?.[1] || '')
+
+function TokenValue({ value }: { value?: string }) {
+  return <>
+    {value && CSS.supports('color', value) && !value.startsWith('var(') && (
+      <span className="gd-swatch" aria-hidden="true" style={{ backgroundColor: value }} />
+    )}
+    <code>{value || '—'}</code>
+  </>
+}
+
+function TokenList({ tokens }: { tokens: string[] }) {
+  return <table className="gd-tokens">
+    <caption className="sr-only">Portfolio design tokens by appearance</caption>
+    <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+    <tbody>
+      {tokens.map(token => {
+        const light = lightTokens.get(token)
+        return <tr key={token}>
+          <th scope="row"><code>{token}</code></th>
+          <td><TokenValue value={light} /></td>
+          <td><TokenValue value={darkTokens.get(token) || light} /></td>
+        </tr>
+      })}
+    </tbody>
+  </table>
+}
+
+function TopicList({ group }: { group: GuideGroup }) {
+  const categories = group.article.id === 'projects' ? [...new Set(projectCategories.values())] : [null]
+  return categories.map(category => <div className="gd-topic-list" key={category || 'topics'}>
+    {category && <h3>{category}</h3>}
+    <ul>
+      {group.children.filter(child => !category || projectCategories.get(child.id) === category).map(child => (
+        <li key={child.id}><a href={guideHash(child.id)}><strong>{child.title}</strong><Icon name="chevron" /><span>{child.intro}</span></a></li>
+      ))}
+    </ul>
+  </div>)
+}
+
+function TopicNavigation({ active, onNavigate }: { active?: string; onNavigate?: () => void }) {
+  const [query, setQuery] = useState('')
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const term = query.trim().toLowerCase()
+  const matches = groups.flatMap(group => {
+    const parentMatches = [group.article.title, group.article.intro].some(value => value.toLowerCase().includes(term))
+    const children = parentMatches ? group.children : group.children.filter(topic =>
+      [topic.title, topic.intro, projectCategories.get(topic.id)].some(value => value?.toLowerCase().includes(term)))
+    return parentMatches || children.length ? [{ article: group.article, children }] : []
+  })
+  const count = matches.reduce((total, group) => total + 1 + group.children.length, 0)
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    if (term && count) {
+      const exact = matches.flatMap(group => [group.article, ...group.children]).find(topic => topic.title.toLowerCase() === term)
+      window.location.hash = guideHash((exact || matches[0].children[0] || matches[0].article).id)
+      onNavigate?.()
+    }
+  }
+
+  return <nav className="gd-topic-nav" aria-label="Guideline topics">
+    <form role="search" className="gd-filter" onSubmit={submit}>
+      <Icon name="filter" />
+      <input type="search" placeholder="Filter" aria-label="Filter topics" value={query} onChange={event => setQuery(event.target.value)} />
+    </form>
+    <p className="sr-only" aria-live="polite">{count} topics found.</p>
+    {!count && <p>No matching topics.</p>}
+    <ul className="gd-nav-groups">
+      {matches.map(({ article: group, children }) => {
+        const open = Boolean(term) || (expanded[group.id] ?? (group.id !== 'projects' || active === group.id || children.some(topic => topic.id === active)))
+        return <li key={group.id}>
+          <div className="gd-nav-parent">
+            {children.length > 0 && <button type="button" aria-expanded={open} aria-label={`${open ? 'Collapse' : 'Expand'} ${group.title}`} onClick={() => setExpanded(previous => ({ ...previous, [group.id]: !open }))}><Icon name="chevron" /></button>}
+            <a href={guideHash(group.id)} aria-current={active === group.id ? 'page' : undefined} onClick={onNavigate}>{group.title}</a>
+          </div>
+          {open && children.length > 0 && <ul>
+            {children.map(topic => <li key={topic.id}>
+              <a href={guideHash(topic.id)} aria-current={active === topic.id ? 'page' : undefined} onClick={onNavigate}><Icon name={topic.icon || 'file'} />{topic.title}</a>
+            </li>)}
+          </ul>}
+        </li>
+      })}
+    </ul>
+  </nav>
+}
+
+function readAppearance() {
+  try {
+    const saved = localStorage.getItem('portfolio-guidelines-appearance')
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch { /* Storage may be unavailable. */ }
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+export default function GuidelinesPage() {
+  const [appearance, setAppearance] = useState(readAppearance)
+  const [hash, setHash] = useState(() => window.location.hash)
+  const [readingSection, setReadingSection] = useState('')
+  const heading = useRef<HTMLHeadingElement>(null)
+  const main = useRef<HTMLElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const { article, section } = resolveGuide(hash)
+  const group = article && groups.find(group => group.article.id === article.id)
+  const guidelinesTitle = 'Design Guidelines'
+  const title = article ? `${article.title} · ${guidelinesTitle} · Parth Pawar` : `${guidelinesTitle} · Parth Pawar`
+
+  useEffect(() => {
+    function updateHash() { setHash(window.location.hash) }
+    window.addEventListener('hashchange', updateHash)
+    window.addEventListener('popstate', updateHash)
+    return () => {
+      window.removeEventListener('hashchange', updateHash)
+      window.removeEventListener('popstate', updateHash)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (hash && !hash.startsWith('#guidelines')) return
+    const target = section ? document.getElementById(section.id) : heading.current
+    target?.focus({ preventScroll: true })
+    if (section) target?.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [hash, section])
+
+  useEffect(() => {
+    if (!article) return
+    function updateReadingSection() {
+      const threshold = (document.querySelector('.gd-masthead')?.getBoundingClientRect().bottom ?? 0) + 45
+      const past = article?.sections.filter(item => (document.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= threshold)
+      const current = past?.[past.length - 1]?.id
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      setReadingSection((atEnd && section?.id) || current || article?.sections[0]?.id || '')
+    }
+    updateReadingSection()
+    window.addEventListener('scroll', updateReadingSection, { passive: true })
+    window.addEventListener('resize', updateReadingSection)
+    return () => {
+      window.removeEventListener('scroll', updateReadingSection)
+      window.removeEventListener('resize', updateReadingSection)
+    }
+  }, [article, section])
+
+  function changeAppearance(value: string) {
+    const next = value === 'dark' ? 'dark' : 'light'
+    setAppearance(next)
+    try { localStorage.setItem('portfolio-guidelines-appearance', next) } catch { /* The selected theme still applies. */ }
+  }
+
+  return <div className="gd" data-guide-theme={appearance}>
+    <Helmet>
+      <title>{title}</title>
+      <meta name="description" content="Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio." />
+      <link rel="canonical" href="https://designwhich.works/guidelines/" />
+    </Helmet>
+    <a className="skip-to-content" href="#guidelines-content" onClick={event => {
+      event.preventDefault()
+      main.current?.focus()
+    }}>Skip to content</a>
+    <header className="gd-masthead">
+      <div className="gd-width gd-masthead-row">
+        <a className="gd-wordmark" href={guideHash()}>
+          <span className="gd-signature">Parth Pawar</span>
+          <span>{guidelinesTitle}</span>
+        </a>
+        <div className="gd-tools">
+          <label>Appearance<select value={appearance} onChange={event => changeAppearance(event.target.value)}>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label>
+          <a className="gd-back" href="/"><Icon name="arrow" />Back to portfolio</a>
+        </div>
+      </div>
+    </header>
+    {!article ? <main className="gd-width gd-landing" id="guidelines-content" ref={main} tabIndex={-1}>
+      <header>
+        <h1 ref={heading} tabIndex={-1}>Portfolio <span>Design Guidelines</span></h1>
+        <p>Principles, patterns, and project decisions from designwhich.works.</p>
+      </header>
+      <section>
+        <div className="gd-section-title"><h2>Start here</h2><a href="#all-topics">All topics <Icon name="arrow" /></a></div>
+        <LandingCards cards={startCards} />
+      </section>
+      <section>
+        <h2>Examples and assets</h2>
+        <LandingCards cards={exampleCards} />
+      </section>
+      <section id="all-topics">
+        <div className="gd-section-title"><h2>All topics</h2><a href={guideHash('brand', 'resources')}>Resources</a></div>
+        <ul className="gd-all-topics">
+          {groups.map(({ article }) => <li key={article.id}>
+            <a href={guideHash(article.id)}><strong>{article.title}</strong><span>{article.intro}</span><Icon name="chevron" /></a>
+          </li>)}
+        </ul>
+      </section>
+    </main> : <div className="gd-width gd-columns">
+      <div className="gd-desktop-menu"><TopicNavigation key={article.id} active={article.id} /></div>
+      <div className="gd-mobile-menu">
+        <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Browse topics<Icon name="chevron" /></button>
+        <dialog ref={dialog} className="gd-dialog" aria-labelledby="gd-dialog-title" onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close()
+        }}>
+          <div className="gd-dialog-content">
+            <div className="gd-dialog-heading"><h2 id="gd-dialog-title">Topics</h2><button type="button" aria-label="Close topics" onClick={() => dialog.current?.close()}><Icon name="close" /></button></div>
+            <TopicNavigation active={article.id} onNavigate={() => dialog.current?.close()} />
+          </div>
+        </dialog>
+      </div>
+      <main className="gd-article" id="guidelines-content" key={article.id} ref={main} tabIndex={-1}>
+        <header className="gd-article-header">
+          <h1 ref={heading} tabIndex={-1}>{article.title}</h1>
+          <p>{article.intro}</p>
+          <Artwork icon={article.icon} color={artworkColors.get(article.id)} />
+        </header>
+        <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
+        {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>
+          <h2>{item.title}</h2>
+          {item.text && <p>{item.text}</p>}
+          {group && item.id === 'topics' && <TopicList group={group} />}
+          {item.tokens && <TokenList tokens={item.tokens} />}
+          {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}
+          {item.demo && <GuideExample kind={item.demo} />}
+          {item.links && <ul className="gd-links">{item.links.map(link => (
+            <li key={link.to}><a href={link.to}>{link.label}<Icon name="arrow" /></a></li>
+          ))}</ul>}
+        </section>)}
+      </main>
+      <aside className="gd-on-page">
+        <nav aria-label="Layouts and devices">
+          <h2>Layouts and devices</h2>
+          <div className="gd-devices">
+            {['desktop', 'tablet', 'mobile'].map(device => <a href={guideHash('layout', device)} aria-label={device} key={device}><Icon name={device} /></a>)}
+          </div>
+        </nav>
+        <Contents topic={article.id} items={article.sections} current={readingSection} />
+      </aside>
+    </div>}
+  </div>
+}

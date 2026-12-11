@@ -36,6 +36,7 @@ const routeLabels = new Map([
   ['crypto', 'Crypto & Payments'],
   ['ai-wearables', 'AI & Wearables'],
   ['playbook', 'Design Playbook'],
+  ['guidelines', 'Design Guidelines'],
   ['motion', 'Motion Design'],
   ['motion/vishwa-conclave-motion', 'VishwaConclave — A Campaign System in Motion'],
   ['motion/mentra-motion-language', 'Mentra — Sell the Moment, Then the Hardware'],
@@ -80,6 +81,7 @@ const routeDescriptions = new Map([
   ['work', 'Selected work by Parth Pawar across AI wearables, fintech, UX design, creative technology, installations, and brand systems.'],
   ['about', 'About Parth Pawar, Product Designer and Head of UI/UX at Mentra.'],
   ['accessibility', 'Accessibility notes and commitments for the portfolio of Parth Pawar.'],
+  ['guidelines', 'Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio.'],
   ['playbook', 'Principles, methods, and practical notes from Parth Pawar on designing trustworthy product systems.'],
   ['motion', 'Motion direction and animation systems by Parth Pawar across campaign, brand, product, and social storytelling.'],
   ['motion/vishwa-conclave-motion', 'Creative direction for VishwaConclave, connecting original theme films, speaker reveals, web, merchandise, and event programming into one campaign rhythm.'],
@@ -191,7 +193,7 @@ function withRouteMeta(html, route, { noindex = false } = {}) {
   const label = routeLabels.get(canonicalRoute) || titleCase(canonicalRoute)
   const title = `${label} · Parth Pawar`
   const description = routeDescriptions.get(canonicalRoute) || `${label}, a product design case study by Parth Pawar.`
-  const url = canonicalRoute ? `${siteOrigin}/${canonicalRoute}` : `${siteOrigin}/`
+  const url = canonicalRoute === 'guidelines' ? `${siteOrigin}/guidelines/` : canonicalRoute ? `${siteOrigin}/${canonicalRoute}` : `${siteOrigin}/`
   let output = html
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/<link rel="canonical" href="[^"]*"[^>]*\/>/, `<link rel="canonical" href="${url}" data-rh="true" />`)

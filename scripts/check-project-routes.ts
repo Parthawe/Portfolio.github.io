@@ -1,6 +1,8 @@
 import { experienceRegistry } from '../src/data/projectExperiences'
-import { routableProjects } from '../src/data/projects'
+import { isRequestAccessProject, routableProjects, visibleProjects } from '../src/data/projects'
 import { projectRoutes } from '../src/data/projectRoutes'
+import { articles, groups, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
+import { projectGuides } from '../src/pages/guidelines/projectGuides'
 
 const registrySlugs = routableProjects.map((project) => project.slug)
 const routeSlugs = projectRoutes.map((route) => route.slug)
@@ -21,3 +23,35 @@ if (experienceRegistry.some(item => !item.evidence || !item.label)) throw new Er
 const implementedPublicExperiences = new Set(['/shuffle/simulation', '/typeface/workshop'])
 if (experienceRegistry.some(item => item.status === 'approved' && !implementedPublicExperiences.has(item.href))) throw new Error('Approval requires an implemented public renderer, not a redirect to the same experience URL')
 console.log(`[experiences] audited ${experienceSlugs.length} projects; ${experienceRegistry.filter(item => item.status === 'approved').length} approved`)
+
+const listedSlugs = visibleProjects.map(project => project.slug)
+const guideSlugs = Object.keys(projectGuides)
+const missingGuides = listedSlugs.filter(slug => !guideSlugs.includes(slug))
+const extraGuides = guideSlugs.filter(slug => !listedSlugs.includes(slug))
+if (missingGuides.length || extraGuides.length) {
+  throw new Error(`Guidelines must cover exactly the public listings. Missing: ${missingGuides.join(', ')}. Extra: ${extraGuides.join(', ')}.`)
+}
+if (projectArticles.length !== listedSlugs.length || groups.flatMap(group => [group.article, ...group.children]).length !== articles.size) {
+  throw new Error('Guideline topic IDs must be unique and all project guides must render')
+}
+for (const project of visibleProjects) {
+  const entry = projectGuides[project.slug]
+  const evidence = articles.get(`project-${project.slug}`)?.sections.find(section => section.id === 'public-evidence')?.links
+  const label = isRequestAccessProject(project) ? 'Open the public glimpse' : 'Open the case study and credits'
+  if (Object.values(entry).some(text => !text.trim()) || evidence?.length !== 1 || evidence[0].label !== label || evidence[0].to !== `/${project.slug}/`) {
+    throw new Error(`Guideline for ${project.slug} is missing public evidence or an authored entry`)
+  }
+}
+for (const article of articles.values()) {
+  if (new Set(article.sections.map(section => section.id)).size !== article.sections.length) throw new Error(`Duplicate guideline section in ${article.id}`)
+  for (const section of article.sections) {
+    for (const link of section.links || []) {
+      if (!link.to.startsWith('#')) continue
+      const resolved = resolveGuide(link.to)
+      if (!resolved.article || (link.to.split('/').length > 2 && !resolved.section)) {
+        throw new Error(`Broken guideline link from ${article.id}/${section.id}: ${link.to}`)
+      }
+    }
+  }
+}
+console.log(`[guidelines] verified ${listedSlugs.length} published guides and all internal topic links`)
