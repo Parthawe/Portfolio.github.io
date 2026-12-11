@@ -1,0 +1,79 @@
+/* Designwhich.works Project Design Standard · v1.0.0
+   https://designwhich.works/guidelines/standard.md
+   Apply data-theme="light" or data-theme="dark" to <html> to choose an appearance.
+   When no choice is set, the starter follows the system appearance. */
+
+:root {
+  color-scheme: light;
+  --project-canvas: #fafaf8;
+  --project-surface: #ffffff;
+  --project-text: #1a1a1a;
+  --project-muted: #535353;
+  --project-border: #74757a;
+  --project-link: #17499c;
+  --project-focus: #17499c;
+  --project-accent: #17499c;
+  --project-on-accent: #ffffff;
+
+  --project-font-body: system-ui, sans-serif;
+  --project-font-display: var(--project-font-body);
+  --project-text-sm: .875rem;
+  --project-text-base: 1rem;
+  --project-text-lg: 1.125rem;
+  --project-text-title: clamp(1.75rem, 4vw, 3rem);
+  --project-leading-body: 1.6;
+  --project-leading-title: 1.12;
+  --project-reading-width: 68ch;
+
+  --project-space-1: .25rem;
+  --project-space-2: .5rem;
+  --project-space-3: .75rem;
+  --project-space-4: 1rem;
+  --project-space-5: 1.5rem;
+  --project-space-6: 2rem;
+  --project-space-8: 3rem;
+  --project-gutter: clamp(1rem, 4vw, 3rem);
+  --project-radius-sm: .25rem;
+  --project-radius: .5rem;
+  --project-radius-lg: .75rem;
+  --project-target-size: 2.75rem;
+  --project-focus-width: 2px;
+  --project-focus-offset: 3px;
+  --project-motion-fast: 180ms;
+  --project-motion-base: 360ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --project-canvas: #181818;
+  --project-surface: #232323;
+  --project-text: #f4f4f1;
+  --project-muted: #c0c0c0;
+  --project-border: #85858d;
+  --project-link: #afd1ff;
+  --project-focus: #afd1ff;
+  --project-accent: #afd1ff;
+  --project-on-accent: #172138;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --project-canvas: #181818;
+    --project-surface: #232323;
+    --project-text: #f4f4f1;
+    --project-muted: #c0c0c0;
+    --project-border: #85858d;
+    --project-link: #afd1ff;
+    --project-focus: #afd1ff;
+    --project-accent: #afd1ff;
+    --project-on-accent: #172138;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --project-motion-fast: 0ms;
+    --project-motion-base: 0ms;
+  }
+}

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
 import GuideExample from './Examples'
+import ProjectStandard, { standardVersion } from './ProjectStandard'
+import { standardPath, starterCssPath } from './standardContent'
 import portfolioTokenSource from '../../styles/tokens.css?raw'
 import './guidelines.css'
 
@@ -32,7 +34,7 @@ function Icon({ name }: { name: string }) {
   </svg>
 }
 
-const startCards = [['design-principles', 'violet'], ['foundations', 'blue'], ['evidence', 'teal']] as const
+const startCards = [['start-project', 'violet'], ['design-principles', 'blue'], ['foundations', 'teal']] as const
 const exampleCards = [['components', 'blue'], ['projects', 'violet'], ['logos', 'blue']] as const
 const artworkColors = new Map<string, string>([...startCards, ...exampleCards])
 
@@ -245,7 +247,7 @@ export default function GuidelinesPage() {
     {!article ? <main className="gd-width gd-landing" id="guidelines-content" ref={main} tabIndex={-1}>
       <header>
         <h1 ref={heading} tabIndex={-1}>Portfolio <span>Design Guidelines</span></h1>
-        <p>Principles, patterns, and project decisions from designwhich.works.</p>
+        <p>One design standard for starting, building, and reviewing projects.</p>
       </header>
       <section>
         <div className="gd-section-title"><h2>Start here</h2><a href="#all-topics">All topics <Icon name="arrow" /></a></div>
@@ -280,12 +282,18 @@ export default function GuidelinesPage() {
         <header className="gd-article-header">
           <h1 ref={heading} tabIndex={-1}>{article.title}</h1>
           <p>{article.intro}</p>
+          {article.id === 'start-project' && <ul className="gd-standard-links">
+            <li>Version {standardVersion}</li>
+            <li><a href={standardPath}>Read the plain-text standard</a></li>
+            <li><a href={starterCssPath} download>Download web tokens</a></li>
+          </ul>}
           <Artwork icon={article.icon} color={artworkColors.get(article.id)} />
         </header>
         <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
         {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>
           <h2>{item.title}</h2>
           {item.text && <p>{item.text}</p>}
+          {article.id === 'start-project' && <ProjectStandard sectionId={item.id} />}
           {group && item.id === 'topics' && <TopicList group={group} />}
           {item.tokens && <TokenList tokens={item.tokens} />}
           {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}

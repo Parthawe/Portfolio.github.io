@@ -238,3 +238,11 @@
   .gd-dialog-heading button { width: 40px; height: 40px; background: transparent; border: 1px solid var(--gd-rule); border-radius: 8px; }
   .gd-dialog .gd-nav-groups a, .gd-dialog .gd-nav-parent button { min-height: 44px; }
 }
+
+.gd .gd-standard-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding: 0; list-style: none; font-size: 14px; color: var(--gd-secondary); }
+.gd-copy-block { margin-top: 16px; border: 1px solid var(--gd-rule); border-radius: 8px; overflow: hidden; }
+.gd-copy-block > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px; background: var(--gd-surface); }
+.gd-copy-block button { border: 1px solid var(--gd-strong-rule); border-radius: 6px; background: var(--gd-surface); padding: 6px 10px; min-height: 38px; font-size: 14px; }
+.gd-copy-block button:hover { color: var(--gd-link); border-color: var(--gd-link); }
+.gd-copy-block [role="status"] { font-size: 14px; color: var(--gd-secondary); }
+.gd-copy-block pre { margin: 0; padding: 12px; border-top: 1px solid var(--gd-rule); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }

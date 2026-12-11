@@ -1,6 +1,8 @@
 # Design guidelines
 
-The public reference lives at `/guidelines/`. Use the existing playbook, portfolio design system, shared CSS tokens, and public case studies as the editorial source.
+The public reference lives at `/guidelines/`. Start a new project by pointing collaborators to `/guidelines/standard.md`. It is the versioned project standard and the source for the rendered kickoff guide. Update the Markdown to change a rule or template. If section headings change, update `standardContent.ts` while preserving existing link IDs. The portable web starter is at `/guidelines/web-tokens.css`. Keep its version aligned with the standard.
+
+Use the existing playbook, portfolio design system, shared CSS tokens, and public case studies as the editorial sources for the examples.
 
 - Add an entry for each addition to the public listings in `src/pages/guidelines/projectGuides.ts`. Record the context, one design decision, a public artifact with credits, and a concrete review prompt. Keep proposal and prototype labels from the source.
 - Keep request-access notes grounded in the public glimpse. The guidelines must contain only material that can ship on a public static site.

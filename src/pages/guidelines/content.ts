@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS, isRequestAccessProject, visibleProjects } from '../../data/projects'
 import { projectGuides } from './projectGuides'
+import { standardSections } from './standardContent'
 
 export type GuideLink = { label: string; to: string }
 export type GuideSection = {
@@ -70,6 +71,7 @@ export const projectCategories = new Map(visibleProjects.map(project => [
 
 export const groups: GuideGroup[] = [
   index('getting-started', 'Getting started', 'Start with the decision someone needs to make and the evidence they need to make it.', 'layers', [
+    article('start-project', 'Start a new project', 'Apply the shared rules from kickoff through release. Use the versioned standard and adapt the project-specific decisions to your audience, platform, and brand.', 'file', ...standardSections),
     article('design-principles', 'Design principles', 'Make the next step legible, show the work, and use prototypes to test the uncertain part.', 'layers',
       section('start-with-the-task', 'Start with the task', 'Name what the person needs to decide. Keep the current object, state, and next action identifiable before refining the visual treatment.'),
       section('show-evidence', 'Show the evidence near the claim', 'Pair decisions with a public artifact that lets a reader see what changed. Describe whether the artifact is a concept, a prepared demo, or a shipped experience.', { links: [topicLink('Citations and evidence', 'evidence')] }),
@@ -143,7 +145,7 @@ export const groups: GuideGroup[] = [
   ], [{ label: 'Browse the project reference', to: guideHash('projects') }], [
     section('start-with-the-task', 'Start with the task', 'Use a project card when someone needs to choose what to read next. Use a chapter menu to move within a story. Open an overlay when someone needs to inspect an artifact and return to the same place.'),
   ]),
-  index('projects', 'Projects', 'Design decisions, supporting artifacts, and review prompts from the public portfolio.', 'file', projectArticles),
+  index('projects', 'Projects', 'Examples of how shared principles apply to different products, platforms, and materials.', 'file', projectArticles),
   index('brand', 'Brand', 'Use the published identity assets and preserve the context of each project.', 'palette', [
     article('logos', 'Logos and identity', 'The Parth Pawar portfolio and Design for Studio each have their own identity assets.', 'palette',
       section('portfolio', 'Portfolio identity', 'Use the existing portfolio signature and editorial type. Keep original project marks and contributor credits together.', { links: [{ label: 'View the portfolio signature', to: '/Assets/favicon.svg' }] }),

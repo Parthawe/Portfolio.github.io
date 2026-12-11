@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { experienceRegistry } from '../src/data/projectExperiences'
 import { isRequestAccessProject, routableProjects, visibleProjects } from '../src/data/projects'
 import { projectRoutes } from '../src/data/projectRoutes'
 import { articles, groups, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
 import { projectGuides } from '../src/pages/guidelines/projectGuides'
+import { readProjectStandard, standardPath, standardSections, starterCssPath } from '../src/pages/guidelines/standardContent'
 
 const registrySlugs = routableProjects.map((project) => project.slug)
 const routeSlugs = projectRoutes.map((route) => route.slug)
@@ -55,3 +57,22 @@ for (const article of articles.values()) {
   }
 }
 console.log(`[guidelines] verified ${listedSlugs.length} published guides and all internal topic links`)
+
+const standardUrl = new URL(`../public${standardPath}`, import.meta.url)
+const starterUrl = new URL(`../public${starterCssPath}`, import.meta.url)
+const standard = readProjectStandard(readFileSync(standardUrl, 'utf8'))
+const starterCss = readFileSync(starterUrl, 'utf8')
+if (!standard.version || !starterCss.startsWith(`/* Designwhich.works Project Design Standard · v${standard.version}\n`)) {
+  throw new Error('The web starter and project standard must use the same version')
+}
+if (standard.bodies.size !== standardSections.length) throw new Error('The public project standard and website sections must agree')
+for (const section of standardSections) {
+  const { section: webSection } = resolveGuide(`#guidelines/start-project/${section.id}`)
+  const body = standard.bodies.get(section.title)
+  if (!webSection || !body || ('copyLabel' in section && !/^\`\`\`text$/m.test(body))) {
+    throw new Error(`Missing project standard section or template: ${section.title}`)
+  }
+}
+const kickoff = standard.bodies.get('Start a project')
+if (!kickoff?.includes(`https://designwhich.works${standardPath}`)) throw new Error('Kickoff snippet must reference the standalone project standard')
+console.log(`[guidelines] verified project standard v${standard.version}, copyable templates, and web starter version`)
