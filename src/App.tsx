@@ -130,7 +130,6 @@ export default function App() {
           {ExperiencePreviewPage && <Route path="/experience-preview/:project" element={<ExperiencePreviewPage />} />}
           <Route path="/typeface/workshop" element={<TypefaceWorkshopPage/>}/>
         </Route>
-        <Route path="/guidelines" element={<GuidelinesPage />} />
         <Route path="/after-hours" element={<AfterHoursPage />} />
         <Route path="/project-experiences" element={<PhysicalWorldPage />} />
         <Route path="/:project/prototype" element={<PhysicalWorldPage />} />
@@ -138,6 +137,7 @@ export default function App() {
         <Route path="/:project/world" element={<PhysicalWorldPage />} />
         <Route path="/shuffle/simulation" element={<ShuffleSimulationPage />} />
         <Route element={<RootLayout />}>
+          <Route path="/guidelines" element={<GuidelinesPage />} />
           {ExperiencePreviewPage && <Route path="/experience-preview" element={<ExperiencePreviewPage />} />}
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />

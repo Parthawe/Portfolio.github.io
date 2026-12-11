@@ -430,6 +430,7 @@ export default function RouteSeo() {
   const pathname = location.pathname === '/'
     ? '/'
     : location.pathname.replace(/\/+$/, '')
+  if (pathname === '/guidelines') return null
   const meta = getRouteMeta(pathname)
 
   return (

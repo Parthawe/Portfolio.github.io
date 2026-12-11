@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
+import Nav from '../../components/Nav'
+import { useThemeMode } from '../../hooks/useThemeMode'
 import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
 import GuideExample from './Examples'
 import ComponentPreview from './ComponentPreview'
@@ -178,20 +180,11 @@ function TopicNavigation({ active, onNavigate }: { active?: string; onNavigate?:
   </nav>
 }
 
-function readAppearance() {
-  try {
-    const saved = localStorage.getItem('portfolio-guidelines-appearance')
-    if (saved === 'light' || saved === 'dark') return saved
-  } catch { /* Storage may be unavailable. */ }
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
 export default function GuidelinesPage() {
-  const [appearance, setAppearance] = useState(readAppearance)
+  const dark = useThemeMode()
   const [hash, setHash] = useState(() => window.location.hash)
   const [readingSection, setReadingSection] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
-  const main = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const { article, section } = resolveGuide(hash)
   const group = article && groups.find(group => group.article.id === article.id)
@@ -209,6 +202,10 @@ export default function GuidelinesPage() {
   }, [])
 
   useEffect(() => {
+    if (hash === '#all-topics') {
+      document.getElementById('all-topics')?.scrollIntoView({ behavior: 'instant' })
+      return
+    }
     if (hash && !hash.startsWith('#guidelines')) return
     const target = section ? document.getElementById(section.id) : heading.current
     target?.focus({ preventScroll: true })
@@ -219,7 +216,7 @@ export default function GuidelinesPage() {
   useEffect(() => {
     if (!article) return
     function updateReadingSection() {
-      const threshold = (document.querySelector('.gd-masthead')?.getBoundingClientRect().bottom ?? 0) + 45
+      const threshold = (document.getElementById('nav')?.getBoundingClientRect().bottom ?? 0) + 45
       const past = article?.sections.filter(item => (document.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= threshold)
       const current = past?.[past.length - 1]?.id
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
@@ -234,113 +231,94 @@ export default function GuidelinesPage() {
     }
   }, [article, section])
 
-  function changeAppearance(value: string) {
-    const next = value === 'dark' ? 'dark' : 'light'
-    setAppearance(next)
-    try { localStorage.setItem('portfolio-guidelines-appearance', next) } catch { /* The selected theme still applies. */ }
-  }
-
-  return <div className="gd" data-guide-theme={appearance}>
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content="Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio." />
-      <link rel="canonical" href="https://designwhich.works/guidelines/" />
-    </Helmet>
-    <a className="skip-to-content" href="#guidelines-content" onClick={event => {
-      event.preventDefault()
-      main.current?.focus()
-    }}>Skip to content</a>
-    <header className="gd-masthead">
-      <div className="gd-width gd-masthead-row">
-        <a className="gd-wordmark" href={guideHash()}>
-          <span className="gd-signature">Parth Pawar</span>
-          <span>{guidelinesTitle}</span>
-        </a>
-        <div className="gd-tools">
-          <label>Appearance<select value={appearance} onChange={event => changeAppearance(event.target.value)}>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select></label>
-          <a className="gd-back" href="/"><Icon name="arrow" />Back to portfolio</a>
-        </div>
-      </div>
-    </header>
-    {!article ? <main className="gd-width gd-landing" id="guidelines-content" ref={main} tabIndex={-1}>
-      <header>
-        <h1 ref={heading} tabIndex={-1}>Portfolio <span>Design Guidelines</span></h1>
-        <p>One design standard for starting, building, and reviewing projects.</p>
-      </header>
-      <section>
-        <div className="gd-section-title"><h2>Start here</h2><a href="#all-topics">All topics <Icon name="arrow" /></a></div>
-        <LandingCards cards={startCards} />
-      </section>
-      <section>
-        <h2>Examples and assets</h2>
-        <LandingCards cards={exampleCards} />
-      </section>
-      <section id="all-topics">
-        <div className="gd-section-title"><h2>All topics</h2><a href={guideHash('brand', 'resources')}>Resources</a></div>
-        <ul className="gd-all-topics">
-          {groups.map(({ article }) => <li key={article.id}>
-            <a href={guideHash(article.id)}><strong>{article.title}</strong><span>{article.intro}</span><Icon name="chevron" /></a>
-          </li>)}
-        </ul>
-      </section>
-    </main> : <div className="gd-width gd-columns">
-      <div className="gd-desktop-menu"><TopicNavigation key={article.id} active={article.id} /></div>
-      <div className="gd-mobile-menu">
-        <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Browse topics<Icon name="chevron" /></button>
-        <dialog ref={dialog} className="gd-dialog" aria-labelledby="gd-dialog-title" onClick={event => {
-          if (event.target === event.currentTarget) dialog.current?.close()
-        }}>
-          <div className="gd-dialog-content">
-            <div className="gd-dialog-heading"><h2 id="gd-dialog-title">Topics</h2><button type="button" aria-label="Close topics" onClick={() => dialog.current?.close()}><Icon name="close" /></button></div>
-            <TopicNavigation active={article.id} onNavigate={() => dialog.current?.close()} />
-          </div>
-        </dialog>
-      </div>
-      <main className="gd-article" id="guidelines-content" key={article.id} ref={main} tabIndex={-1}>
-        <header className="gd-article-header">
-          <h1 ref={heading} tabIndex={-1}>{article.title}</h1>
-          <p>{article.intro}</p>
-          {article.id === 'components' && <ul className="gd-standard-links">
-            <li><a href={guideHash('components', 'topics')}>Search the library</a></li>
-            <li><a href={componentReferencePath}>Read the plain-text reference</a></li>
-          </ul>}
-          {article.id === 'start-project' && <ul className="gd-standard-links">
-            <li>Version {standardVersion}</li>
-            <li><a href={standardPath}>Read the plain-text standard</a></li>
-            <li><a href={starterCssPath} download>Download web tokens</a></li>
-          </ul>}
-          <Artwork icon={article.icon} color={artworkColors.get(article.id)} />
+  return <>
+    <Nav />
+    <div className="gd" data-guide-theme={dark ? 'dark' : 'light'} data-preserve-copy>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content="Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio." />
+        <link rel="canonical" href="https://designwhich.works/guidelines/" />
+      </Helmet>
+      {article && <div className="gd-width gd-guide-home">
+        <a href={guideHash()}><Icon name="arrow" />Design guidelines</a>
+      </div>}
+      {!article ? <main className="gd-width gd-landing" id="main-content" tabIndex={-1}>
+        <header>
+          <h1 ref={heading} tabIndex={-1}>Portfolio <span>Design Guidelines</span></h1>
+          <p>One design standard for starting, building, and reviewing projects.</p>
         </header>
-        <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
-        {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>
-          <h2>{item.title}</h2>
-          {item.text && <p>{item.text}</p>}
-          {article.id === 'start-project' && <ProjectStandard sectionId={item.id} />}
-          {group && item.id === 'topics' && (article.id === 'components' ? <ComponentIndex group={group} /> : <TopicList group={group} />)}
-          {item.tokens && <TokenList tokens={item.tokens} />}
-          {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}
-          {item.demo && <GuideExample kind={item.demo} />}
-          {item.componentExample && <ComponentPreview example={item.componentExample} />}
-          {item.sources && <ul className="gd-links gd-source-links">{item.sources.map(path => (
-            <li key={path}><a href={`https://github.com/Parthawe/Portfolio.github.io/blob/main/${path}`}><code>{path.replace(/^src\//, '')}</code><Icon name="arrow" /></a></li>
-          ))}</ul>}
-          {item.links && <ul className="gd-links">{item.links.map(link => (
-            <li key={link.to}><a href={link.to}>{link.label}<Icon name="arrow" /></a></li>
-          ))}</ul>}
-        </section>)}
-      </main>
-      <aside className="gd-on-page">
-        <nav aria-label="Layouts and devices">
-          <h2>Layouts and devices</h2>
-          <div className="gd-devices">
-            {['desktop', 'tablet', 'mobile'].map(device => <a href={guideHash('layout', device)} aria-label={device} key={device}><Icon name={device} /></a>)}
-          </div>
-        </nav>
-        <Contents topic={article.id} items={article.sections} current={readingSection} />
-      </aside>
-    </div>}
-  </div>
+        <section>
+          <div className="gd-section-title"><h2>Start here</h2><a href="#all-topics">All topics <Icon name="arrow" /></a></div>
+          <LandingCards cards={startCards} />
+        </section>
+        <section>
+          <h2>Examples and assets</h2>
+          <LandingCards cards={exampleCards} />
+        </section>
+        <section id="all-topics">
+          <div className="gd-section-title"><h2>All topics</h2><a href={guideHash('brand', 'resources')}>Resources</a></div>
+          <ul className="gd-all-topics">
+            {groups.map(({ article }) => <li key={article.id}>
+              <a href={guideHash(article.id)}><strong>{article.title}</strong><span>{article.intro}</span><Icon name="chevron" /></a>
+            </li>)}
+          </ul>
+        </section>
+      </main> : <div className="gd-width gd-columns">
+        <div className="gd-desktop-menu"><TopicNavigation key={article.id} active={article.id} /></div>
+        <div className="gd-mobile-menu">
+          <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Browse topics<Icon name="chevron" /></button>
+          <dialog ref={dialog} className="gd-dialog" aria-labelledby="gd-dialog-title" onClick={event => {
+            if (event.target === event.currentTarget) dialog.current?.close()
+          }}>
+            <div className="gd-dialog-content">
+              <div className="gd-dialog-heading"><h2 id="gd-dialog-title">Topics</h2><button type="button" aria-label="Close topics" onClick={() => dialog.current?.close()}><Icon name="close" /></button></div>
+              <TopicNavigation active={article.id} onNavigate={() => dialog.current?.close()} />
+            </div>
+          </dialog>
+        </div>
+        <main className="gd-article" id="main-content" key={article.id} tabIndex={-1}>
+          <header className="gd-article-header">
+            <h1 ref={heading} tabIndex={-1}>{article.title}</h1>
+            <p>{article.intro}</p>
+            {article.id === 'components' && <ul className="gd-standard-links">
+              <li><a href={guideHash('components', 'topics')}>Search the library</a></li>
+              <li><a href={componentReferencePath}>Read the plain-text reference</a></li>
+            </ul>}
+            {article.id === 'start-project' && <ul className="gd-standard-links">
+              <li>Version {standardVersion}</li>
+              <li><a href={standardPath}>Read the plain-text standard</a></li>
+              <li><a href={starterCssPath} download>Download web tokens</a></li>
+            </ul>}
+            <Artwork icon={article.icon} color={artworkColors.get(article.id)} />
+          </header>
+          <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
+          {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>
+            <h2>{item.title}</h2>
+            {item.text && <p>{item.text}</p>}
+            {article.id === 'start-project' && <ProjectStandard sectionId={item.id} />}
+            {group && item.id === 'topics' && (article.id === 'components' ? <ComponentIndex group={group} /> : <TopicList group={group} />)}
+            {item.tokens && <TokenList tokens={item.tokens} />}
+            {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}
+            {item.demo && <GuideExample kind={item.demo} />}
+            {item.componentExample && <ComponentPreview example={item.componentExample} />}
+            {item.sources && <ul className="gd-links gd-source-links">{item.sources.map(path => (
+              <li key={path}><a href={`https://github.com/Parthawe/Portfolio.github.io/blob/main/${path}`}><code>{path.replace(/^src\//, '')}</code><Icon name="arrow" /></a></li>
+            ))}</ul>}
+            {item.links && <ul className="gd-links">{item.links.map(link => (
+              <li key={link.to}><a href={link.to}>{link.label}<Icon name="arrow" /></a></li>
+            ))}</ul>}
+          </section>)}
+        </main>
+        <aside className="gd-on-page">
+          <nav aria-label="Layouts and devices">
+            <h2>Layouts and devices</h2>
+            <div className="gd-devices">
+              {['desktop', 'tablet', 'mobile'].map(device => <a href={guideHash('layout', device)} aria-label={device} key={device}><Icon name={device} /></a>)}
+            </div>
+          </nav>
+          <Contents topic={article.id} items={article.sections} current={readingSection} />
+        </aside>
+      </div>}
+    </div>
+  </>
 }
