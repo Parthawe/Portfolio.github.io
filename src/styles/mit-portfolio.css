@@ -120,43 +120,6 @@
 
 .mit-teaching-link { margin-top: .75rem; }
 
-.mit-performance {
-  max-width: 780px;
-  margin: 1.5rem 0;
-}
-
-.mit-performance video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #111110;
-}
-
-.mit-performance figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-  padding-block: .75rem;
-  color: var(--ink-70);
-  font-size: var(--text-sm);
-}
-
-.mit-performance__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-}
-
-.mit-performance a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-
 .mit-projects .mit-project--featured {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;

@@ -4,8 +4,6 @@ import Footer from '../components/Footer'
 import Nav from '../components/Nav'
 import '../styles/mit-portfolio.css'
 
-const performancePath = '/Assets/films/jugalbandi.mp4'
-
 const groups = [
   {
     id: 'future-sketches',
@@ -24,14 +22,6 @@ const groups = [
         description: 'I built a 200-light sculpture so visitors could follow a handwritten letter through a neural network. The film shows the original installation responding.',
         to: '/enigma#cs-film',
         action: 'Watch the original installation',
-      },
-      {
-        name: 'Shuffle',
-        image: '/Assets/mockups/projects/shuffle_16x9.webp',
-        alt: 'The original Shuffle board with labeled motorized faders',
-        description: 'I designed and fabricated a game about balancing student life. Push one motorized fader and the others move.',
-        to: '/shuffle#cs-film',
-        action: 'Watch the physical board in use',
       },
     ],
     supporting: [
@@ -69,22 +59,21 @@ const groups = [
     ],
   },
   {
-    id: 'opera-of-the-future',
-    name: 'Opera of the Future',
-    heading: 'Making room for a musical answer',
-    index: 'Jugalbandi performance and instruments',
-    intro: 'Jugalbandi grew out of the call and response of a Hindustani duet. I wanted to hear how a machine might answer a musician.',
-    guide: 'https://www.media.mit.edu/groups/opera-of-the-future/applicant-information/',
-    next: 'I’d give two performers control over when the same acoustic mechanisms can reply. I’d listen for how that timing affects when they leave space, overlap, or pass a phrase back.',
-    film: true,
+    id: 'tangible-media',
+    name: 'Tangible Media',
+    heading: 'Exploring a physical model together',
+    index: 'Shuffle and shared interaction',
+    intro: 'Shuffle makes a tradeoff something you can feel. I want to see what happens when two people can change the same model and compare how they understand it.',
+    guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
+    next: 'I’d build a shared version of Shuffle where two people can inspect and change one rule linking the sliders. I’d ask each person to explain a choice, then observe which assumptions they question or revise together.',
     projects: [
       {
-        name: 'Inside Jugalbandi',
-        image: '/Assets/Projects/Jugalbandi/Photos/538A3938_nsquare_23.webp',
-        alt: 'Hexa-18 controller showing its top and sensor faces',
-        description: 'I designed and fabricated Hexa-18 and the robotic flute, harp, and rainsticks. In the performance, the player’s flute phrase on Hexa-18 gets an answer from the robotic flute. The harp and rainsticks answer other voices.',
-        to: '/jugalbandi#cs-instrument',
-        action: 'Follow the gesture into the mechanism',
+        name: 'Shuffle',
+        image: '/Assets/mockups/projects/shuffle_16x9.webp',
+        alt: 'The original Shuffle board with labeled motorized faders',
+        description: 'I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time. Moving one slider changes the others according to rules I set.',
+        to: '/shuffle#cs-film',
+        action: 'Watch the physical board in use',
       },
     ],
   },
@@ -116,21 +105,6 @@ export default function MitPortfolioPage() {
                 <h2 id={`${group.id}-heading`}>{group.heading}</h2>
                 <p>{group.intro}</p>
               </header>
-              {group.film && (
-                <figure className="mit-performance">
-                  <video controls playsInline preload="none" poster="/Assets/mockups/projects/jugalbandi_16x9.webp" aria-label="Jugalbandi original performance">
-                    <source src={performancePath} type="video/mp4" />
-                    <track kind="captions" src="/Assets/captions/jugalbandi.en.vtt" srcLang="en" label="English (automatic captions)" />
-                  </video>
-                  <figcaption>
-                    <span>Jugalbandi · Original performance · Music begins at 0:20</span>
-                    <div className="mit-performance__links">
-                      <a href={`${performancePath}#t=20`}>Open at 0:20</a>
-                      <a href={performancePath}>Open the full recording</a>
-                    </div>
-                  </figcaption>
-                </figure>
-              )}
               <ol className="mit-projects" aria-label={`Selected work for ${group.name}`}>
                 {group.projects.map(project => (
                   <li key={project.name} className={'featured' in project && project.featured ? 'mit-project--featured' : undefined}>
