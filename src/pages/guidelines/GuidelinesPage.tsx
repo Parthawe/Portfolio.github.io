@@ -5,7 +5,8 @@ import { useThemeMode } from '../../hooks/useThemeMode'
 import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
 import GuideExample from './Examples'
 import ComponentPreview from './ComponentPreview'
-import { componentReferencePath, familySources } from './componentCatalog'
+import { KickoffArtwork, KickoffExample } from './Kickoff'
+import { componentEntries, componentReferencePath, familySources } from './componentCatalog'
 import ProjectStandard, { standardVersion } from './ProjectStandard'
 import { standardPath, starterCssPath } from './standardContent'
 import portfolioTokenSource from '../../styles/tokens.css?raw'
@@ -62,7 +63,7 @@ function LandingCards({ cards }: { cards: readonly (readonly [string, string])[]
     {cards.map(([id, color]) => {
       const topic = articles.get(id)!
       return <a className="gd-card" href={guideHash(id)} key={id}>
-        <Artwork icon={topic.icon} color={color} />
+        {id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={topic.icon} color={color} />}
         <span className="gd-card-label">{topic.title}<Icon name="arrow" /></span>
       </a>
     })}
@@ -109,15 +110,28 @@ function ComponentIndex({ group }: { group: GuideGroup }) {
     child.title, child.intro, ...(familySources[child.id] || []),
     ...child.sections.flatMap(section => [section.text || '', ...(section.checks || [])]),
   ].some(value => value.toLowerCase().includes(term)))
+  const normalized = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const entryTerm = normalized(term)
+  const entries = componentEntries.filter(entry =>
+    [entry.name, entry.purpose, entry.path].some(value => entryTerm
+      ? normalized(value).includes(entryTerm)
+      : value.toLowerCase().includes(term)),
+  )
   return <div className="gd-component-index">
     <label className="gd-filter">
       <Icon name="filter" />
       <input type="search" aria-label="Search component library" placeholder="Search components, states, or source files" value={query} onChange={event => setQuery(event.target.value)} />
     </label>
-    <p role="status">{matches.length ? matches.length === 1 ? '1 component family' : `${matches.length} component families` : 'No matching components.'}</p>
+    <p role="status">{matches.length ? matches.length === 1 ? '1 component family' : `${matches.length} component families` : 'No matching families.'} {entries.length ? `· ${entries.length} individual ${entries.length === 1 ? 'component' : 'components'}` : ''}</p>
     <div className="gd-topic-list"><ul>{matches.map(child => (
       <li key={child.id}><a href={guideHash(child.id, 'preview')}><strong>{child.title}</strong><Icon name="chevron" /><span>{child.intro}</span></a></li>
     ))}</ul></div>
+    {entries.length > 0 && <details className="gd-component-directory" open={term ? true : undefined}>
+      <summary>Browse {entries.length} individual {entries.length === 1 ? 'component' : 'components'}</summary>
+      <div className="gd-topic-list"><ul>{entries.map(entry => (
+        <li key={entry.id}><a href={guideHash(entry.family, entry.id)}><strong>{entry.name}</strong><Icon name="chevron" /><span>{entry.purpose}</span></a></li>
+      ))}</ul></div>
+    </details>}
   </div>
 }
 
@@ -186,10 +200,10 @@ export default function GuidelinesPage() {
   const [readingSection, setReadingSection] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const { article, section } = resolveGuide(hash)
+  const { article, section, component } = resolveGuide(hash)
   const group = article && groups.find(group => group.article.id === article.id)
   const guidelinesTitle = 'Design Guidelines'
-  const title = article ? `${article.title} · ${guidelinesTitle} · Parth Pawar` : `${guidelinesTitle} · Parth Pawar`
+  const title = [component?.name, article?.title, guidelinesTitle, 'Parth Pawar'].filter(Boolean).join(' · ')
 
   useEffect(() => {
     function updateHash() { setHash(window.location.hash) }
@@ -207,11 +221,12 @@ export default function GuidelinesPage() {
       return
     }
     if (hash && !hash.startsWith('#guidelines')) return
-    const target = section ? document.getElementById(section.id) : heading.current
+    const targetId = component?.id || section?.id
+    const target = targetId ? document.getElementById(targetId) : heading.current
     target?.focus({ preventScroll: true })
     if (section) target?.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [hash, section])
+  }, [hash, section, component])
 
   useEffect(() => {
     if (!article) return
@@ -289,19 +304,26 @@ export default function GuidelinesPage() {
               <li><a href={standardPath}>Read the plain-text standard</a></li>
               <li><a href={starterCssPath} download>Download web tokens</a></li>
             </ul>}
-            <Artwork icon={article.icon} color={artworkColors.get(article.id)} />
+            {article.id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={article.icon} color={artworkColors.get(article.id)} />}
           </header>
           <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
           {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>
             <h2>{item.title}</h2>
             {item.text && <p>{item.text}</p>}
             {article.id === 'start-project' && <ProjectStandard sectionId={item.id} />}
+            {article.id === 'start-project' && item.id === 'practice' && <KickoffExample />}
             {group && item.id === 'topics' && (article.id === 'components' ? <ComponentIndex group={group} /> : <TopicList group={group} />)}
             {item.tokens && <TokenList tokens={item.tokens} />}
             {item.checks && <ul className="gd-checks">{item.checks.map(check => <li key={check}>{check}</li>)}</ul>}
             {item.demo && <GuideExample kind={item.demo} />}
             {item.componentExample && <ComponentPreview example={item.componentExample} />}
-            {item.sources && <ul className="gd-links gd-source-links">{item.sources.map(path => (
+            {!!item.componentEntries?.length && <ul className="gd-source-entries">{item.componentEntries.map(entry => (
+              <li key={entry.id} id={entry.id} tabIndex={-1} className="gd-source-entry">
+                <h3>{entry.name}</h3><p>{entry.purpose}</p>
+                <a href={`https://github.com/Parthawe/Portfolio.github.io/blob/main/${entry.path}`}><code>{entry.path.replace(/^src\//, '')}</code><Icon name="arrow" /></a>
+              </li>
+            ))}</ul>}
+            {!!item.sources?.length && <ul className="gd-links gd-source-links">{item.sources.map(path => (
               <li key={path}><a href={`https://github.com/Parthawe/Portfolio.github.io/blob/main/${path}`}><code>{path.replace(/^src\//, '')}</code><Icon name="arrow" /></a></li>
             ))}</ul>}
             {item.links && <ul className="gd-links">{item.links.map(link => (

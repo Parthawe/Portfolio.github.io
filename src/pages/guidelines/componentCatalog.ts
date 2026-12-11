@@ -1,3 +1,5 @@
+import { componentPurposes } from './componentPurposes'
+
 type ComponentFamily = {
   id: string
   title: string
@@ -223,6 +225,27 @@ export const familyStyles: Record<string, string[]> = {
   'search-and-filters': ['src/styles/work-page.css'],
 }
 
+export type ComponentEntry = {
+  id: string
+  family: string
+  name: string
+  path: string
+  purpose: string
+}
+
+export const componentEntries = componentCatalog.flatMap(family =>
+  (familySources[family.id] || []).map(path => {
+    const name = path.split('/').pop()!.replace(/\.tsx$/, '')
+    return {
+      id: `component-${name.toLowerCase()}`,
+      family: family.id,
+      name,
+      path,
+      purpose: componentPurposes[name],
+    }
+  }),
+).sort((a, b) => a.name.localeCompare(b.name))
+
 export const componentReferencePath = '/guidelines/components.md'
 
 export function componentReference() {
@@ -238,7 +261,9 @@ export function componentReference() {
       family.use, '',
       ...family.states.map(state => `- ${state}`), '',
       family.checks, '',
-      ...[...(familySources[family.id] ?? []), ...(familyStyles[family.id] ?? [])].map(path =>
+      ...componentEntries.filter(entry => entry.family === family.id).map(entry =>
+        `- [${entry.name}](https://designwhich.works/guidelines/#guidelines/${family.id}/${entry.id}) · ${entry.purpose} [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/${entry.path})`),
+      ...(familyStyles[family.id] || []).map(path =>
         `- [${path}](https://github.com/Parthawe/Portfolio.github.io/blob/main/${path})`),
       '',
     ]),

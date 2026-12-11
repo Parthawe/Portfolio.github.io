@@ -4,7 +4,8 @@ import { isRequestAccessProject, routableProjects, visibleProjects } from '../sr
 import { projectRoutes } from '../src/data/projectRoutes'
 import { articles, groups, projectArticles, resolveGuide } from '../src/pages/guidelines/content'
 import { projectGuides } from '../src/pages/guidelines/projectGuides'
-import { componentCatalog, componentReference, componentReferencePath, familySources, familyStyles } from '../src/pages/guidelines/componentCatalog'
+import { componentCatalog, componentEntries, componentReference, componentReferencePath, familySources, familyStyles } from '../src/pages/guidelines/componentCatalog'
+import { componentPurposes } from '../src/pages/guidelines/componentPurposes'
 import { readProjectStandard, standardPath, standardSections, starterCssPath } from '../src/pages/guidelines/standardContent'
 
 const registrySlugs = routableProjects.map((project) => project.slug)
@@ -74,7 +75,7 @@ for (const section of standardSections) {
     throw new Error(`Missing project standard section or template: ${section.title}`)
   }
 }
-const kickoff = standard.bodies.get('Start a project')
+const kickoff = standard.bodies.get(standardSections[0].title)
 if (!kickoff?.includes(`https://designwhich.works${standardPath}`)) throw new Error('Kickoff snippet must reference the standalone project standard')
 console.log(`[guidelines] verified project standard v${standard.version}, copyable templates, and web starter version`)
 
@@ -100,6 +101,15 @@ const undocumented = actualPublic.filter(path => !documentedSources.includes(pat
 const unexpectedSources = documentedSources.filter(path => !actualPublic.includes(path))
 if (undocumented.length || unexpectedSources.length || new Set(documentedSources).size !== documentedSources.length) {
   throw new Error(`Component source coverage mismatch. Missing: ${undocumented.join(', ')}. Extra or restricted: ${unexpectedSources.join(', ')}.`)
+}
+if (componentEntries.length !== documentedSources.length || Object.keys(componentPurposes).length !== documentedSources.length) {
+  throw new Error('Each public component must have its own directory entry and purpose')
+}
+for (const entry of componentEntries) {
+  const route = resolveGuide(`#guidelines/${entry.family}/${entry.id}`)
+  if (!entry.purpose?.trim() || route.component !== entry || route.section?.id !== 'implementation') {
+    throw new Error(`Missing component purpose or deep link: ${entry.path}`)
+  }
 }
 for (const family of componentCatalog) {
   if (!resolveGuide(`#guidelines/${family.id}/preview`).section?.componentExample || !family.states.length) {

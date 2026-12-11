@@ -1,36 +1,49 @@
 # Project Design Standard
 
-Version 1.0.0 · Designwhich.works
+Version 1.1.0 · Designwhich.works
 
-Use this standard to start and review a project. It defines the shared design decisions, the choices the project needs to make, and the evidence needed to call the work complete.
+This is how we frame a design problem, test the part that matters, and make the reasoning visible to the people building it.
 
-## Start a project
+## Frame the work
 
-Paste this in a kickoff prompt, project brief, or AGENTS.md. Add your brief below it.
+- Start with the person. Name the situation, the pressure they are under, and the decision or action they need to take.
+- Design the whole loop. Trace the way in, what the person needs to see before committing, and what happens after a handoff, error, or change of mind.
+- Prototype the behavior. Pick the assumption that could change the direction. Build the smallest thing that lets someone try the interaction, including timing, feedback, or recovery.
+- Show what changed. Put the evidence next to the decision. Share what your team observed, the direction it supports, and what remains open.
 
-```text
-Apply the Project Design Standard at https://designwhich.works/guidelines/standard.md to this project. Read it before designing or implementing. Use the required rules, apply the relevant platform defaults, and record any departures and why. Propose a brief and primary flow using the template. At handoff, show which release checks passed and identify anything unverified.
-```
-
-Use the published version at kickoff and record its version in the brief. A team that needs a reproducible baseline can keep that copy in its repository. Review changes to the standard when starting the next milestone.
-
-## Project brief
-
-Write this before choosing a visual direction. Carry it through design, implementation, and review.
+Use this kickoff instruction in a project brief, an agent prompt, or AGENTS.md. Record the standard version in the project so everyone reviews against the same rules.
 
 ```text
-Project and owner:
-Standard version:
-Audience and situation:
-Primary task:
-Success condition:
-Platform and constraints:
-Existing brand or system:
-Needed states and recovery paths:
-Project-specific decisions and reasons:
+Use the Project Design Standard at https://designwhich.works/guidelines/standard.md. Start with the person and the decision they have to make. Map the whole journey, including handoffs and recovery. Identify the riskiest assumption and propose the smallest prototype to test it. State what evidence would change the direction. Apply the shared foundations and components once the behavior is clear. Record decisions, deviations, and remaining questions.
 ```
 
-If a detail can be inferred from the project, record the assumption. Ask for input when an unresolved choice would change the primary flow, product promise, or delivery scope.
+## Decision brief
+
+Write this while the work can still change. Review it with whoever will design, build, or operate the experience.
+
+```text
+Project, owner, and standard version:
+Person, situation, and pressure:
+Decision or action they need to take:
+Journey, handoffs, and recovery:
+Riskiest assumption and why it matters:
+Smallest prototype and what to watch for:
+Evidence that would change the direction:
+Decision, trade-off, and open question:
+Platform, access, and brand constraints:
+```
+
+If a detail is missing, record the assumption. Ask for input when the choice would change the primary flow, product promise, or delivery scope.
+
+## Try it on real work
+
+Use these public studies to practice framing a decision. The review prompts are starting points for a prototype, and the case studies show the available evidence.
+
+- [Mentra](https://designwhich.works/guidelines/#guidelines/project-mentra) uses the smallest display for a response in context and the phone for setup and browsing.
+- [Raahi](https://designwhich.works/guidelines/#guidelines/project-raahi-project) keeps a parking choice tied to its location as the rider moves between the map and the detail.
+- [ExecutiveLens](https://designwhich.works/guidelines/#guidelines/project-executivelens) keeps the citation and human review beside a proposed follow-up.
+
+Read the [portfolio playbook](https://designwhich.works/playbook) for the full set of working values.
 
 ## Required design rules
 

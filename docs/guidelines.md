@@ -6,7 +6,7 @@ Use the existing playbook, portfolio design system, shared CSS tokens, and publi
 
 - Add an entry for each addition to the public listings in `src/pages/guidelines/projectGuides.ts`. Record the context, one design decision, a public artifact with credits, and a concrete review prompt. Keep proposal and prototype labels from the source.
 - Keep request-access notes grounded in the public glimpse. The guidelines must contain only material that can ship on a public static site.
-- Add public UI sources and families to `componentCatalog.ts`. Run `bun run docs:components` to regenerate the portable reference. The catalog excludes infrastructure and reviewer-only implementations.
+- Add public UI sources and families to `componentCatalog.ts` and record the purpose of each component in `componentPurposes.ts`. Run `bun run docs:components` to regenerate the portable reference. The catalog excludes infrastructure and reviewer-only implementations.
 - Add shared topics in `src/pages/guidelines/content.ts`. Preserve topic and section IDs when editing an existing guide. They are part of shared links such as `/guidelines/#guidelines/project-mentra/example`.
 - Run `bun run qa:routes` for coverage and link checks, and `bun run build` to generate the GitHub Pages entrypoint.
 

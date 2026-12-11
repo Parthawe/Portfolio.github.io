@@ -1,7 +1,7 @@
 import { CATEGORY_LABELS, isRequestAccessProject, visibleProjects } from '../../data/projects'
 import { projectGuides } from './projectGuides'
 import { standardSections } from './standardContent'
-import { componentCatalog, componentReferencePath, familySources, familyStyles } from './componentCatalog'
+import { componentCatalog, componentEntries, componentReferencePath, familyStyles, type ComponentEntry } from './componentCatalog'
 
 export type GuideLink = { label: string; to: string }
 export type GuideSection = {
@@ -13,6 +13,7 @@ export type GuideSection = {
   tokens?: string[]
   componentExample?: (typeof componentCatalog)[number]['example']
   sources?: string[]
+  componentEntries?: ComponentEntry[]
   demo?: 'mentra' | 'raahi' | 'jugalbandi' | 'evidence'
 }
 type GuideArticle = { id: string; title: string; intro: string; sections: GuideSection[]; icon?: string }
@@ -31,8 +32,11 @@ export function resolveGuide(hash: string) {
   if (!match) return {}
   const [, id, sectionId] = match
   const article = articles.get(id === 'workbench' ? 'components' : id)
-  const section = article?.sections.find(section => section.id === (id === 'workbench' ? 'topics' : sectionId))
-  return { article, section }
+  const component = article && componentEntries.find(entry => entry.family === article.id && entry.id === sectionId)
+  const section = article?.sections.find(section =>
+    section.id === (component ? 'implementation' : id === 'workbench' ? 'topics' : sectionId),
+  )
+  return { article, section, component }
 }
 
 function section(id: string, title: string, text: string, extra: Omit<GuideSection, 'id' | 'title' | 'text'> = {}): GuideSection {
@@ -75,13 +79,16 @@ export const projectCategories = new Map(visibleProjects.map(project => [
 function catalogTopics(existing: GuideArticle[]) {
   return componentCatalog.map(family => {
     const previous = existing.find(item => item.id === family.id)
-    const sourcePaths = [...(familySources[family.id] || []), ...(familyStyles[family.id] || [])]
+    const components = componentEntries.filter(entry => entry.family === family.id)
+    const sourcePaths = familyStyles[family.id] || []
     const sections: GuideSection[] = [
       { id: 'preview', title: 'Preview', componentExample: family.example },
       section('usage', 'When to use it', family.use),
       { id: 'states', title: 'States and variants', checks: family.states },
       section('review', 'Review checklist', family.checks),
-      ...(sourcePaths.length ? [{ id: 'implementation', title: 'Portfolio implementation', sources: sourcePaths }] : []),
+      ...(components.length || sourcePaths.length ? [{
+        id: 'implementation', title: 'Portfolio implementation', sources: sourcePaths, componentEntries: components,
+      }] : []),
     ]
     const specializedSections = previous?.sections || []
     const merged = sections.map(current => {
@@ -95,7 +102,7 @@ function catalogTopics(existing: GuideArticle[]) {
 
 export const groups: GuideGroup[] = [
   index('getting-started', 'Getting started', 'Start with the decision someone needs to make and the evidence they need to make it.', 'layers', [
-    article('start-project', 'Start a new project', 'Apply the shared rules from kickoff through release. Use the versioned standard and adapt the project-specific decisions to your audience, platform, and brand.', 'file', ...standardSections),
+    article('start-project', 'Frame the work', 'Start with the person, find the decision that matters, and prototype the behavior before committing to a direction.', 'file', ...standardSections),
     article('design-principles', 'Design principles', 'Make the next step legible, show the work, and use prototypes to test the uncertain part.', 'layers',
       section('start-with-the-task', 'Start with the task', 'Name what the person needs to decide. Keep the current object, state, and next action identifiable before refining the visual treatment.'),
       section('show-evidence', 'Show the evidence near the claim', 'Pair decisions with a public artifact that lets a reader see what changed. Describe whether the artifact is a concept, a prepared demo, or a shipped experience.', { links: [topicLink('Citations and evidence', 'evidence')] }),

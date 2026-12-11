@@ -285,3 +285,32 @@
 .gd-preview-theme[data-example-theme='light'] { color: #19212a; background: #f4f5f7; }
 .gd-preview-theme[data-example-theme='dark'] { color: #f0f1ee; background: #111214; }
 .gd .gd-preview-theme p, .gd .gd-preview-theme a { color: inherit; }
+
+.gd-kickoff-art {
+  background: var(--gd-surface);
+  border-color: var(--gd-rule);
+  color: var(--gd-ink);
+}
+.gd-kickoff-art::after { content: none; }
+.gd-kickoff-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 480px; gap: 8px; padding: 16px; }
+.gd-kickoff-steps > span { display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 8px; border: 1px solid var(--gd-rule); border-radius: 6px; font-family: var(--mono); font-size: clamp(11px, 1.27vw, 14px); font-weight: 600; }
+.gd-kickoff-steps > span:first-child { background: var(--gd-selected); border-color: var(--gd-link); color: var(--gd-link); }
+.gd-kickoff-arrow { color: var(--gd-secondary); }
+.gd-article-header .gd-kickoff-art { aspect-ratio: auto; min-height: 150px; }
+.gd-kickoff-example { margin-top: 18px; padding: 14px; border: 1px solid var(--gd-rule); border-radius: 10px; background: var(--gd-surface); }
+.gd-kickoff-example button { background: var(--gd-bg); border: 1px solid var(--gd-strong-rule); border-radius: 6px; min-height: 42px; padding: 6px 10px; }
+.gd-kickoff-example button[aria-pressed='true'] { color: var(--gd-link); background: var(--gd-selected); font-weight: 700; }
+.gd .gd-kickoff-example dl { margin-block: 14px; }
+.gd-kickoff-example dl > div { padding: 8px 0; border-top: 1px solid var(--gd-rule); }
+.gd-kickoff-example dt { font-weight: 700; }
+.gd-kickoff-example dd { color: var(--gd-secondary); }
+
+.gd-component-directory { margin-top: 20px; }
+.gd-component-directory summary { color: var(--gd-link); width: fit-content; font-weight: 700; }
+.gd .gd-source-entries { margin-top: 14px; padding: 0; list-style: none; }
+.gd-source-entry { padding: 12px 8px; border-bottom: 1px solid var(--gd-rule); }
+.gd-source-entry:focus { background: var(--gd-selected); outline: 2px solid var(--gd-link); outline-offset: 2px; }
+.gd-source-entry h3 { font-size: 18px; overflow-wrap: anywhere; }
+.gd-article .gd-source-entry p { margin-top: 5px; }
+.gd-source-entry a { display: inline-block; max-width: 100%; margin-top: 5px; overflow-wrap: anywhere; }
+.gd-source-entry a svg { margin-left: 6px; font-size: 13px; }
