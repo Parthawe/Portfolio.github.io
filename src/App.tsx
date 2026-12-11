@@ -85,6 +85,7 @@ function ErrorBoundary({ children }: { children: ReactNode }) {
 const HomePage = lazy(() => import('./pages/HomePage'))
 const WorkPage = lazy(() => import('./pages/WorkPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
+const MitPortfolioPage = lazy(() => import('./pages/MitPortfolioPage'))
 const LinksPage = lazy(() => import('./pages/LinksPage'))
 const NotesPage = lazy(() => import('./pages/NotesPage'))
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
@@ -139,6 +140,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/mit" element={<MitPortfolioPage />} />
           <Route path="/links" element={<LinksPage />} />
           <Route path="/notes" element={<NotesPage />} />
           <Route path="/guestbook" element={<Navigate to="/notes" replace />} />

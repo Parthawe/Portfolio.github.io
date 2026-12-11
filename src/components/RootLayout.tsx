@@ -71,6 +71,7 @@ export default function RootLayout() {
   const [siteToolsMounted, setSiteToolsMounted] = useState(false);
   const [canvasChromePreferred, setCanvasChromePreferred] = useState(() => prefersCanvasChrome());
   const isStudioRoute = location.pathname === '/studio';
+  const isMitRoute = /^\/mit\/?$/.test(location.pathname);
   const isUtilityRoute = location.pathname === '/book' || location.pathname === '/graveyard' || /^\/links\/?$/.test(location.pathname);
   const enablePortfolioInteractions = !isStudioRoute && !isUtilityRoute;
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)', true);
@@ -439,7 +440,7 @@ export default function RootLayout() {
       >
         <Outlet />
       </div>
-      {enablePortfolioInteractions && <PortfolioChat cursorAvailable={enableFinePointerEffects && desktopCanvas && !coarsePointer} />}
+      {enablePortfolioInteractions && !isMitRoute && <PortfolioChat cursorAvailable={enableFinePointerEffects && desktopCanvas && !coarsePointer} />}
       <Lightbox />
       {enableFinePointerEffects && desktopCanvas && !coarsePointer && <Suspense fallback={null}><CollaboratorCursor /></Suspense>}
       {/* AmbientAudio moved to Nav */}

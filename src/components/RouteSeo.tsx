@@ -1,3 +1,4 @@
+import mitPortfolio from '../data/mitPortfolio.json'
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import { categories } from '../data/categories'
@@ -160,6 +161,18 @@ function getRouteMeta(pathname: string): RouteMeta {
           })),
         },
       },
+    }
+  }
+
+  if (pathname === '/mit') {
+    return {
+      title: mitPortfolio.title,
+      description: mitPortfolio.description,
+      image: toAbsoluteUrl(mitPortfolio.image),
+      imageAlt: mitPortfolio.imageAlt,
+      url,
+      type: 'website',
+      robots: 'noindex, nofollow',
     }
   }
 

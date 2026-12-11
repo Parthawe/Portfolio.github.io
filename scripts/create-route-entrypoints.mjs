@@ -17,11 +17,13 @@ if (!existsSync(indexPath)) {
 const indexHtml = readFileSync(indexPath, 'utf8')
 const siteOrigin = 'https://designwhich.works'
 const defaultDescription = 'Portfolio of Parth Pawar, a Product Designer crafting trusted systems across AI wearables, fintech, civic tools, design engineering, and physical interaction.'
+const mitPortfolio = JSON.parse(readFileSync(join(root, 'src/data/mitPortfolio.json'), 'utf8'))
 const routeLabels = new Map([
   ['after-hours', 'After Hours'],
   ['work', 'Work'],
   ['about', 'About'],
   ['links', 'Links'],
+  ['mit', mitPortfolio.label],
   ['notes', 'Notes'],
   ['accessibility', 'Accessibility'],
   ['ux-design', 'UX Design'],
@@ -69,6 +71,7 @@ const routeLabels = new Map([
   ['dna-speculative', 'DNA Speculative Design'],
 ])
 const routeDescriptions = new Map([
+  ['mit', mitPortfolio.description],
   ['links', 'Selected work, project links, and ways to connect with Parth Pawar.'],
   ['after-hours', 'An endless isometric floor of original animated workshops by Parth Pawar. Drag, zoom and explore the rooms.'],
   ['glassly', 'Glassly: product storytelling, brand guidelines and the original synchronized phone-and-glasses website demo by Parth Pawar.'],
@@ -105,6 +108,7 @@ const routeDescriptions = new Map([
   ['page-not-found', 'The requested page is not available in the public portfolio.'],
 ])
 const routeSocialPreviews = new Map([
+  ['mit', { image: mitPortfolio.image, alt: mitPortfolio.imageAlt, width: mitPortfolio.width, height: mitPortfolio.height }],
   ['said-over-dinner', {
     image: '/Assets/Projects/SaidOverDinner/cover-wide.webp',
     alt: 'Three illustrated plates on a warm tablecloth, with a painted meal on the shared plate.',
@@ -249,6 +253,7 @@ const routes = [...new Set([
   ...sitemapRoutes,
   ...canonicalAliases.keys(),
   'after-hours',
+  'mit',
   'accessibility',
   'notes',
   'book',
@@ -265,7 +270,7 @@ for (const route of routes) {
   if (route.includes('..')) continue
   const routeDir = join(distDir, route)
   mkdirSync(routeDir, { recursive: true })
-  writeFileSync(join(routeDir, 'index.html'), withRouteMeta(indexHtml, route, {noindex:route.startsWith('experience-preview')}))
+  writeFileSync(join(routeDir, 'index.html'), withRouteMeta(indexHtml, route, {noindex: route === 'mit' || route.startsWith('experience-preview')}))
   written += 1
 }
 
