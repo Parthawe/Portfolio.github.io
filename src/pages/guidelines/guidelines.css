@@ -314,3 +314,16 @@
 .gd-article .gd-source-entry p { margin-top: 5px; }
 .gd-source-entry a { display: inline-block; max-width: 100%; margin-top: 5px; overflow-wrap: anywhere; }
 .gd-source-entry a svg { margin-left: 6px; font-size: 13px; }
+
+.gd-library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 17px;
+  padding-block: 7px;
+  border-bottom: 1px solid var(--gd-rule);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.gd-library-actions a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; }
+.gd-library-actions a:first-child { margin-inline-end: auto; color: var(--gd-ink); font-weight: 700; }

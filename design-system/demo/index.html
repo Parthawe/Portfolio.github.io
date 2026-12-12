@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive starter for the Designwhich.works design system.">
+  <title>Designwhich Web Library</title>
+  <link rel="stylesheet" href="../src/tokens.css">
+  <link rel="stylesheet" href="../src/components.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="../src/interactions.js"></script>
+  <script defer src="./demo.js"></script>
+</head>
+<body class="dw">
+  <a class="demo-skip" href="#main-content">Skip to content</a>
+  <header class="demo-bar">
+    <nav class="dw-nav demo-wrap" aria-label="Library navigation">
+      <a href="#main-content" aria-current="page">Designwhich</a>
+      <a href="#components">Components</a>
+      <a href="../docs/standard.md">Design standard</a>
+      <label class="demo-theme">Appearance
+        <select class="dw-select" data-dw-theme>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main id="main-content" class="demo-wrap" tabindex="-1">
+    <header class="demo-heading">
+      <h1>Designwhich Web Library</h1>
+      <p>Try the design system’s core controls, forms, and surfaces. The HTML and CSS in this demo can go directly into a new project.</p>
+      <div class="dw-actions">
+        <a class="dw-button" data-variant="primary" href="#components">Try the components</a>
+        <a class="dw-button" href="../skills/designwhich-design-system/SKILL.md">Read the Codex skill</a>
+      </div>
+    </header>
+    <section id="components" aria-labelledby="components-title">
+      <h2 id="components-title">Components</h2>
+      <div class="demo-grid">
+        <article class="dw-card">
+          <h3>Actions</h3>
+          <p>Buttons change the current state. Links move to an available destination.</p>
+          <div class="dw-actions">
+            <button type="button" class="dw-button" data-variant="primary" data-demo-action>Save example</button>
+            <a class="dw-button" data-variant="quiet" href="#states">View states <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="dw-status" id="action-status" role="status"></p>
+        </article>
+        <article class="dw-card" id="states">
+          <h3>Status and disclosure</h3>
+          <p><span class="dw-badge">Ready for review</span></p>
+          <details class="dw-disclosure">
+            <summary>View the review note</summary>
+            <p>Check the source and make sure the next action is clear.</p>
+          </details>
+        </article>
+        <article class="dw-card">
+          <h3>Fields and validation</h3>
+          <form id="example-form">
+            <div class="dw-field">
+              <label for="example-email">Email address</label>
+              <input id="example-email" type="email" autocomplete="email" name="email" required aria-describedby="form-status">
+            </div>
+            <label class="dw-choice"><input type="checkbox" name="updates"> Include updates</label>
+            <button class="dw-button" type="submit">Save locally</button>
+            <p class="dw-status" id="form-status" role="status"></p>
+          </form>
+        </article>
+        <article class="dw-card">
+          <h3>Dialog and callout</h3>
+          <div class="dw-callout"><strong>Keep recovery available.</strong> Escape closes this preview and returns focus to its trigger.</div>
+          <p><button type="button" class="dw-button" data-dw-open="example-dialog" aria-haspopup="dialog">Open example dialog</button></p>
+          <dialog id="example-dialog" class="dw-dialog" aria-labelledby="example-dialog-title">
+            <h3 id="example-dialog-title">Review details</h3>
+            <p>Confirm what will change before taking the next action.</p>
+            <form method="dialog"><button class="dw-button" type="submit">Close</button></form>
+          </dialog>
+        </article>
+        <article class="dw-card">
+          <h3>Media and materials</h3>
+          <figure class="dw-media">
+            <div class="demo-media-art" aria-hidden="true"><span class="dw-card dw-glass">Glass surface</span></div>
+            <figcaption>A static surface study with a readable solid background where blur is unavailable.</figcaption>
+          </figure>
+        </article>
+        <article class="dw-card">
+          <h3>Table</h3>
+          <div class="dw-table-scroll" tabindex="0" role="region" aria-label="Example decision table">
+            <table class="dw-table">
+              <caption>Project review states</caption>
+              <thead><tr><th scope="col">State</th><th scope="col">Next action</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Draft</th><td>Collect evidence</td></tr>
+                <tr><th scope="row">In review</th><td>Confirm the decision</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="demo-wrap demo-foot">
+    <a href="https://designwhich.works/guidelines/#guidelines/components">Full component reference</a>
+  </footer>
+</body>
+</html>

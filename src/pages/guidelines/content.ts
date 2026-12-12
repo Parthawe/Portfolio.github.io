@@ -1,6 +1,7 @@
 import { CATEGORY_LABELS, isRequestAccessProject, visibleProjects } from '../../data/projects'
 import { projectGuides } from './projectGuides'
 import { standardSections } from './standardContent'
+import { libraryLinks } from './libraryLinks'
 import { componentCatalog, componentEntries, componentReferencePath, familyStyles, type ComponentEntry } from './componentCatalog'
 
 export type GuideLink = { label: string; to: string }
@@ -190,6 +191,20 @@ export const groups: GuideGroup[] = [
   ]), [{ label: 'Read the plain-text component reference', to: componentReferencePath }, { label: 'Browse the project reference', to: guideHash('projects') }], [
     section('start-with-the-task', 'Start with the task', 'Use a project card when someone needs to choose what to read next. Use a chapter menu to move within a story. Open an overlay when someone needs to inspect an artifact and return to the same place.'),
   ]),
+  {
+    article: article('library', 'Use the design system', 'Try the web components, download a starter, or give the Project Design Standard to Codex.', 'controls',
+      section('try', 'Try the web library', 'Try the shared theme, buttons, navigation, validation, dialog, status, table, media, and surface treatments in a working example.', {
+        links: [{ label: 'Open the component demo', to: libraryLinks.demo }, topicLink('Search the complete portfolio component reference', 'components', 'topics')],
+      }),
+      section('download', 'Download the web starter', 'Unzip the starter and open demo/index.html. Copy the token and component styles into your project. The README includes the GitHub package import and the optional script for theme controls and dialogs.', {
+        links: [{ label: 'Download web starter ZIP', to: libraryLinks.starter }, { label: 'View the public GitHub repository', to: libraryLinks.github }],
+      }),
+      section('skill', 'Use the Codex skill', 'Unzip the skill and copy the whole designwhich-design-system folder into your Codex skills directory. Invoke it when framing a project, building with this design system, or reviewing an implementation. It includes the standard and component reference for offline use.', {
+        links: [{ label: 'Download Codex skill ZIP', to: libraryLinks.skill }, { label: 'View the skill on GitHub', to: libraryLinks.github + '/tree/main/skills/designwhich-design-system' }],
+      }),
+    ),
+    children: [],
+  },
   index('patterns', 'Patterns', 'Combine components into a complete journey, including the states between screens.', 'layers', [
     article('navigate-and-return', 'Navigate and return', 'Help someone find a detail, inspect it, and resume the original task.', 'layout',
       section('entry', 'Make the entry recognizable', 'Give the destination or object a specific name. Keep the current view, filters, and selection visible before someone opens a detail.', {

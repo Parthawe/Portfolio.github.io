@@ -17,6 +17,7 @@ const footerGroups = [
       { label: 'About', to: '/about' },
       { label: 'Playbook', to: '/playbook' },
       { label: 'Design guidelines', to: '/guidelines/' },
+      { label: 'Design system library', to: '/guidelines/#guidelines/library' },
       { label: 'Accessibility', to: '/accessibility' },
     ],
   },

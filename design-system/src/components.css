@@ -1,0 +1,122 @@
+/* Load tokens.css first and add class="dw" to the application shell. */
+.dw {
+  --dw-action: var(--project-accent);
+  --dw-on-action: var(--project-on-accent);
+  --dw-selection: color-mix(in srgb, var(--project-surface) 88%, var(--dw-action));
+  --dw-rule: color-mix(in srgb, var(--project-surface) 65%, var(--project-border));
+  background: var(--project-canvas);
+  color: var(--project-text);
+  font: var(--project-text-base)/var(--project-leading-body) var(--project-font-body);
+}
+
+.dw :where(a) { color: var(--project-link); text-underline-offset: .16em; }
+.dw :where(h1, h2, h3) { line-height: var(--project-leading-title); }
+.dw :where(button, input, textarea, select) { font: inherit; }
+.dw :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: var(--project-focus-width) solid var(--project-focus);
+  outline-offset: var(--project-focus-offset);
+}
+
+.dw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--project-space-2); }
+
+.dw-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--project-space-2);
+  min-height: var(--project-target-size);
+  padding: var(--project-space-2) var(--project-space-4);
+  border: 1px solid var(--project-border);
+  border-radius: var(--project-radius);
+  background: var(--project-surface);
+  color: var(--project-text);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-button[data-variant="primary"] { background: var(--dw-action); border-color: var(--dw-action); color: var(--dw-on-action); }
+.dw-button[data-variant="quiet"] { background: transparent; border-color: transparent; color: var(--project-link); }
+.dw-button:not(:disabled):hover { text-decoration: underline; text-underline-offset: .16em; }
+.dw-button:disabled { color: var(--project-muted); background: var(--project-surface); border-style: dashed; cursor: default; }
+.dw-button[data-icon-only] { min-width: var(--project-target-size); padding-inline: var(--project-space-2); }
+
+.dw-card, .dw-callout, .dw-disclosure, .dw-dialog {
+  background: var(--project-surface);
+  color: var(--project-text);
+  border: 1px solid var(--dw-rule);
+  border-radius: var(--project-radius-lg);
+  padding: var(--project-space-4);
+}
+.dw :where(.dw-card, .dw-callout, .dw-dialog) > :first-child { margin-block-start: 0; }
+.dw :where(.dw-card, .dw-callout, .dw-dialog) > :last-child { margin-block-end: 0; }
+.dw-callout { border-inline-start: .25rem solid var(--dw-action); }
+.dw-callout[data-kind="error"] { border-inline-start-color: var(--project-text); }
+.dw-badge {
+  display: inline-block;
+  padding: .2em .6em;
+  border: 1px solid var(--dw-rule);
+  border-radius: var(--project-radius-sm);
+  background: var(--dw-selection);
+  color: var(--project-text);
+  font-size: var(--project-text-sm);
+  font-weight: 600;
+}
+.dw-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--project-space-2); }
+.dw-nav a { padding: var(--project-space-2); border-radius: var(--project-radius-sm); }
+.dw-nav a[aria-current="page"] { background: var(--dw-selection); font-weight: 600; }
+.dw-glass { background: var(--project-surface); }
+@supports (backdrop-filter: blur(1px)) {
+  .dw-glass {
+    background: color-mix(in srgb, var(--project-surface) 92%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dw-glass { background: var(--project-surface); backdrop-filter: none; }
+}
+
+.dw-field { display: grid; gap: var(--project-space-2); min-width: 0; }
+.dw-field > label, .dw-choice { font-weight: 600; }
+.dw-field > :where(input, select, textarea), .dw-select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--project-target-size);
+  padding: var(--project-space-2) var(--project-space-3);
+  border: 1px solid var(--project-border);
+  border-radius: var(--project-radius);
+  background: var(--project-surface);
+  color: var(--project-text);
+  font: inherit;
+}
+.dw-field > textarea { resize: vertical; }
+.dw-field [aria-invalid="true"] { border: 2px solid var(--project-text); }
+.dw-note { color: var(--project-muted); font-size: var(--project-text-sm); }
+.dw-choice { display: flex; align-items: center; gap: var(--project-space-2); min-height: var(--project-target-size); }
+.dw-choice input { accent-color: var(--dw-action); width: 1rem; height: 1rem; }
+.dw-status:not(:empty) {
+  padding-block: var(--project-space-2);
+  padding-inline-start: var(--project-space-3);
+  border-inline-start: 2px solid var(--dw-action);
+}
+.dw-disclosure summary { cursor: pointer; color: var(--project-link); font-weight: 600; }
+.dw-disclosure[open] summary { margin-block-end: var(--project-space-2); }
+
+.dw-dialog {
+  box-sizing: border-box;
+  inline-size: min(32rem, calc(100% - 2 * var(--project-gutter)));
+  max-block-size: 85dvh;
+  overflow: auto;
+}
+.dw-dialog::backdrop { background: #0009; }
+.dw-table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.dw-table { border-collapse: collapse; inline-size: 100%; }
+.dw-table caption { text-align: start; margin-block-end: var(--project-space-2); }
+.dw-table :where(th, td) {
+  text-align: start;
+  padding: var(--project-space-2) var(--project-space-3);
+  border-block-end: 1px solid var(--dw-rule);
+}
+.dw-media { margin: 0; }
+.dw-media :where(img, video) { display: block; inline-size: 100%; block-size: auto; border-radius: var(--project-radius); }
+.dw-media figcaption { margin-block-start: var(--project-space-2); color: var(--project-muted); font-size: var(--project-text-sm); }
