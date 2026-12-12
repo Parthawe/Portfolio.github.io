@@ -252,6 +252,8 @@ export default function GuidelinesPage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content="Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio." />
+        <meta name="robots" content="index, follow" />
+        <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href="https://designwhich.works/guidelines/" />
       </Helmet>
       {article && <div className="gd-width gd-guide-home">
