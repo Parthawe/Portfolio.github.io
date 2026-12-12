@@ -9,6 +9,7 @@ import { KickoffArtwork, KickoffExample } from './Kickoff'
 import { componentEntries, componentReferencePath, familySources } from './componentCatalog'
 import ProjectStandard, { standardVersion } from './ProjectStandard'
 import { standardPath, starterCssPath } from './standardContent'
+import { libraryLinks } from './libraryLinks'
 import portfolioTokenSource from '../../styles/tokens.css?raw'
 import './guidelines.css'
 
@@ -47,6 +48,16 @@ function Artwork({ icon, color = 'blue' }: { icon?: string; color?: string }) {
   return <span className="gd-card-art" data-color={color} aria-hidden="true">
     <span className="gd-card-icon"><Icon name={icon || 'file'} /></span>
   </span>
+}
+
+function LibraryActions() {
+  return <nav className="gd-width gd-library-actions" aria-label="Design system library">
+    <a href={guideHash('library')}>Use the design system</a>
+    <a href={libraryLinks.demo}>Try it</a>
+    <a href={libraryLinks.starter} download>Download library</a>
+    <a href={libraryLinks.skill} download>Get the Codex skill</a>
+    <a href={libraryLinks.github}>GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
 }
 
 function Contents({ topic, items, current, className }: { topic: string; items: { id: string; title: string }[]; current: string; className?: string }) {
@@ -256,6 +267,7 @@ export default function GuidelinesPage() {
         <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href="https://designwhich.works/guidelines/" />
       </Helmet>
+      <LibraryActions />
       {article && <div className="gd-width gd-guide-home">
         <a href={guideHash()}><Icon name="arrow" />Design guidelines</a>
       </div>}

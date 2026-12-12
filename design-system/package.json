@@ -1,0 +1,18 @@
+{
+  "name": "designwhich-design-system",
+  "version": "0.1.0",
+  "description": "A dependency-free web starter for the Designwhich.works design system",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Parthawe/designwhich-design-system.git"
+  },
+  "homepage": "https://designwhich.works/guidelines/#guidelines/library",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./components.css": "./src/components.css",
+    "./interactions.js": "./src/interactions.js"
+  },
+  "sideEffects": ["*.css", "./src/interactions.js"],
+  "files": ["src", "demo", "docs", "skills", "README.md", "LICENSE"]
+}
