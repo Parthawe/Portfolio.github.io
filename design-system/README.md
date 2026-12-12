@@ -36,7 +36,7 @@ import 'designwhich-design-system/interactions.js'
 </main>
 ```
 
-The starter includes tokens, buttons and links, navigation, cards, glass surfaces, callouts, badges, field and status styles, disclosures, dialogs, tables, and media frames. The demo shows the HTML and accessibility patterns for each. The portfolio reference documents additional site-specific components and their source files.
+The starter includes tokens, buttons and links, navigation, cards, glass surfaces, callouts, badges, field and status styles, disclosures, dialogs, tables, and media frames. The workbench lets you try buttons, forms, dialogs, surfaces, and AI review, then copy the markup for the current example. It also shows live color tokens in both appearances. The portfolio reference documents additional site-specific components and their source files.
 
 ## Use the Codex skill
 

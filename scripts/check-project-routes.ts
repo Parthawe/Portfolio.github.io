@@ -61,7 +61,7 @@ for (const article of articles.values()) {
 for (const [from, to] of guideAliases) {
   const [topic, section] = to.split('/')
   const resolved = resolveGuide(`#guidelines/${from}`)
-  if (resolved.article?.id !== topic || (section && resolved.section?.id !== section)) {
+  if (resolved.article?.id !== topic || (section && (resolved.component?.id ?? resolved.section?.id) !== section)) {
     throw new Error(`Moved guideline URL does not resolve correctly: ${from} → ${to}`)
   }
 }
@@ -96,7 +96,6 @@ const sourcePaths = readdirSync(sourceDirectory, { recursive: true, encoding: 'u
 const internalOrRestricted = new Set([
   'src/components/DraftReviewNav.tsx',
   'src/components/ExperienceReviewIndex.tsx',
-  'src/components/PortfolioAnalytics.tsx',
   'src/components/ProjectReturnContext.tsx',
   'src/components/RouteSeo.tsx',
   'src/components/case-study/NdaReviewerGallery.tsx',
@@ -123,7 +122,7 @@ for (const family of componentCatalog) {
     throw new Error(`Component family is missing a demo or state guidance: ${family.id}`)
   }
   for (const path of familyStyles[family.id] || []) {
-    if (!existsSync(new URL(`../${path}`, import.meta.url))) throw new Error(`Missing component stylesheet: ${path}`)
+    if (!existsSync(new URL(`../${path}`, import.meta.url))) throw new Error(`Missing component reference source: ${path}`)
   }
 }
 console.log(`[guidelines] verified ${componentCatalog.length} component families and ${documentedSources.length} public component sources`)

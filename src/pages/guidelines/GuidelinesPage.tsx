@@ -40,23 +40,56 @@ function Icon({ name }: { name: string }) {
   </svg>
 }
 
-const startCards = [['start-project', 'violet'], ['foundations', 'blue'], ['review-release', 'teal']] as const
-const exampleCards = [['components', 'blue'], ['patterns', 'violet'], ['projects', 'blue']] as const
-const artworkColors = new Map<string, string>([...startCards, ...exampleCards])
+const startCards = ['start-project', 'foundations', 'review-release']
+const exampleCards = ['components', 'patterns', 'projects']
 
-function Artwork({ icon, color = 'blue' }: { icon?: string; color?: string }) {
-  return <span className="gd-card-art" data-color={color} aria-hidden="true">
+function Artwork({ icon }: { icon?: string }) {
+  return <span className="gd-card-art" aria-hidden="true">
     <span className="gd-card-icon"><Icon name={icon || 'file'} /></span>
   </span>
 }
 
-function LibraryActions() {
-  return <nav className="gd-width gd-library-actions" aria-label="Design system library">
-    <a href={guideHash('library')}>Use the design system</a>
-    <a href={libraryLinks.demo}>Try it</a>
-    <a href={libraryLinks.starter} download>Download library</a>
-    <a href={libraryLinks.skill} download>Get the Codex skill</a>
-    <a href={libraryLinks.github}>GitHub <span aria-hidden="true">↗</span></a>
+function GuideHeader({ isOverview, hash }: { isOverview: boolean; hash: string }) {
+  const library = useRef<HTMLDetailsElement>(null)
+  const trigger = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    function closeFromOutside(event: PointerEvent) {
+      const panel = library.current
+      if (panel?.open && event.target instanceof Node && !panel.contains(event.target)) panel.open = false
+    }
+    document.addEventListener('pointerdown', closeFromOutside)
+    return () => document.removeEventListener('pointerdown', closeFromOutside)
+  }, [])
+
+  useEffect(() => {
+    if (library.current) library.current.open = false
+  }, [hash])
+
+  return <nav className="gd-width gd-guide-header" aria-label="Design guidelines">
+    {isOverview
+      ? <span className="gd-guide-mark"><Icon name="book" />Design guidelines</span>
+      : <a className="gd-guide-mark" href={guideHash()}><Icon name="book" />Design guidelines</a>}
+    <details className="gd-library" ref={library}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+      }}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !event.currentTarget.open) return
+        event.preventDefault()
+        event.stopPropagation()
+        event.currentTarget.open = false
+        trigger.current?.focus()
+      }}>
+      <summary ref={trigger}>Library <Icon name="chevron" /></summary>
+      <ul>
+        <li><a href={guideHash('library')}>Use the design system</a></li>
+        <li><a href={libraryLinks.demo}>Try components</a></li>
+        <li><a href={libraryLinks.starter} download>Download library</a></li>
+        <li><a href={libraryLinks.skill} download>Download Codex skill</a></li>
+        <li><a href={libraryLinks.github}>View on GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </details>
   </nav>
 }
 
@@ -69,12 +102,12 @@ function Contents({ topic, items, current, className }: { topic: string; items: 
   </nav>
 }
 
-function LandingCards({ cards }: { cards: readonly (readonly [string, string])[] }) {
+function LandingCards({ cards }: { cards: string[] }) {
   return <div className="gd-cards">
-    {cards.map(([id, color]) => {
+    {cards.map(id => {
       const topic = articles.get(id)!
       return <a className="gd-card" href={guideHash(id)} key={id}>
-        {id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={topic.icon} color={color} />}
+        <Artwork icon={topic.icon} />
         <span className="gd-card-label">{topic.title}<Icon name="arrow" /></span>
       </a>
     })}
@@ -267,10 +300,7 @@ export default function GuidelinesPage() {
         <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href="https://designwhich.works/guidelines/" />
       </Helmet>
-      <LibraryActions />
-      {article && <div className="gd-width gd-guide-home">
-        <a href={guideHash()}><Icon name="arrow" />Design guidelines</a>
-      </div>}
+      <GuideHeader isOverview={!article} hash={hash} />
       {!article ? <main className="gd-width gd-landing" id="main-content" tabIndex={-1}>
         <header>
           <h1 ref={heading} tabIndex={-1}>Portfolio <span>Design Guidelines</span></h1>
@@ -318,7 +348,7 @@ export default function GuidelinesPage() {
               <li><a href={standardPath}>Read the plain-text standard</a></li>
               <li><a href={starterCssPath} download>Download web tokens</a></li>
             </ul>}
-            {article.id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={article.icon} color={artworkColors.get(article.id)} />}
+            {article.id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={article.icon} />}
           </header>
           <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
           {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>

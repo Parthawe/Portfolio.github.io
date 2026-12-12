@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive starter for the Designwhich.works design system.">
-  <title>Designwhich Web Library</title>
+  <meta name="description" content="Test Designwhich web components in real states, inspect their tokens, and copy the markup.">
+  <title>Web Library · Designwhich</title>
   <link rel="stylesheet" href="../src/tokens.css">
   <link rel="stylesheet" href="../src/components.css">
   <link rel="stylesheet" href="./demo.css">
@@ -14,95 +14,212 @@
 <body class="dw">
   <a class="demo-skip" href="#main-content">Skip to content</a>
   <header class="demo-bar">
-    <nav class="dw-nav demo-wrap" aria-label="Library navigation">
-      <a href="#main-content" aria-current="page">Designwhich</a>
-      <a href="#components">Components</a>
-      <a href="../docs/standard.md">Design standard</a>
-      <label class="demo-theme">Appearance
-        <select class="dw-select" data-dw-theme>
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-    </nav>
-  </header>
-  <main id="main-content" class="demo-wrap" tabindex="-1">
-    <header class="demo-heading">
-      <h1>Designwhich Web Library</h1>
-      <p>Try the design system’s core controls, forms, and surfaces. The HTML and CSS in this demo can go directly into a new project.</p>
-      <div class="dw-actions">
-        <a class="dw-button" data-variant="primary" href="#components">Try the components</a>
-        <a class="dw-button" href="../skills/designwhich-design-system/SKILL.md">Read the Codex skill</a>
+    <div class="demo-wrap demo-bar-inner">
+      <a class="demo-wordmark" href="https://designwhich.works/guidelines/">Designwhich<span aria-hidden="true">.</span></a>
+      <div class="demo-bar-actions">
+        <a href="../docs/standard.md">Design standard</a>
+        <label class="demo-theme"><span>Appearance</span>
+          <select class="dw-select" data-dw-theme>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="demo-wrap" tabindex="-1">
+    <header class="demo-hero" id="overview">
+      <div class="demo-heading">
+        <p class="demo-kicker">Designwhich Web Library</p>
+        <h1>Try the behavior.<br>Take the markup.</h1>
+        <p>Change a component’s state, check how it behaves, and copy the HTML when it fits your project.</p>
+        <div class="dw-actions">
+          <a class="dw-button" data-variant="primary" href="#components">Open the playground <span aria-hidden="true">↓</span></a>
+          <a class="demo-text-link" href="#install">Use it in a project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="demo-hero-stage">
+        <div class="demo-hero-window dw-card">
+          <div class="demo-window-top"><span>Example workflow</span><span class="demo-window-indicator" aria-hidden="true"></span></div>
+          <div class="demo-window-body">
+            <span class="dw-badge">Ready for review</span>
+            <h2>Checkout confirmation</h2>
+            <p>Check that someone knows the payment went through and how to recover if it fails.</p>
+            <dl class="demo-window-facts">
+              <div><dt>Decision</dt><dd>Show a clear receipt</dd></div>
+              <div><dt>Test</dt><dd>Successful and failed payments</dd></div>
+            </dl>
+            <button class="dw-button" type="button" data-dw-open="hero-review" aria-haspopup="dialog">Inspect the review <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <dialog class="dw-dialog" id="hero-review" aria-labelledby="hero-review-title">
+        <h2 id="hero-review-title">Checkout confirmation review</h2>
+        <p>After a successful payment, show the order reference and the next action. If payment fails, preserve the order and explain how to retry.</p>
+        <form method="dialog"><button class="dw-button" type="submit">Close review</button></form>
+      </dialog>
     </header>
-    <section id="components" aria-labelledby="components-title">
-      <h2 id="components-title">Components</h2>
-      <div class="demo-grid">
-        <article class="dw-card">
-          <h3>Actions</h3>
-          <p>Buttons change the current state. Links move to an available destination.</p>
-          <div class="dw-actions">
-            <button type="button" class="dw-button" data-variant="primary" data-demo-action>Save example</button>
-            <a class="dw-button" data-variant="quiet" href="#states">View states <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="dw-status" id="action-status" role="status"></p>
-        </article>
-        <article class="dw-card" id="states">
-          <h3>Status and disclosure</h3>
-          <p><span class="dw-badge">Ready for review</span></p>
-          <details class="dw-disclosure">
-            <summary>View the review note</summary>
-            <p>Check the source and make sure the next action is clear.</p>
-          </details>
-        </article>
-        <article class="dw-card">
-          <h3>Fields and validation</h3>
-          <form id="example-form">
-            <div class="dw-field">
-              <label for="example-email">Email address</label>
-              <input id="example-email" type="email" autocomplete="email" name="email" required aria-describedby="form-status">
+
+    <section id="components" class="demo-section" aria-labelledby="components-title">
+      <header class="demo-section-heading">
+        <div><p class="demo-kicker">Components</p><h2 id="components-title">Playground</h2></div>
+        <a class="demo-text-link" href="https://designwhich.works/guidelines/#guidelines/components/topics">Full component reference <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="demo-workbench">
+        <nav class="demo-component-nav" aria-label="Choose a component example">
+          <a href="#actions" aria-current="location">Buttons and links</a>
+          <a href="#forms">Form validation</a>
+          <a href="#dialogs">Dialog</a>
+          <a href="#surfaces">Surfaces and data</a>
+          <a href="#ai-review">AI review</a>
+        </nav>
+        <div class="demo-workbench-body">
+          <article id="actions" data-panel aria-labelledby="actions-title">
+            <header class="demo-panel-heading">
+              <div><h3 id="actions-title">Buttons and links</h3><p>Make the next action and its current state clear.</p></div>
+              <label class="demo-control" for="action-state">Action state
+                <select id="action-state" class="dw-select">
+                  <option value="ready">Ready</option>
+                  <option value="busy">Saving</option>
+                  <option value="unavailable">Unavailable</option>
+                </select>
+              </label>
+            </header>
+            <div class="demo-canvas">
+              <div data-example>
+                <div class="dw-actions">
+                  <button type="button" class="dw-button" data-variant="primary" id="save-example">Save example</button>
+                  <a class="dw-button" data-variant="quiet" href="https://designwhich.works/guidelines/#guidelines/buttons">Button guidance <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="dw-status" id="action-status" role="status"></p>
+              </div>
             </div>
-            <label class="dw-choice"><input type="checkbox" name="updates"> Include updates</label>
-            <button class="dw-button" type="submit">Save locally</button>
-            <p class="dw-status" id="form-status" role="status"></p>
-          </form>
-        </article>
-        <article class="dw-card">
-          <h3>Dialog and callout</h3>
-          <div class="dw-callout"><strong>Keep recovery available.</strong> Escape closes this preview and returns focus to its trigger.</div>
-          <p><button type="button" class="dw-button" data-dw-open="example-dialog" aria-haspopup="dialog">Open example dialog</button></p>
-          <dialog id="example-dialog" class="dw-dialog" aria-labelledby="example-dialog-title">
-            <h3 id="example-dialog-title">Review details</h3>
-            <p>Confirm what will change before taking the next action.</p>
-            <form method="dialog"><button class="dw-button" type="submit">Close</button></form>
-          </dialog>
-        </article>
-        <article class="dw-card">
-          <h3>Media and materials</h3>
-          <figure class="dw-media">
-            <div class="demo-media-art" aria-hidden="true"><span class="dw-card dw-glass">Glass surface</span></div>
-            <figcaption>A static surface study with a readable solid background where blur is unavailable.</figcaption>
-          </figure>
-        </article>
-        <article class="dw-card">
-          <h3>Table</h3>
-          <div class="dw-table-scroll" tabindex="0" role="region" aria-label="Example decision table">
-            <table class="dw-table">
-              <caption>Project review states</caption>
-              <thead><tr><th scope="col">State</th><th scope="col">Next action</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Draft</th><td>Collect evidence</td></tr>
-                <tr><th scope="row">In review</th><td>Confirm the decision</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
+            <p class="demo-usage"><strong>When to use it.</strong> Use a button to save or change something. Use a link to open a destination. Explain when a button is unavailable.</p>
+          </article>
+
+          <article id="forms" data-panel aria-labelledby="forms-title">
+            <header class="demo-panel-heading">
+              <div><h3 id="forms-title">Form validation</h3><p>Submit an empty field, then correct it without losing context.</p></div>
+            </header>
+            <div class="demo-canvas">
+              <div data-example>
+                <form id="example-form">
+                  <div class="dw-field">
+                    <label for="example-email">Email address</label>
+                    <input id="example-email" type="email" autocomplete="email" name="email" required aria-describedby="form-status">
+                  </div>
+                  <label class="dw-choice"><input type="checkbox" name="updates"> Include updates</label>
+                  <button class="dw-button" data-variant="primary" type="submit">Save locally</button>
+                  <p class="dw-status" id="form-status" role="status"></p>
+                </form>
+              </div>
+            </div>
+            <p class="demo-usage"><strong>Check recovery.</strong> Keep the label visible and place the error beside the field. The copied example uses native browser validation. The playground also shows an inline error and focus recovery.</p>
+          </article>
+
+          <article id="dialogs" data-panel aria-labelledby="dialogs-title">
+            <header class="demo-panel-heading">
+              <div><h3 id="dialogs-title">Dialog</h3><p>Inspect a decision and return to the same place.</p></div>
+            </header>
+            <div class="demo-canvas">
+              <div data-example>
+                <button type="button" class="dw-button" data-dw-open="example-dialog" aria-haspopup="dialog">Open example dialog</button>
+                <dialog id="example-dialog" class="dw-dialog" aria-labelledby="example-dialog-title">
+                  <h4 id="example-dialog-title">Review details</h4>
+                  <p>Confirm what will change before taking the next action.</p>
+                  <form method="dialog"><button class="dw-button" type="submit">Close</button></form>
+                </dialog>
+              </div>
+            </div>
+            <p class="demo-usage"><strong>Check the keyboard path.</strong> Open the dialog, press Escape, and confirm that focus returns to the opener. The dialog trigger uses <code>interactions.js</code>.</p>
+          </article>
+
+          <article id="surfaces" data-panel aria-labelledby="surfaces-title">
+            <header class="demo-panel-heading">
+              <div><h3 id="surfaces-title">Surfaces and data</h3><p>Compare solid and translucent materials using the same content.</p></div>
+              <label class="demo-control" for="surface-style">Material
+                <select id="surface-style" class="dw-select">
+                  <option value="solid">Solid</option>
+                  <option value="glass">Glass</option>
+                </select>
+              </label>
+            </header>
+            <div class="demo-canvas demo-canvas-material">
+              <div data-example>
+                <div class="dw-card" id="surface-card">
+                  <div class="dw-table-scroll" tabindex="0" role="region" aria-label="Example decision table">
+                    <table class="dw-table">
+                      <caption>Project review states</caption>
+                      <thead><tr><th scope="col">State</th><th scope="col">Next action</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Draft</th><td>Collect evidence</td></tr>
+                        <tr><th scope="row">In review</th><td>Confirm the decision</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-usage"><strong>Check readability.</strong> Compare both materials in light and dark appearance. Keep the table caption, headers, and reading order when moving it to another surface.</p>
+          </article>
+
+          <article id="ai-review" data-panel aria-labelledby="ai-review-title">
+            <header class="demo-panel-heading">
+              <div><h3 id="ai-review-title">AI review</h3><p>Show where the suggestion came from and give the person the final decision.</p></div>
+            </header>
+            <div class="demo-canvas">
+              <div data-example>
+                <div class="dw-card">
+                  <span class="dw-badge">AI suggestion · Prepared example</span>
+                  <p>Confirm the onboarding timeline with the project owner.</p>
+                  <details class="dw-disclosure">
+                    <summary>Inspect the source</summary>
+                    <p>Illustrative meeting note <q>The owner still needs to confirm the onboarding timeline.</q></p>
+                  </details>
+                  <p><button type="button" class="dw-button" data-variant="primary" id="approve-example">Approve suggestion</button></p>
+                  <p class="dw-status" role="status" id="approval-status">Waiting for review.</p>
+                </div>
+              </div>
+            </div>
+            <p class="demo-usage"><strong>Check agency.</strong> The source stays visible before approval. Approval changes only this example’s state. Wire the button to your own review workflow when reusing it.</p>
+          </article>
+          <details class="demo-source" id="source-panel" hidden>
+            <summary>View reusable HTML</summary>
+            <div class="demo-source-body">
+              <button type="button" class="dw-button" id="copy-example">Copy HTML</button>
+              <span id="copy-status" role="status"></span>
+              <pre><code id="example-code"></code></pre>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
+
+    <section id="tokens" class="demo-section" aria-labelledby="tokens-title">
+      <header class="demo-section-heading">
+        <div><p class="demo-kicker">Foundations</p><h2 id="tokens-title">Color in use</h2></div>
+        <a class="demo-text-link" href="../src/tokens.css" download>Download tokens <span aria-hidden="true">↓</span></a>
+      </header>
+      <p class="demo-section-intro">Switch appearance to see how each role adapts.</p>
+      <dl class="demo-swatches">
+        <div><dt><span style="--swatch:var(--project-canvas)" aria-hidden="true"></span>Canvas</dt><dd data-token="canvas"></dd></div>
+        <div><dt><span style="--swatch:var(--project-surface)" aria-hidden="true"></span>Surface</dt><dd data-token="surface"></dd></div>
+        <div><dt><span style="--swatch:var(--project-text)" aria-hidden="true"></span>Text</dt><dd data-token="text"></dd></div>
+        <div><dt><span style="--swatch:var(--project-muted)" aria-hidden="true"></span>Muted text</dt><dd data-token="muted"></dd></div>
+        <div><dt><span style="--swatch:var(--project-link)" aria-hidden="true"></span>Link</dt><dd data-token="link"></dd></div>
+        <div><dt><span style="--swatch:var(--project-focus)" aria-hidden="true"></span>Focus</dt><dd data-token="focus"></dd></div>
+      </dl>
+    </section>
+
+    <footer id="install" class="demo-section demo-install" aria-labelledby="install-title">
+      <div><p class="demo-kicker">Get the library</p><h2 id="install-title">Use it in a project</h2><p>Load the tokens and component styles, then add <code>class="dw"</code> to the application shell.</p></div>
+      <div class="demo-install-links">
+        <a class="dw-button" data-variant="primary" href="https://github.com/Parthawe/designwhich-design-system">GitHub and installation <span aria-hidden="true">↗</span></a>
+        <a class="demo-text-link" href="../skills/designwhich-design-system/SKILL.md">Read the Codex skill</a>
+      </div>
+    </footer>
   </main>
-  <footer class="demo-wrap demo-foot">
-    <a href="https://designwhich.works/guidelines/#guidelines/components">Full component reference</a>
-  </footer>
 </body>
 </html>

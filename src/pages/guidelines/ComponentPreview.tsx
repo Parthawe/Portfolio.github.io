@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import PointerCursorGlyph from '../../components/PointerCursorGlyph'
+import PortfolioSlider from '../../components/PortfolioSlider'
 import { type componentCatalog } from './componentCatalog'
 
 const cover = '/Assets/Projects/SaidOverDinner/cover-wide.webp'
@@ -144,7 +145,7 @@ function Choice({ label, options, children }: { label: string; options: string[]
 function NumericControl({ canvas = false }: { canvas?: boolean }) {
   const [value, setValue] = useState(100)
   return <>
-    <label>{canvas ? 'Canvas zoom' : 'Response level'}<input type="range" min="50" max="150" step="10" value={value} onChange={event => setValue(Number(event.target.value))} /></label>
+    <label>{canvas ? 'Canvas zoom' : 'Response level'}<PortfolioSlider min={50} max={150} step={10} value={value} onChange={event => setValue(Number(event.target.value))} /></label>
     <div className="gd-preview-row"><output>{value}%</output><button type="button" onClick={() => setValue(100)}>Reset</button></div>
     <div className="gd-preview-meter" aria-hidden="true"><span style={{ width: `${value / 1.5}%` }} /></div>
   </>
@@ -181,15 +182,18 @@ function renderExample(example: Example) {
         <li key={label}><span aria-hidden="true">{glyph}</span>{label}</li>)}
     </ul>
     case 'buttons': return <ActionPreview />
-    case 'selection': return <fieldset><legend>Example view</legend>
-      <label className="gd-preview-toggle"><input type="radio" name="gd-view" defaultChecked /> Grid</label>
-      <label className="gd-preview-toggle"><input type="radio" name="gd-view" /> List</label>
-      <label className="gd-preview-toggle"><input type="checkbox" defaultChecked /> Show labels</label>
-    </fieldset>
+    case 'selection': return <>
+      <fieldset><legend>Example view</legend>
+        <label className="gd-preview-toggle"><input type="radio" name="gd-view" defaultChecked /> Grid</label>
+        <label className="gd-preview-toggle"><input type="radio" name="gd-view" /> List</label>
+        <label className="gd-preview-toggle"><input type="checkbox" defaultChecked /> Show labels</label>
+      </fieldset>
+      <NumericControl />
+    </>
     case 'form': return <FormPreview />
     case 'status': return <StatusPreview />
     case 'nav': return <div className="gd-preview-panel"><nav className="gd-preview-row" aria-label="Example primary navigation">
-      <a href="#guidelines/navigation/preview" aria-current="page">Overview</a><a href="/work/">Work</a><a href="/about/">About</a>
+      <a href="/">Parth</a><a href="/work/">Work</a><a href="/about/">About</a>
       </nav><details><summary>Browse chapters</summary><ul><li><a href="#guidelines/navigation/states">States</a></li><li><a href="#guidelines/navigation/review">Review</a></li></ul></details></div>
     case 'dialog': return <PreviewDialog />
     case 'glass': return <Choice label="Glass strength" options={['Standard', 'Subtle', 'Strong', 'Solid']}>{value =>

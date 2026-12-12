@@ -30,6 +30,7 @@ function topicLink(label: string, topic: string, section?: string): GuideLink {
 
 export const guideAliases = new Map([
   ['workbench', 'components/topics'],
+  ['project-cards/component-portfolioslider', 'selection/component-portfolioslider'],
   ['getting-started', 'start-project'],
   ['getting-started/topics', 'start-project/start'],
   ['design-principles', 'start-project/start'],
@@ -120,7 +121,33 @@ function catalogTopics(existing: GuideArticle[]) {
 
 export const groups: GuideGroup[] = [
   {
-    article: article('start-project', 'Frame the work', 'Start with the person, find the decision that matters, and prototype the behavior before committing to a direction.', 'file', ...standardSections),
+    article: article('start-project', 'Frame the work', 'Start with the person, find the decision that matters, and prototype the behavior before committing to a direction.', 'activity', ...standardSections),
+    children: [],
+  },
+  {
+    article: article('portfolio', 'Portfolio page patterns', 'Use the live portfolio to choose a page structure, find the shared components, and see where an experience needs its own controls.', 'layout',
+      section('site-navigation', 'Portfolio navigation', 'Keep the shared Parth, Work, and About destinations, the existing utility controls, and the contact action. On small screens, the menu opens as a sheet and the appearance toggle stays available. Guidelines topics, Work filters, and case-study chapters have their own local navigation.', {
+        links: [{ label: 'See the shared navigation on Home', to: '/' }, topicLink('Navigation components and source', 'navigation'), topicLink('Sheets and dialogs', 'overlays')],
+      }),
+      section('discovery', 'Home, Work, and collections', 'Home introduces the practice and leads with selected work. Work lets visitors switch between Editorial, Index, and Arc, and preserves the category filter in the URL. Category pages pair an authored hero or featured project with related entries from the portfolio. Keep the title and access cue recognizable when the same project appears in a different collection.', {
+        links: [{ label: 'Browse Work', to: '/work/' }, { label: 'See a category landing page', to: '/ux-design/' }, topicLink('Cards and collection previews', 'project-cards'), topicLink('Search and filters', 'search-and-filters')],
+      }),
+      section('project-reading', 'Case studies and public glimpses', 'Use the shared project header and chapter rail for long stories. Short practice entries use a concise heading, public evidence, and related links. Request-access pages lead with a public glimpse and keep request status separate from permission. Project-specific visuals and interactions sit inside that reading and access structure.', {
+        links: [{ label: 'Read the Mentra opening', to: '/mentra/' }, { label: 'See a short practice entry', to: '/hypercinema/' }, { label: 'See a request-access story', to: '/zentipay/' }, topicLink('Case-study components', 'case-studies')],
+      }),
+      section('archives', 'Archives, publications, and resources', 'About and Links orient readers to a person, practice, or destination. Research, Process, the Book, Motion, the Playbook, and the Graveyard organize material by the way people browse it. Keep the item title, attribution, and return path visible when someone opens a detail or preview.', {
+        links: [{ label: 'Browse About', to: '/about/' }, { label: 'Inspect the Process archive', to: '/process/' }, { label: 'Browse the research collection', to: '/mit/' }, { label: 'See the Motion collection', to: '/motion/' }, topicLink('Media and lightboxes', 'media-components')],
+      }),
+      section('participation', 'Notes, requests, and AI help', 'Notes distinguishes sample entries from visitor notes and moderation from publication. Access requests distinguish receipt from approval. Ask Parth is a portfolio guide, with a cursor entry and a chat surface. A proposal that changes an external system needs the separate human review pattern.', {
+        links: [{ label: 'See the Notes board', to: '/notes/' }, topicLink('Forms and feedback', 'forms-and-feedback'), topicLink('AI assistants and chat', 'ai-assistants'), topicLink('Review an AI suggestion', 'review-ai-output')],
+      }),
+      section('experiences', 'Studios, simulations, and interactive worlds', 'Dedicated experiences can use a workspace or full-screen shell with task-specific controls and a clear way back. Keep the underlying project story or a usable alternative available. Review the experience with keyboard and touch, in reduced motion, before and after a reset, and when the interactive renderer is unavailable.', {
+        links: [{ label: 'Browse project experiences', to: '/project-experiences/' }, { label: 'Explore After Hours', to: '/after-hours/' }, { label: 'Open the Design Studio', to: '/studio/' }, topicLink('Interactive demo components', 'interactive-demos'), topicLink('Canvas controls', 'editor-and-canvas')],
+      }),
+      section('recovery', 'Unavailable pages and optional features', 'Provide a direct way back to Home or Work from an unknown address. When an optional preview or renderer fails, leave the public story usable and offer a retry or an alternate artifact when one exists.', {
+        links: [topicLink('Loading and recovery states', 'status-and-loading'), topicLink('Review and release', 'review-release')],
+      }),
+    ),
     children: [],
   },
   index('foundations', 'Foundations', 'Use shared rules for layout, type, color, materials, media, motion, writing, and accessibility.', 'palette', [
@@ -133,16 +160,16 @@ export const groups: GuideGroup[] = [
       section('project-accents', 'Project accents', 'Use a project color in its own evidence and supporting emphasis. Keep the surrounding controls readable in light and dark appearance.')),
     article('typography', 'Typography', 'Give titles, reading text, and metadata distinct jobs.', 'type',
       section('families', 'Type families', 'Use Nikolas for large editorial headings and General Sans for interface and reading text. Use the readable serif stack for small editorial text where the display face would be difficult to read.', { tokens: ['--display', '--sans', '--serif-read'] }),
-      section('scale', 'Reading sizes', 'Set long body text on the base scale and keep its line height generous. Test a long heading, a caption, and a paragraph together at a phone width.', { tokens: ['--text-base', '--text-lg', '--lh-base', '--lh-relaxed'] })),
+      section('scale', 'Reading sizes', 'Set long body text on the base scale and keep its line height generous. Portfolio labels often use General Sans at a compact size, including where the legacy --mono token is used. Test a long heading, a caption, and a paragraph together at a phone width.', { tokens: ['--text-base', '--text-lg', '--lh-base', '--lh-relaxed'] })),
     article('spacing', 'Spacing', 'Use spacing to group relationships and reserve lines for boundaries that matter.', 'spacing',
-      section('alignment', 'Alignment', 'Align the project hero, navigation, and case-study sections to the same outer gutter. Leave enough room around media controls for focus and touch.', { tokens: ['--gutter', '--radius', '--radius-lg'] }),
+      section('alignment', 'Alignment', 'Align reading content and the project hero within the shared frame. The fixed site navigation uses its own viewport insets. Keep focus, touch targets, and media controls clear of those insets.', { tokens: ['--gutter', '--radius', '--radius-lg'] }),
       section('rhythm', 'Section rhythm', 'Keep captions close to their assets and give different chapters more breathing room. Use a divider where it explains a comparison or control boundary.')),
     article('glass', 'Glass and surfaces', 'Choose a material by the job it needs to do over nearby content.', 'layers',
       section('material', 'Material strength', 'Keep reading areas solid where text needs a stable background. Use subtle, default, or strong glass in shared chrome according to the content beneath it.', { tokens: ['--glass-subtle-bg', '--glass-default-bg', '--glass-strong-bg'] }),
       section('contrast', 'Contrast in context', 'Review a glass control over the lightest and darkest content it can cross, including its selected and focused states.')),
     article('imagery', 'Imagery and media', 'Treat images, films, and models as evidence with a caption and an author.', 'layout',
       section('select', 'Select the artifact', 'Use the published artifact when it demonstrates the decision. Identify mockups, prepared replays, and explorations in the caption and preserve credit from the original source.'),
-      section('present', 'Present the artifact', 'Keep images at their usable aspect ratio. Provide descriptive alternative text for informative images, captions for spoken video, and a still or written equivalent for an interactive proof.')),
+      section('present', 'Present the artifact', 'Keep images at their usable aspect ratio. Provide descriptive alternative text for informative images, captions for spoken video, and a still or written equivalent for an interactive proof. Identify automatically generated captions and review names, technical terms, timing, and meaningful sounds before treating the track as verified.')),
     article('motion', 'Motion', 'Use motion to explain sequence, response, or change of state.', 'activity',
       section('state', 'Show change of state', 'Keep the before and after states recognizable. For UI feedback, use the shared duration tokens and avoid delaying the result.', { tokens: ['--motion-fast', '--motion-slow'] }),
       section('controls', 'Let people control playback', 'Offer a pause or replay when motion carries information. Keep a static or immediate equivalent for reduced motion, and pause offscreen renderers and hidden tabs.', { links: [{ label: 'Explore the motion case studies', to: '/motion/' }] })),
@@ -153,7 +180,7 @@ export const groups: GuideGroup[] = [
     article('writing', 'Writing', 'Explain the decision using the vocabulary and evidence the reader can inspect.', 'pen',
       section('labels', 'Action labels', 'Name what the action does and which object it affects. Use sentence case and preserve real product names and acronyms.'),
       section('claims', 'Claims and credits', 'State the contributor, role, evidence, and status of the work. Describe outcomes at the level supported by the public material.')),
-  ], [{ label: 'Read the portfolio accessibility notes', to: '/accessibility' }], [
+  ], [{ label: 'Inspect light and dark color tokens in the demo', to: libraryLinks.demo + '#tokens' }, { label: 'Read the portfolio accessibility notes', to: '/accessibility' }], [
     section('color', 'Color', 'Keep reading surfaces neutral and establish a distinct role for links and selection. Verify the same text, control, and focus pairing in both appearances.', { tokens: ['--bg', '--surface', '--ink'] }),
     section('typography', 'Typography', 'Check the hierarchy with a real project title, a paragraph, and a credit line. Each should read at its intended distance.'),
     section('spacing', 'Spacing', 'Align the frame and major sections to the outer gutter. Use smaller intervals to keep the caption and its artifact together.', { tokens: ['--gutter', '--radius-lg'] }),
@@ -164,17 +191,17 @@ export const groups: GuideGroup[] = [
       section('citation', 'Place the evidence near the claim', 'Give evidence a recognizable label and include attribution in the same reading context. Use an image, timestamp, or source passage that shows the relevant decision.', { demo: 'evidence' }),
       section('states', 'Describe the evidence state', 'Label proposed behavior, illustrative examples, and public glimpses at the point of use.', { links: [topicLink('ExecutiveLens project guide', 'project-executivelens'), topicLink('Clawed project guide', 'project-clawed-chat')] })),
     article('navigation', 'Navigation and overlays', 'Keep the current place and the way back recognizable.', 'layout',
-      section('navigation', 'Persistent destinations', 'Use short destination names and a visible current state. Keep important controls clear of safe-area insets.'),
+      section('navigation', 'Persistent destinations', 'The portfolio uses a fixed desktop bar and a compact mobile sheet for its main destinations. Local chapter rails, breadcrumbs, and collection filters serve the page beneath it. Use a visible current state and check that each layer clears the safe area.'),
       section('overlays', 'Temporary surfaces', 'Use a modal when a task needs attention before returning. Give it a visible close action and restore focus to the original trigger.')),
     article('project-cards', 'Project cards', 'Give someone enough information to choose their next project.', 'file',
       section('identity', 'Recognize the project', 'Keep title, category, and visual treatment consistent across views. Use stable aspect ratios and check overlay contrast before hover.'),
       section('access', 'Describe access', 'Use the quick glimpse label on request-access work and target its public case study.', { links: [{ label: 'See the Work index', to: '/work' }] })),
     article('case-studies', 'Case-study openings', 'Let the reader find the brief, role, early proof, and full story.', 'book',
-      section('opening', 'Opening order', 'Use a title, up to three discipline tags, one primary action where applicable, one hero, and a concise overview. Put proof early when a video, prototype, or interactive model helps explain the work.'),
+      section('opening', 'Opening order', 'Use one title and a concise introduction. Full case studies can add up to three discipline tags, an applicable primary action, one hero, and an overview. Short practice entries lead with their artifact and compact context. Place the strongest public proof early.'),
       section('chapters', 'Chapter controls', 'Use a compact set of primary destinations. For longer stories, make the active chapter visible and put the full list in the chapter menu.', { links: [topicLink('Mentra project guide', 'project-mentra')] })),
     article('media-components', 'Media and lightboxes', 'Let people inspect an artifact without losing their place.', 'layout',
       section('open-preview', 'Open and close the preview', 'Give a preview trigger a descriptive name and make the controls available by touch and keyboard. Return focus to the same trigger after dismissal.'),
-      section('fallbacks', 'Playback and fallbacks', 'Provide a poster or screenshot, a caption, and an ordinary source link where available. Keep film playback user-initiated.')),
+      section('fallbacks', 'Playback and fallbacks', 'Provide a poster or screenshot, a caption, and an ordinary source link where available. Start evidence films through a named action. Muted motion previews can demonstrate the idea when a pause control or still equivalent is available. Respect reduced motion and keep audio opt-in.')),
     article('forms-and-feedback', 'Forms and feedback', 'Make submission, progress, and recovery legible around the action.', 'controls',
       section('controls', 'Choose the control', 'Use a link for a destination and a button for a change in place. Keep visible labels attached to fields, and explain any format the person needs to provide.'),
       section('feedback', 'Make recovery local', 'Place feedback by the field or action that caused it. Keep valid input when something fails and give a recovery action for errors that can be retried.')),
@@ -193,7 +220,7 @@ export const groups: GuideGroup[] = [
   ]),
   {
     article: article('library', 'Use the design system', 'Try the web components, download a starter, or give the Project Design Standard to Codex.', 'controls',
-      section('try', 'Try the web library', 'Try the shared theme, buttons, navigation, validation, dialog, status, table, media, and surface treatments in a working example.', {
+      section('try', 'Try the web library', 'Try buttons, form recovery, dialogs, surfaces, and AI review in the playground. Change their states, inspect the resulting HTML, and compare live color tokens in both appearances.', {
         links: [{ label: 'Open the component demo', to: libraryLinks.demo }, topicLink('Search the complete portfolio component reference', 'components', 'topics')],
       }),
       section('download', 'Download the web starter', 'Unzip the starter and open demo/index.html. Copy the token and component styles into your project. The README includes the GitHub package import and the optional script for theme controls and dialogs.', {
@@ -235,8 +262,8 @@ export const groups: GuideGroup[] = [
   ]),
   {
     article: article('review-release', 'Review and release', 'Use the same checks when auditing an existing page, reviewing a change, or preparing a release.', 'accessibility',
-      section('audit-page', 'Audit an existing page', 'Start with the page’s primary task and identify the shared components it uses. Compare the rendered page and source against the foundation or component rule. Record the route, state, expected behavior, and observed behavior for each mismatch.', {
-        links: [topicLink('Search the component directory', 'components', 'topics'), topicLink('Read the accessibility foundation', 'accessibility')],
+      section('audit-page', 'Audit an existing page', 'Start with the page’s primary task and identify the shared components it uses. Compare the rendered page and source against the foundation or component rule. Record the route, state, expected behavior, and observed behavior for each mismatch. When an established portfolio pattern meets the same user need, update the reference with a live example. Record accessibility, privacy, and recovery failures as issues.', {
+        links: [topicLink('Search the component directory', 'components', 'topics'), topicLink('Read the accessibility foundation', 'accessibility'), topicLink('Compare portfolio page patterns', 'portfolio')],
       }),
       section('review-flow', 'Review a changed flow', 'Walk the primary task and a realistic failure path. Verify keyboard and touch, reflow, theme contrast, reduced motion, and return focus where relevant. Capture the baseline and the result of the fix.', {
         links: [topicLink('Choose a workflow pattern', 'patterns'), topicLink('Check layouts and devices', 'layout')],

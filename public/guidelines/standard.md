@@ -1,6 +1,6 @@
 # Project Design Standard
 
-Version 1.1.0 · Designwhich.works
+Version 1.2.0 · Designwhich.works
 
 This is how we frame a design problem, test the part that matters, and make the reasoning visible to the people building it.
 
@@ -59,6 +59,8 @@ For a new web project, start with the [web starter stylesheet](https://designwhi
 
 Use the [foundations](https://designwhich.works/guidelines/#guidelines/foundations) and [components](https://designwhich.works/guidelines/#guidelines/components) for application examples. Use the [plain-text component reference](https://designwhich.works/guidelines/components.md) to choose the pattern, states, and checks for each surface in the primary journey. For native apps and physical experiences, use the platform’s established controls and materials, then apply the required rules to the supported inputs, feedback, and recovery paths.
 
+For an existing site, inventory the current shared shell, navigation, appearance controls, and page types before applying the examples. Preserve those established patterns when they serve the same user need. The [portfolio page patterns](https://designwhich.works/guidelines/#guidelines/portfolio) document how this site uses its own navigation and adapts its layout to discovery, reading, archives, and interactive work.
+
 Typography families, brand accents, imagery, and density can follow the project’s existing identity. Confirm that the result preserves the roles and checks in this standard. Use the [project guides](https://designwhich.works/guidelines/#guidelines/projects) to see how those choices vary in practice.
 
 ## Record project decisions
@@ -73,7 +75,7 @@ Chosen behavior:
 How we will verify it:
 ```
 
-Propose updates to the shared standard when the same departure becomes useful across multiple projects.
+Update the matching guidance when a verified pattern serves the same user need. Cite the rendered example, explain when the pattern applies, and carry the update into the web guide and downloadable reference. Record failures in access, accessibility, or recovery as issues to resolve.
 
 ## Review before release
 

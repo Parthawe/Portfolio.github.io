@@ -33,11 +33,11 @@ export const componentCatalog: ComponentFamily[] = [
     checks: 'Check keyboard activation and visible focus. Give unavailable actions a reason when someone needs it to proceed. Preserve enough text to explain what the action changes.',
   },
   {
-    id: 'selection', title: 'Tabs, switches, and selection', example: 'selection',
-    summary: 'Single choices, independent settings, filters, and toggles.',
-    use: 'Use tabs for sibling views, radio buttons for one choice, and a switch or checkbox for an independent setting. Keep filters associated with the results they change.',
+    id: 'selection', title: 'Tabs, toggles, and sliders', example: 'selection',
+    summary: 'Single choices, independent settings, filters, and numeric ranges.',
+    use: 'Use tabs for in-place panels, radio buttons for one choice, and a switch or checkbox for an independent setting. Use links for views with their own URLs, as Work does. For numeric choices, use the native range input in PortfolioSlider.',
     states: ['Selected', 'Unselected', 'Focused', 'Disabled', 'Reset'],
-    checks: 'Expose selection in text and semantics. Use arrow-key behavior for true tabs and radios. Preserve focus and the selected filter when results refresh.',
+    checks: 'Expose selection in text and semantics. Test arrow keys for true tabs, radios, and sliders. Keep the slider name, range, value, and 44px hit area available. Preserve focus and the selected filter when results refresh.',
   },
   {
     id: 'forms-and-feedback', title: 'Forms and validation', example: 'form',
@@ -56,7 +56,7 @@ export const componentCatalog: ComponentFamily[] = [
   {
     id: 'navigation', title: 'Navigation bars and wayfinding', example: 'nav',
     summary: 'Primary navigation, chapter rails, breadcrumbs, footers, and back links.',
-    use: 'Keep the same destination names across widths. Use the chapter rail inside a story and breadcrumbs for a real hierarchy. Give compact layouts an explicit way to open the complete menu.',
+    use: 'The portfolio desktop bar keeps Parth, Work, and About together, with contact and utilities beside them. The mobile sheet gives access to the same destinations. Keep local topic navigation, chapter controls, and Work filters within their own page structure.',
     states: ['Current page', 'Collapsed', 'Expanded', 'Scrolled', 'Return to prior place'],
     checks: 'Mark the current destination semantically. Check keyboard order, safe-area spacing, and that fixed controls leave the reading content reachable.',
   },
@@ -77,7 +77,7 @@ export const componentCatalog: ComponentFamily[] = [
   {
     id: 'search-and-filters', title: 'Search, filters, and results', example: 'search',
     summary: 'Filter fields, result counts, sorting, and no-match recovery.',
-    use: 'Use a descriptive search label and keep results next to it. Explain the active scope and preserve the query when someone inspects a result.',
+    use: 'Use a descriptive label and report the active scope. Work keeps its view and category filter in the URL. The Process library combines a text search with a stage filter and leaves the result context available when an artifact opens.',
     states: ['Empty query', 'Results', 'No results', 'Cleared', 'Loading or failed lookup'],
     checks: 'Announce count changes without moving focus. Give a clear or reset action and verify long queries and keyboard interaction.',
   },
@@ -98,7 +98,7 @@ export const componentCatalog: ComponentFamily[] = [
   {
     id: 'media-playback', title: 'Video, audio, and playback', example: 'playback',
     summary: 'Media controls, transcripts, audio opt-in, and playback recovery.',
-    use: 'Start with a poster and a named playback control. Offer captions or a written equivalent, and retain a fallback when a player or embed is unavailable.',
+    use: 'Start evidence films with a poster and a named playback control. Muted collection and motion previews can play within their own motion policy. Offer captions or a written equivalent and retain a fallback when a player or embed is unavailable.',
     states: ['Poster', 'Playing', 'Paused', 'Muted', 'Ended', 'Playback unavailable'],
     checks: 'Keep audio user-initiated. Test controls by keyboard and confirm that paused, muted, and ended states remain distinct.',
   },
@@ -126,7 +126,7 @@ export const componentCatalog: ComponentFamily[] = [
   {
     id: 'ai-assistants', title: 'AI assistants, chat, and review', example: 'ai',
     summary: 'Ask Parth, workspace chat, citations, response states, and human review.',
-    use: 'Identify the assistant and its scope. Separate the prompt, response, evidence, and any approval or external action. Let people stop generation, retry, or reach a non-AI path.',
+    use: 'Ask Parth helps people explore portfolio work. Keep prompts, replies, and supporting project links recognizable and give readers a direct browsing path. A workflow that proposes an external change needs its own review and approval step.',
     states: ['Ready', 'Working', 'Answer with sources', 'Uncertain', 'Error or offline', 'Awaiting explicit review'],
     checks: 'Identify generated and prepared content. Keep sources close, preserve the prompt on error, announce status without repeating every token, and require explicit approval before an external change.',
   },
@@ -174,10 +174,10 @@ export const componentCatalog: ComponentFamily[] = [
   },
   {
     id: 'theme-and-settings', title: 'Theme and preferences', example: 'theme',
-    summary: 'Appearance controls, text size, motion, and persistent choices.',
-    use: 'Start with the system preference and let a visitor override it. Apply the choice consistently across surfaces while retaining the current place and interaction state.',
+    summary: 'Appearance controls, optional tools, analytics preferences, and persistent choices.',
+    use: 'The portfolio initializes light or dark from the saved choice or the system preference and exposes a binary toggle. The standalone web starter also offers System as an explicit choice. Apply appearance changes without losing the current place or interaction state.',
     states: ['System', 'Light', 'Dark', 'User override', 'Storage unavailable'],
-    checks: 'Name the selected preference and keep changes reversible. Test text, controls, focus, media, and translucent surfaces in each supported appearance.',
+    checks: 'Name the selected preference and keep changes reversible. Test text, controls, focus, media, and translucent surfaces in each appearance. Keep optional analytics preference changes accessible after the initial choice.',
   },
 ]
 
@@ -186,14 +186,14 @@ export const familySources: Record<string, string[]> = Object.fromEntries(Object
   'pointer-and-cursors': 'CollaboratorCursor PointerCursorGlyph',
   'icons-and-arrows': 'BrandIcon BackToTop',
   buttons: '',
-  selection: 'FigmaSelect case-study/StudyExplorer',
+  selection: 'FigmaSelect PortfolioSlider case-study/StudyExplorer',
   'forms-and-feedback': 'DrawingPad',
   'status-and-loading': 'PageLoader PixelLoaderVisual ExperienceBoundary anatomy-stories/DeferredStory case-study/DeferredCodeBlockStudy case-study/DeferredMoniac case-study/DeferredObjectStudy',
   navigation: 'Nav Footer FooterContent case-study/BottomNav case-study/NextProject case-study/ReadingProgress',
   overlays: 'CompactSheet FigmaContextMenu PocketArcadeLauncher studio/StudioMenuBar',
   'glass-components': 'FigmaChrome FigmaHUD',
   'search-and-filters': '',
-  'project-cards': 'CategoryHero CategoryHeroArtifact ClientsMarquee CoverArtwork CoverPreview FlagshipProjectShowcase PortfolioSlider ProjectCard TiltCard',
+  'project-cards': 'CategoryHero CategoryHeroArtifact ClientsMarquee CoverArtwork CoverPreview FlagshipProjectShowcase ProjectCard TiltCard',
   'media-components': 'AsciiHeroImage Lightbox case-study/CsBeforeAfter case-study/CsImage case-study/CsScreenExplorer case-study/CsScreenStrip case-study/CaseStudySlides case-study/CsReportReader BookViewer',
   'media-playback': 'AmbientAudio ExternalVideo case-study/CsMediaSpotlight MeetingTimeline',
   'data-display': 'AnimatedCounter ClockTrio case-study/CsArchDiagram case-study/CsCompareTable case-study/CsFeatureGrid case-study/CsFlowDiagram case-study/CsInfoGrid case-study/CsNumList case-study/CsProcessFlow case-study/CsStatGrid case-study/CsSteps case-study/CsTimeline',
@@ -215,14 +215,16 @@ export const familySources: Record<string, string[]> = Object.fromEntries(Object
   'editor-and-canvas': 'FigmaGrid FigmaRuler FigmaZoom GlyphEditor GlyphPlayground PixelPainting ToolsCanvas studio/StudioCanvas studio/StudioProperties studio/StudioStatusBar studio/StudioToolbar',
   'layout-and-shells': 'RootLayout workspace/ExperienceChatLayout',
   'typographic-components': 'FigmaFrameLabel TextHighlight case-study/CsCallout case-study/CsPullquote',
-  'theme-and-settings': 'ThemeToggle SiteInteractionTools',
+  'theme-and-settings': 'ThemeToggle SiteInteractionTools PortfolioAnalytics',
 }).map(([family, sources]) => [family, sources.trim().split(/\s+/).filter(Boolean).map(source => `src/components/${source}.tsx`)]))
 
 export const familyStyles: Record<string, string[]> = {
   'icons-and-arrows': ['src/styles/base.css'],
   buttons: ['src/styles/base.css', 'src/styles/tokens.css'],
+  selection: ['src/styles/ios-controls.css', 'src/styles/portfolio-slider.css'],
+  navigation: ['src/styles/nav.css'],
   'glass-components': ['src/styles/base.css', 'src/styles/tokens.css'],
-  'search-and-filters': ['src/styles/work-page.css'],
+  'search-and-filters': ['src/pages/WorkPage.tsx', 'src/pages/ProcessLibraryPage.tsx', 'src/styles/work-page.css'],
 }
 
 export type ComponentEntry = {

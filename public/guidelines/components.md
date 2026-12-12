@@ -60,13 +60,13 @@ Check keyboard activation and visible focus. Give unavailable actions a reason w
 - [src/styles/base.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/base.css)
 - [src/styles/tokens.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/tokens.css)
 
-## Tabs, switches, and selection
+## Tabs, toggles, and sliders
 
-Single choices, independent settings, filters, and toggles.
+Single choices, independent settings, filters, and numeric ranges.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/selection/preview)
 
-Use tabs for sibling views, radio buttons for one choice, and a switch or checkbox for an independent setting. Keep filters associated with the results they change.
+Use tabs for in-place panels, radio buttons for one choice, and a switch or checkbox for an independent setting. Use links for views with their own URLs, as Work does. For numeric choices, use the native range input in PortfolioSlider.
 
 - Selected
 - Unselected
@@ -74,10 +74,13 @@ Use tabs for sibling views, radio buttons for one choice, and a switch or checkb
 - Disabled
 - Reset
 
-Expose selection in text and semantics. Use arrow-key behavior for true tabs and radios. Preserve focus and the selected filter when results refresh.
+Expose selection in text and semantics. Test arrow keys for true tabs, radios, and sliders. Keep the slider name, range, value, and 44px hit area available. Preserve focus and the selected filter when results refresh.
 
 - [FigmaSelect](https://designwhich.works/guidelines/#guidelines/selection/component-figmaselect) · Draws a selection outline and handles around the associated control or visual. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/FigmaSelect.tsx)
+- [PortfolioSlider](https://designwhich.works/guidelines/#guidelines/selection/component-portfolioslider) · Uses a native range input with the portfolio’s shared track, glass thumb, and accessible value controls. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/PortfolioSlider.tsx)
 - [StudyExplorer](https://designwhich.works/guidelines/#guidelines/selection/component-studyexplorer) · Switches between related pieces of evidence with one selected view. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/case-study/StudyExplorer.tsx)
+- [src/styles/ios-controls.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/ios-controls.css)
+- [src/styles/portfolio-slider.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/portfolio-slider.css)
 
 ## Forms and validation
 
@@ -129,7 +132,7 @@ Primary navigation, chapter rails, breadcrumbs, footers, and back links.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/navigation/preview)
 
-Keep the same destination names across widths. Use the chapter rail inside a story and breadcrumbs for a real hierarchy. Give compact layouts an explicit way to open the complete menu.
+The portfolio desktop bar keeps Parth, Work, and About together, with contact and utilities beside them. The mobile sheet gives access to the same destinations. Keep local topic navigation, chapter controls, and Work filters within their own page structure.
 
 - Current page
 - Collapsed
@@ -145,6 +148,7 @@ Mark the current destination semantically. Check keyboard order, safe-area spaci
 - [Nav](https://designwhich.works/guidelines/#guidelines/navigation/component-nav) · Provides the shared portfolio navbar, appearance controls, skip link, and mobile menu. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/Nav.tsx)
 - [NextProject](https://designwhich.works/guidelines/#guidelines/navigation/component-nextproject) · Offers a clear next portfolio destination at the end of a case study. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/case-study/NextProject.tsx)
 - [ReadingProgress](https://designwhich.works/guidelines/#guidelines/navigation/component-readingprogress) · Signals the reader’s position in a longer case study. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/case-study/ReadingProgress.tsx)
+- [src/styles/nav.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/nav.css)
 
 ## Menus, popovers, dialogs, and sheets
 
@@ -194,7 +198,7 @@ Filter fields, result counts, sorting, and no-match recovery.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/search-and-filters/preview)
 
-Use a descriptive search label and keep results next to it. Explain the active scope and preserve the query when someone inspects a result.
+Use a descriptive label and report the active scope. Work keeps its view and category filter in the URL. The Process library combines a text search with a stage filter and leaves the result context available when an artifact opens.
 
 - Empty query
 - Results
@@ -204,6 +208,8 @@ Use a descriptive search label and keep results next to it. Explain the active s
 
 Announce count changes without moving focus. Give a clear or reset action and verify long queries and keyboard interaction.
 
+- [src/pages/WorkPage.tsx](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/pages/WorkPage.tsx)
+- [src/pages/ProcessLibraryPage.tsx](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/pages/ProcessLibraryPage.tsx)
 - [src/styles/work-page.css](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/styles/work-page.css)
 
 ## Cards, collections, and previews
@@ -228,7 +234,6 @@ Keep the title legible before hover. Review image cropping, alt text, focus indi
 - [CoverArtwork](https://designwhich.works/guidelines/#guidelines/project-cards/component-coverartwork) · Applies shared framing and image handling to a project cover. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/CoverArtwork.tsx)
 - [CoverPreview](https://designwhich.works/guidelines/#guidelines/project-cards/component-coverpreview) · Shows the project media preview associated with a cover. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/CoverPreview.tsx)
 - [FlagshipProjectShowcase](https://designwhich.works/guidelines/#guidelines/project-cards/component-flagshipprojectshowcase) · Groups selected flagship projects and their evidence in a featured collection. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/FlagshipProjectShowcase.tsx)
-- [PortfolioSlider](https://designwhich.works/guidelines/#guidelines/project-cards/component-portfolioslider) · Presents a navigable sequence of portfolio work. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/PortfolioSlider.tsx)
 - [ProjectCard](https://designwhich.works/guidelines/#guidelines/project-cards/component-projectcard) · Pairs the project title, cover, and context with its primary destination. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/ProjectCard.tsx)
 - [TiltCard](https://designwhich.works/guidelines/#guidelines/project-cards/component-tiltcard) · Applies pointer-driven tilt to a contained card surface. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/TiltCard.tsx)
 
@@ -264,7 +269,7 @@ Media controls, transcripts, audio opt-in, and playback recovery.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/media-playback/preview)
 
-Start with a poster and a named playback control. Offer captions or a written equivalent, and retain a fallback when a player or embed is unavailable.
+Start evidence films with a poster and a named playback control. Muted collection and motion previews can play within their own motion policy. Offer captions or a written equivalent and retain a fallback when a player or embed is unavailable.
 
 - Poster
 - Playing
@@ -366,7 +371,7 @@ Ask Parth, workspace chat, citations, response states, and human review.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/ai-assistants/preview)
 
-Identify the assistant and its scope. Separate the prompt, response, evidence, and any approval or external action. Let people stop generation, retry, or reach a non-AI path.
+Ask Parth helps people explore portfolio work. Keep prompts, replies, and supporting project links recognizable and give readers a direct browsing path. A workflow that proposes an external change needs its own review and approval step.
 
 - Ready
 - Working
@@ -568,11 +573,11 @@ Check hierarchy without visual presentation. Verify wrapping, text scaling, cont
 
 ## Theme and preferences
 
-Appearance controls, text size, motion, and persistent choices.
+Appearance controls, optional tools, analytics preferences, and persistent choices.
 
 [Open the example](https://designwhich.works/guidelines/#guidelines/theme-and-settings/preview)
 
-Start with the system preference and let a visitor override it. Apply the choice consistently across surfaces while retaining the current place and interaction state.
+The portfolio initializes light or dark from the saved choice or the system preference and exposes a binary toggle. The standalone web starter also offers System as an explicit choice. Apply appearance changes without losing the current place or interaction state.
 
 - System
 - Light
@@ -580,7 +585,8 @@ Start with the system preference and let a visitor override it. Apply the choice
 - User override
 - Storage unavailable
 
-Name the selected preference and keep changes reversible. Test text, controls, focus, media, and translucent surfaces in each supported appearance.
+Name the selected preference and keep changes reversible. Test text, controls, focus, media, and translucent surfaces in each appearance. Keep optional analytics preference changes accessible after the initial choice.
 
+- [PortfolioAnalytics](https://designwhich.works/guidelines/#guidelines/theme-and-settings/component-portfolioanalytics) · Presents analytics preferences and applies the visitor’s choice to optional portfolio measurement. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/PortfolioAnalytics.tsx)
 - [SiteInteractionTools](https://designwhich.works/guidelines/#guidelines/theme-and-settings/component-siteinteractiontools) · Hosts optional site preferences and editor-style interaction controls. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/SiteInteractionTools.tsx)
 - [ThemeToggle](https://designwhich.works/guidelines/#guidelines/theme-and-settings/component-themetoggle) · Switches the shared portfolio between its light and dark appearances. [Source](https://github.com/Parthawe/Portfolio.github.io/blob/main/src/components/ThemeToggle.tsx)

@@ -10,7 +10,7 @@ The visual language is:
 - Light editorial canvas with optional dark mode.
 - Figma/ruler chrome as subtle interface language.
 - Serif display type for major project/title moments.
-- Mono labels for metadata, navigation, and proof captions.
+- Compact General Sans labels for metadata, navigation, and proof captions, including the legacy mono-label treatment.
 - Dense but readable product proof, not marketing filler.
 - Project-specific color only as a quiet accent, never a full page reset.
 
@@ -44,7 +44,7 @@ Home can be more expressive than case studies, but it must still use the same to
 
 ### Work
 
-Work is the recruiter index. It should remain fast to scan. Do not add another visual language here unless it becomes a reusable pattern across all work views.
+Work is the recruiter index. The Editorial, Index, and Arc views support scanning by project, shelf, or period. Their links preserve the category filter.
 
 Required:
 - View switch stays compact and non-overlapping.
@@ -55,7 +55,7 @@ Required:
 Work-page local tokens live in `src/styles/work-page.css` under `.page-work`.
 Use these tokens before adding new view-specific values:
 - `--work-card-radius`: image cards and media frames.
-- `--work-panel-radius`: playlist, index, timeline, and filter panels.
+- `--work-panel-radius`: index, timeline, and filter panels.
 - `--work-control-radius`: pills, tabs, category filters, and metadata chips.
 - `--work-rule` and `--work-rule-strong`: default and hover/focus borders.
 - `--work-panel-bg` and `--work-panel-bg-hover`: all Work list rows and panels.
@@ -65,11 +65,11 @@ Use these tokens before adding new view-specific values:
 Work typography:
 - Serif: page title, project titles, timeline feature titles, selected card names.
 - Sans: body copy, summaries, row names when they need dense scanning.
-- Mono: counts, categories, years, NDA labels, view controls, and section markers.
+- Compact metadata: counts, categories, years, NDA labels, view controls, and section markers use the shared label treatment.
 
 Work interaction:
 - Anything clickable must have a visible control shape before hover.
-- Active controls use the same inset pill treatment across editorial, playlist, index, and arc.
+- Active controls use the same inset pill treatment across Editorial, Index, and Arc.
 - Focus states use `--work-focus` and must not be hidden behind glass or overlays.
 - Card text sits on a persistent readability gradient, not hover-only contrast.
 
@@ -86,7 +86,8 @@ Required:
 
 ### Public Case Studies
 
-Every public case study should use this order unless the project has a strong reason to differ:
+Full public case studies generally use this order. Short practice entries use their own shared component, with a heading, public evidence, and related links.
+
 1. `Nav`
 2. `ProjectHeader`
 3. `ProjectQuickSummary` for flagship or selected work when enough data exists
@@ -186,7 +187,7 @@ Avoid:
 Use:
 - `var(--serif)` for page titles and major editorial headings.
 - `var(--sans)` for body and UI copy.
-- `var(--mono)` for labels, metadata, section markers, and coordinates.
+- `var(--mono)` for legacy compact labels, metadata, section markers, and coordinates. This token resolves to the General Sans UI stack.
 
 Line length:
 - Body copy: 65 to 75 characters.
