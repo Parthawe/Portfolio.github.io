@@ -306,6 +306,9 @@ function render(focus = false) {
   }
 }
 
+if (location.pathname.startsWith('/guidelines/try/handoff/')) {
+  document.querySelector('#designwhich-guide').href = '../../#guidelines/handoff'
+}
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault()
   main.focus()

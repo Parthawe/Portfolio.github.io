@@ -224,7 +224,7 @@ export const groups: GuideGroup[] = [
         links: [{ label: 'Open the component demo', to: libraryLinks.demo }, topicLink('Search the complete portfolio component reference', 'components', 'topics'), topicLink('Try a complete review flow with Handoff', 'handoff')],
       }),
       section('download', 'Download the web starter', 'Unzip the starter and open demo/index.html. Copy the token and component styles into your project. The README includes the GitHub package import and the optional script for theme controls and dialogs.', {
-        links: [{ label: 'Download web starter ZIP', to: libraryLinks.starter }, { label: 'View the public GitHub repository', to: libraryLinks.github }],
+        links: [{ label: 'Download web starter ZIP', to: libraryLinks.starter }, { label: 'Download Handoff starter ZIP', to: libraryLinks.handoffStarter }, { label: 'View the public GitHub repository', to: libraryLinks.github }],
       }),
       section('skill', 'Use the Codex skill', 'Unzip the skill and copy the whole designwhich-design-system folder into your Codex skills directory. Invoke it when framing a project, building with this design system, or reviewing an implementation. It includes the standard and component reference for offline use.', {
         links: [{ label: 'Download Codex skill ZIP', to: libraryLinks.skill }, { label: 'View the skill on GitHub', to: libraryLinks.github + '/tree/main/skills/designwhich-design-system' }],
@@ -239,6 +239,12 @@ export const groups: GuideGroup[] = [
           { label: 'Open Handoff', to: libraryLinks.handoff },
           { label: 'Open the checkout receipt handoff', to: libraryLinks.handoff + '#/review/checkout-receipt' },
           { label: 'Browse review history', to: libraryLinks.handoff + '#/history' },
+        ],
+      }),
+      section('starter', 'Use Handoff as a starter', 'Download the source and shared components, then serve the extracted folder with a local static server. The README shows how to start it and where to replace the sample queue, evidence, and review storage.', {
+        links: [
+          { label: 'Download Handoff starter ZIP', to: libraryLinks.handoffStarter },
+          { label: 'Browse Handoff source on GitHub', to: libraryLinks.github + '/tree/main/handoff' },
         ],
       }),
       section('components', 'See the components work together', 'The queue pairs search and status filters with cards and badges. The detail page keeps evidence next to the decision. The form preserves entered values on review or cancellation, asks for a note when changes are requested, and shows a receipt after confirmation.', {

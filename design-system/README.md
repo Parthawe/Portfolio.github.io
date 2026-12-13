@@ -4,12 +4,17 @@ A reusable web starter, interactive examples, and a Codex skill based on the Des
 
 - [Try the web library](https://designwhich.works/guidelines/try/demo/index.html)
 - [Download the web starter ZIP](https://designwhich.works/guidelines/downloads/designwhich-web-library.zip)
+- [Download the Handoff starter ZIP](https://designwhich.works/guidelines/downloads/designwhich-handoff-starter.zip)
 - [Download the Codex skill ZIP](https://designwhich.works/guidelines/downloads/designwhich-design-system-skill.zip)
 - [Explore the portfolio component reference](https://designwhich.works/guidelines/#guidelines/components/topics)
 
 ## Try it locally
 
 Unzip the web starter and open `demo/index.html`. The demo's CSS and JavaScript are local files and require no server or build tool.
+
+## Start from a complete review flow
+
+[Handoff](handoff/README.md) brings the components together in a review queue, a release detail page, and review history. The Handoff download includes the example source and the shared styles.
 
 ## Use it in a project
 

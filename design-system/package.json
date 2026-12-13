@@ -1,6 +1,6 @@
 {
   "name": "designwhich-design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A dependency-free web starter for the Designwhich.works design system",
   "license": "MIT",
   "repository": {
@@ -14,5 +14,5 @@
     "./interactions.js": "./src/interactions.js"
   },
   "sideEffects": ["*.css", "./src/interactions.js"],
-  "files": ["src", "demo", "docs", "skills", "README.md", "LICENSE"]
+  "files": ["src", "demo", "handoff", "docs", "skills", "README.md", "LICENSE"]
 }
