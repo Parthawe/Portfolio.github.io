@@ -86,7 +86,7 @@ const groups: MitGroup[] = [
         name: 'Black Hole',
         image: '/Assets/Projects/black-hole-assets/time-trap.jpg',
         alt: 'The Black Hole’s Time Trap: two clocks on a curved black base around a central sphere, beside its exhibit label',
-        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, built for exhibition at the Horological Society of New York.',
+        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, shown at the Horological Society of New York.',
         to: '/black-hole#cs-film',
         action: 'Watch the time dilation model',
       },
