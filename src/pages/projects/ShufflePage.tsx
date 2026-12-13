@@ -114,7 +114,7 @@ export default function ShufflePage() {
         {/* Concept */}
         <CsSection id="cs-concept" label="01 &mdash; Concept" title="Physical Redistribution of Time">
           <CsBody>
-            <p>The board invites you to redistribute your time across the pressures of student life at ITP&mdash;class, finals, sleep, food, social life, energy, job, hobby. Each fader is a share of a finite week. Push one up and the others have to give something back, forcing trade-offs that are normally invisible.</p>
+            <p>The board invites you to redistribute your time across the pressures of student life at ITP&mdash;class, finals, sleep, food, social life, energy, job, hobby. Push one up and motors move the others according to rules we set, making trade-offs that are normally invisible something you can see.</p>
             <p>The idea started as a sketch of a much larger control panel: twelve sliders covering everything from volunteer work to cold weather. Paring that down to eight categories that actually compete for the same hours turned a dashboard into a game.</p>
           </CsBody>
           <div className="project-content-block--roomy project-stack">
@@ -134,7 +134,7 @@ export default function ShufflePage() {
         {/* Process */}
         <CsSection id="cs-process" label="02 &mdash; Process" title="Hardware &amp; Fabrication">
           <CsBody>
-            <p>The magic of the board is that the sliders push back. Each of the eight faders is a motorised potentiometer: the Arduino reads the one you move and drives the motors on the others, so raising Finals physically drags Sleep and Social Life down in front of you. The zero-sum rule is not displayed&mdash;it is enforced by the hardware.</p>
+            <p>Each of the eight faders is a motorised potentiometer: the Arduino reads the one you move and drives the motors on the others to positions set by our rules. The rules are not displayed; you discover them by moving a slider.</p>
             <p>The enclosure is a laser-cut plywood wedge, built as two angled panels of four faders each, with the slider caps 3D-printed to sit comfortably under a fingertip. Underneath, the motorised faders bolt to the panels on standoffs and route back to an Arduino on a breadboard, with the firmware written in C++.</p>
           </CsBody>
           <div className="cs-label-row">
