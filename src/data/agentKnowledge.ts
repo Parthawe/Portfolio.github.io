@@ -453,7 +453,7 @@ const deepMap: Record<string, ProjectDeep> = {
     process: 'Started as a sketch of twelve sliders, pared down to eight that genuinely compete for the same hours. Arduino reads the fader you move and drives motors on the rest.',
     whyItMatters: 'It\'s embodied systems design: the interface enforces the trade-off instead of visualizing it. A playful, tactile object opened dialogue that forms and calendars can\'t.',
     duration: '2023',
-    team: 'Solo, Parth as creator',
+    team: 'Co-built by Parth and Aarya Bansal',
     platforms: 'Physical installation: Arduino (C++), 8 motorised potentiometers, laser-cut plywood, 3D-printed caps',
     opinion: 'Watching someone hesitate before letting Sleep drop to raise Finals says more about grad school than any survey. That hesitation is the product.',
     connectedTo: ['sea-of-salt', 'making-of-time', 'moniac-machine'],

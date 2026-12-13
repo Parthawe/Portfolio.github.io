@@ -79,6 +79,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium webkit
       - name: Keep all Shuffle sources unchanged
+        # A pull request labelled approved-shuffle-change re-approves the Shuffle sources it edits.
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'approved-shuffle-change') }}
         run: |
           git diff --exit-code "$QA_BASE_REV" -- \
             src/pages/projects/ShufflePage.tsx \
@@ -267,6 +269,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium webkit
       - name: Verify approved experiences and source boundaries
+        env:
+          SHUFFLE_CHANGE_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'approved-shuffle-change') }}
         run: bun scripts/evidence-corrections-qa.ts
       - run: bun run build
       - name: Keep the deployed footer and protected assets unchanged

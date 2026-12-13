@@ -962,8 +962,8 @@ export const projects: Project[] = [
     archiveOrder: 12,
     tier: 'b',
     summaryProblem: 'Student-life balance is usually discussed as advice, but the trade-offs are physical, constrained, and zero-sum.',
-    summaryRole: 'Interaction designer and fabricator creating the motorized slider board, system logic, and exhibition interaction.',
-    summaryTeam: 'Independent physical-computing project at NYU ITP.',
+    summaryRole: 'Co-creator with Aarya Bansal of the motorized slider board, its system logic, and the exhibition interaction.',
+    summaryTeam: 'Physical-computing project at NYU ITP, co-built with Aarya Bansal.',
     summaryTimeline: '2023',
     summaryOutcome: 'Built an embodied system where changing one priority physically affected the others, making the invisible trade-off legible.',
     summaryStats: [
@@ -974,7 +974,7 @@ export const projects: Project[] = [
     ],
     storyline: {
       challenge: 'Time trade-offs in graduate school are invisible until something breaks.',
-      approach: 'I built a board of motorised faders where pushing one part of your life up physically drags the others down.',
+      approach: 'Aarya Bansal and I built a board of motorised faders where pushing one part of your life up physically drags the others down.',
       result: 'It positions the project as embodied systems design, where the interface enforces the trade-off instead of displaying it.',
     },
   },

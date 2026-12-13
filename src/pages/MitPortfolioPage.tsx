@@ -71,7 +71,7 @@ const groups = [
         name: 'Shuffle',
         image: '/Assets/mockups/projects/shuffle_16x9.webp',
         alt: 'The original Shuffle board with labeled motorized faders',
-        description: 'I created Shuffle with Arya Bansal at NYU ITP. The board has eight motorized sliders for competing demands on a student’s time. Move one and the others respond according to the model’s rules.',
+        description: 'I created Shuffle with Aarya Bansal at NYU ITP. The board has eight motorized sliders for competing demands on a student’s time. Move one and the others respond according to the model’s rules.',
         to: '/shuffle#cs-film',
         action: 'Watch the physical board in use',
       },
