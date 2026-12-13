@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import Nav from '../components/Nav'
 import { lazy, Suspense } from 'react'
 import ProjectCard from '../components/ProjectCard'
+import MitProjectArchive from './MitProjectArchive'
 import '../styles/landing.css'
 import '../styles/ai-hero.css'
 import '../styles/crypto.css'
@@ -175,7 +176,6 @@ export default function MitPortfolioPage() {
                   <i className="ch-eyebrow-dot" aria-hidden="true" />
                   MIT Media Lab · Fall 2027
                 </p>
-                <p className="crypto-hero-number">Parth Pawar</p>
                 <h1 className="crypto-hero-title"><span>Ideas you can</span> <em>hold</em></h1>
                 <p className="crypto-hero-description">{researchQuestion}</p>
                 <ul className="crypto-hero-tags" aria-label="Areas of work">
@@ -191,9 +191,14 @@ export default function MitPortfolioPage() {
               </Suspense>
             </div>
             <div className="ch-hero-footer">
-              <Link to="#lp-work" className="ch-work-link figma-hover">
-                See {groups.length} projects <span aria-hidden="true">↓</span>
-              </Link>
+              <div className="mit-hero-actions">
+                <Link to="#lp-work" className="ch-work-link figma-hover">
+                  See {groups.length} projects <span aria-hidden="true">↓</span>
+                </Link>
+                <Link to="#archive" className="ch-work-link figma-hover">
+                  See the archive <span aria-hidden="true">↓</span>
+                </Link>
+              </div>
               <nav className="ch-hero-stats mit-group-nav" aria-label="Research groups">
                 {groups.map(group => (
                   <Link key={group.id} className="ch-hero-stat" to={`#${group.id}`}>
@@ -284,6 +289,7 @@ export default function MitPortfolioPage() {
               </details>
             </section>
           </section>
+          <MitProjectArchive />
         </main>
       </div>
       <Footer />
