@@ -47,7 +47,7 @@ const groups: MitGroup[] = [
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU, I was a graduate assistant for 100 Days of Making, Interaction as Art Medium, Applications and Physical Computing.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
     nextLabel: 'What I’d make here',
-    next: 'Shuffle’s rules live in its code: which slider moves which, and by how much. I’d open them as a small library that makes any motorized slider obey them. In a workshop, people would change one rule, feel what changes, then build a board about their own lives and decide what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
+    next: 'Shuffle’s rules live in its code: which slider moves which, and by how much. I’d pull them out into a small library that any motorized slider can follow. In a workshop, people would change one rule, feel what changes, then build a board about their own lives and decide what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
     projects: [
       {
         name: 'Enigma',
