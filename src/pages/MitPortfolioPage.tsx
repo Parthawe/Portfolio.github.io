@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import mitPortfolio from '../data/mitPortfolio.json'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
+import { useThemeMode } from '../hooks/useThemeMode'
+import './guidelines/guidelines.css'
 import '../styles/mit-portfolio.css'
 
 const groups = [
@@ -16,7 +18,6 @@ const groups = [
     projects: [
       {
         name: 'Enigma',
-        featured: true,
         image: mitPortfolio.image,
         alt: mitPortfolio.imageAlt,
         description: 'I built a 200-light sculpture so visitors could follow a handwritten letter through a neural network. The film shows the original installation responding.',
@@ -80,75 +81,86 @@ const groups = [
 ]
 
 export default function MitPortfolioPage() {
+  const dark = useThemeMode()
+
   return (
     <>
       <Nav />
-      <main id="main-content" className="mit-portfolio">
-        <div className="wrap">
+      <div className="gd mit-portfolio" data-guide-theme={dark ? 'dark' : 'light'} data-preserve-copy>
+        <main id="main-content" className="gd-width gd-landing" tabIndex={-1}>
           <header className="mit-intro">
-            <p className="mono-label">Parth Pawar · Fall 2027</p>
+            <p className="mit-kicker">Parth Pawar · Fall 2027</p>
             <h1>{mitPortfolio.label}</h1>
             <p>I build tools and physical interfaces that make the rules of a system easier to see and question. These projects explore how people learn a rule, how a material changes their experience, and what two people can work out together.</p>
-            <nav className="mit-group-nav" aria-label="Research groups">
-              {groups.map(group => (
-                <Link key={group.id} to={`#${group.id}`}>
-                  <span className="mit-group-nav__name">{group.name} <span aria-hidden="true">↓</span></span>
-                  <span>{group.index}</span>
-                </Link>
-              ))}
-            </nav>
           </header>
-          {groups.map(group => (
-            <section className="mit-group" key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
-              <header className="mit-group-heading">
-                <p className="mono-label">{group.name}</p>
-                <h2 id={`${group.id}-heading`}>{group.heading}</h2>
-                <p>{group.intro}</p>
-              </header>
-              <ol className="mit-projects" aria-label={`Selected work for ${group.name}`}>
-                {group.projects.map(project => (
-                  <li key={project.name} className={'featured' in project && project.featured ? 'mit-project--featured' : undefined}>
-                    <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
-                    <div>
-                      <h3>{project.name}</h3>
-                      <p>{project.description}</p>
-                      <Link className="mit-project-link" to={project.to}>{project.action} <span aria-hidden="true">↗</span></Link>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              {group.supporting && (
-                <aside className="mit-supporting" aria-label="Supporting experiments">
-                  <h3>Supporting experiments</h3>
-                  <ul>
-                    {group.supporting.map(project => (
-                      <li key={project.name}>
-                        <Link to={project.to}>
-                          <img src={project.image} alt="" loading="lazy" decoding="async" />
-                          <span>
-                            <strong>{project.name} <span aria-hidden="true">↗</span></strong>
+          <nav className="mit-group-nav" aria-label="Research groups">
+            <ul className="gd-all-topics">
+              {groups.map(group => (
+                <li key={group.id}>
+                  <Link to={`#${group.id}`}>
+                    <strong>{group.name}</strong>
+                    <span>{group.index}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="gd-article mit-groups">
+            {groups.map(group => (
+              <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
+                <header className="mit-group-heading">
+                  <p className="mit-kicker">{group.name}</p>
+                  <h2 id={`${group.id}-heading`}>{group.heading}</h2>
+                  <p>{group.intro}</p>
+                </header>
+                <ul className="mit-projects">
+                  {group.projects.map(project => (
+                    <li key={project.name}>
+                      <div className="gd-card-art mit-project-art">
+                        <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+                      </div>
+                      <div>
+                        <h3>{project.name}</h3>
+                        <p>{project.description}</p>
+                        <Link className="mit-action" to={project.to}>{project.action} <span aria-hidden="true">↗</span></Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {group.supporting && (
+                  <aside className="gd-topic-list mit-supporting" aria-label="Supporting experiments">
+                    <h3>Supporting experiments</h3>
+                    <ul>
+                      {group.supporting.map(project => (
+                        <li key={project.name}>
+                          <Link to={project.to}>
+                            <img src={project.image} alt="" loading="lazy" decoding="async" />
+                            <strong>{project.name}</strong>
                             <span>{project.description}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
-              )}
-              {group.id === 'future-sketches' && (
-                <Link className="mit-project-link mit-teaching-link" to="/about#experience">
-                  See my teaching experience <span aria-hidden="true">↗</span>
-                </Link>
-              )}
-              <div className="mit-next">
-                <h3>Proposed study</h3>
-                <p>{group.next}</p>
-                <a href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
-              </div>
-            </section>
-          ))}
-        </div>
-      </main>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                )}
+                {group.id === 'future-sketches' && (
+                  <Link className="mit-action" to="/about#experience">
+                    See my teaching experience <span aria-hidden="true">↗</span>
+                  </Link>
+                )}
+                <div className="gd-example mit-next">
+                  <h3>Proposed study</h3>
+                  <p>{group.next}</p>
+                  <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            ))}
+          </div>
+        </main>
+      </div>
       <Footer />
     </>
   )
