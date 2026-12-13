@@ -54,19 +54,19 @@ import { DEFAULT_OG_IMAGE, SITE_ORIGIN, SITE_URL } from '../config/site'
 type Row = { date?: string; role: string; co?: string; desc?: string; link?: string; section?: string }
 
 const rows: Row[] = [
-  { section: 'Work Experience', date: 'Q3 2025 - Present', role: 'Head of UI/UX', co: 'Mentra', link: '/mentra', desc: 'AI wearable OS, companion app, MiniApp Store, and launch systems.' },
+  { section: 'Work Experience', date: 'Oct 2025 - Aug 2026', role: 'Head of Design', co: 'Mentra Labs', link: '/mentra', desc: 'AI wearable OS, companion app, MiniApp Store, and launch systems.' },
   { date: '2025', role: 'Founding Product Designer', co: 'ZentiPay', link: '/zentipay', desc: '0 to 1 fintech product design across research, flows, and MVP UX.' },
   { date: '2024', role: 'Designer', co: 'The Point CDC', link: '/the-point-cdc', desc: 'Civic web redesign for a Hunts Point community organization.' },
   { date: '2023 - 2024', role: 'Web Publishing Designer', co: 'NYU Tisch Office of Diversity', desc: 'Accessible publishing systems and annual report design.' },
   { date: '2022 - 2023', role: 'Lead Product Designer', co: 'TransFi', link: '/transfi-project', desc: 'Cross-border crypto payments, dashboards, widgets, and trust flows.' },
   { date: '2021 - 2022', role: 'UI/UX Designer', co: 'Monsoonfish', desc: 'Mobile and web UX for product studio clients.' },
-  { date: '2020 - 2021', role: 'Research Intern', co: 'IBM', link: '/ibm', desc: 'Enterprise UX research and workflow synthesis.' },
+  { date: '2020 - 2021', role: 'Research Intern', co: 'IBM', link: '/ibm', desc: 'Cancer prognosis research using homomorphic encryption.' },
   { section: 'Teaching Experience', date: 'Fall 2024', role: 'Graduate Assistant', co: 'NYU', desc: 'Classes: Applications.' },
   { date: 'Fall 2024', role: 'Graduate Assistant', co: 'NYU', desc: 'Classes: Physical Computing.' },
   { date: 'Spring 2024', role: 'Graduate Assistant', co: 'NYU', desc: 'Classes: Interaction as Art Medium.' },
   { date: 'Fall 2023', role: 'Graduate Assistant', co: 'NYU', desc: 'Classes: 100 Days of Making.' },
-  { section: 'Education', role: 'MPS, Interactive Telecommunications Program', co: 'NYU Tisch School of the Arts', desc: 'New York.' },
-  { role: 'BE, Computer Science Engineering', co: 'Vishwakarma Institute of Technology', desc: 'Pune.' },
+  { section: 'Education', role: 'MPS, Interactive Telecommunications Program', co: 'NYU Tisch School of the Arts', desc: 'New York. May 2025.' },
+  { role: 'B.Tech, Computer Engineering', co: 'Vishwakarma Institute of Technology', desc: 'Pune. 2022.' },
 ]
 
 const recognitionGroups = [
@@ -357,10 +357,10 @@ export default function AboutPage() {
     <>
       <Helmet>
         <title>About &middot; Parth Pawar</title>
-        <meta name="description" content="Parth Pawar, Product Designer. Head of UI/UX at Mentra. Making complex systems feel simple. NYU ITP MPS '24." />
+        <meta name="description" content="Parth Pawar, Product Designer. Former Head of Design at Mentra. Making complex systems feel simple. NYU ITP MPS '25." />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="About &middot; Parth Pawar" />
-        <meta property="og:description" content="Product Designer. Head of UI/UX at Mentra. Making complex systems feel simple." />
+        <meta property="og:description" content="Product Designer. Former Head of Design at Mentra. Making complex systems feel simple." />
         <meta property="og:image" content={`${SITE_ORIGIN}${DEFAULT_OG_IMAGE}`} />
         <link rel="canonical" href={`${SITE_URL}/about`} />
       </Helmet>

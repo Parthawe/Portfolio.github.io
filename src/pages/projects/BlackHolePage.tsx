@@ -56,7 +56,7 @@ export default function BlackHolePage() {
           info={[
             { label: 'Context', value: 'NYU ITP' },
             { label: 'Role', value: 'Designer & Fabricator' },
-            { label: 'Collaborator', value: 'Saee Joshi' },
+            { label: 'Applied mathematics', value: 'Saee Joshi' },
             { label: 'Professor', value: 'Jeffrey Feddersen' },
             { label: 'Year', value: '2025' },
           ]}
@@ -163,7 +163,7 @@ export default function BlackHolePage() {
         {/* Exhibition */}
         <CsSection id="cs-exhibition" label="Exhibition" title="Horological Society of New York">
           <CsBody>
-            <p>The models were built for an exhibit at the <a className="cs-text-link" href="https://hs-ny.org/" target="_blank" rel="noopener noreferrer">Horological Society of New York</a>. The pairing is intentional &mdash; black holes are fundamentally about the distortion of time, and the Horological Society is dedicated to the art and science of measuring it.</p>
+            <p>The models were shown at the <a className="cs-text-link" href="https://hs-ny.org/" target="_blank" rel="noopener noreferrer">Horological Society of New York</a>. The pairing is intentional &mdash; black holes are fundamentally about the distortion of time, and the Horological Society is dedicated to the art and science of measuring it.</p>
           </CsBody>
         </CsSection>
 

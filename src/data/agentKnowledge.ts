@@ -551,7 +551,7 @@ const bio = {
     { period: '2021–2022', role: 'Designer', co: 'Monson Fish' },
     { period: '2020–2022', role: 'Co-founder', co: 'ArtTown Podcast' },
   ],
-  awards: ['Red Burn + ITP Scholarships (2024)', 'Tisch Scholarship (2023)', 'Exhibited: Maker Faire, WonderVille, NIME'],
+  awards: ['Red Burns + ITP Scholarships (2024)', 'Tisch Scholarship (2023)', 'Exhibited: Maker Faire, WonderVille, NIME'],
   tools: { design: ['Figma', 'Protopie', 'After Effects'], threeD: ['Blender', '3D Printing', 'Laser Cutting'], code: ['React', 'Swift', 'Python', 'TypeScript'], creative: ['p5.js', 'TouchDesigner', 'Arduino'] },
   funFacts: [
     'Builds keyboards he doesn\'t need', '4px border-radius purist',

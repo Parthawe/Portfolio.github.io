@@ -79,7 +79,7 @@ const routeDescriptions = new Map([
   ['said-over-dinner', 'A two-person touchscreen installation for the MoMA × Anthropic Creative Sprint, where meal memories become one illustrated dish.'],
   ['notes', 'Visitor notes and feedback on Parth Pawar’s portfolio. Leave a hello or share a thought.'],
   ['work', 'Selected work by Parth Pawar across AI wearables, fintech, UX design, creative technology, installations, and brand systems.'],
-  ['about', 'About Parth Pawar, Product Designer and Head of UI/UX at Mentra.'],
+  ['about', 'About Parth Pawar, Product Designer and former Head of Design at Mentra.'],
   ['accessibility', 'Accessibility notes and commitments for the portfolio of Parth Pawar.'],
   ['guidelines', 'Design principles, foundations, components, and project decisions from Parth Pawar’s public portfolio.'],
   ['playbook', 'Principles, methods, and practical notes from Parth Pawar on designing trustworthy product systems.'],
