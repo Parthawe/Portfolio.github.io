@@ -30,6 +30,7 @@ type MitGroup = {
   index: string
   intro: string
   guide: string
+  nextLabel?: string
   next: string
   projects: MitProject[]
   supporting?: MitSupportingProject[]
@@ -45,13 +46,14 @@ const groups: MitGroup[] = [
     index: 'Enigma, MONIAC, and teaching',
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU ITP, I was a graduate assistant for Physical Computing, Interaction as Art Medium, and 100 Days of Making.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
-    next: 'I’d run a workshop where Shuffle’s rules belong to the person building. Participants change one rule, feel what changes, then build a board about their own life and decide what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
+    nextLabel: 'What I’d make here',
+    next: 'Shuffle’s rules are a short list in code: which slider moves which, by how much. I’d open that list as a small library that makes any motorized slider obey it. In a workshop, people would change one rule, feel what changes, then build a board about their own life and decide what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
     projects: [
       {
         name: 'Enigma',
         image: mitPortfolio.image,
         alt: mitPortfolio.imageAlt,
-        description: 'I built a 200-light sculpture so visitors could follow a handwritten letter through a neural network. The film shows the original installation responding.',
+        description: 'Inspired by panGenerator’s The Abacus, I built a 200-light sculpture so visitors could follow a handwritten letter through a neural network. The film shows the original installation responding.',
         to: '/enigma#cs-film',
         action: 'Watch the original installation',
       },
@@ -64,12 +66,6 @@ const groups: MitGroup[] = [
         to: '/moniac-machine',
       },
       {
-        name: 'After Hours',
-        image: '/Assets/preview-covers/after-hours.jpg',
-        description: 'Explore a generative floor of illustrated workshops.',
-        to: '/after-hours',
-      },
-      {
         name: 'Butler’s Slice',
         image: '/Assets/Projects/Typeface/photos/hero-title.jpg',
         description: 'Drag Bézier points to reshape a glyph from my typeface.',
@@ -80,17 +76,17 @@ const groups: MitGroup[] = [
   {
     id: 'critical-matter',
     name: 'Critical Matter',
-    heading: 'Giving an abstract idea a body',
-    index: 'Black Hole and KeyData',
-    intro: 'Every physical model decides what to show and what to leave out. Leaving something unexplained is never neutral: to one person it is an invitation, to another a closed door.',
+    heading: 'What an object makes people believe',
+    index: 'Black Hole, KeyData, and Swans at Sunset',
+    intro: 'A black hole model borrows the authority of physics. Shuffle has none, only our picture of a week, which leaves out every week unlike ours. Yet when a motor moves a slider for you, that opinion can start to feel like a fact.',
     guide: 'https://www.media.mit.edu/groups/critical-matter/applicant-information/',
-    next: 'I’d build two Shuffle boards, one with its rule printed beside it and one that says nothing. When the motors push back under your hand, an opinion can start to feel like a fact. I’d study what that physical cost leads a person to believe, and who walks away from the silent board.',
+    next: 'Two Shuffle boards would carry the same rule: on one, motors move the sliders; on the other, the change appears only as numbers. I’d ask each person whether the rule fits their own week, and compare the answers.',
     projects: [
       {
         name: 'Black Hole',
         image: '/Assets/Projects/black-hole-assets/time-trap.jpg',
         alt: 'The Black Hole’s Time Trap: two clocks on a curved black base around a central sphere, beside its exhibit label',
-        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light. They were exhibited at the Horological Society of New York.',
+        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, built for exhibition at the Horological Society of New York’s museum.',
         to: '/black-hole#cs-film',
         action: 'Watch the time dilation model',
       },
@@ -99,7 +95,12 @@ const groups: MitGroup[] = [
       {
         name: 'KeyData',
         image: '/Assets/Projects/Keyboard/photos/keyboard-data-hero.webp',
-        description: 'My NYU thesis turned fourteen measurements of keyboards into 3D-printed objects.',
+        description: 'A 2024 study that turned fourteen measurements of keyboards into 3D-printed objects.',
+      },
+      {
+        name: 'Swans at Sunset',
+        image: '/Assets/Projects/swans-at-sunset/photos/wall.webp',
+        description: 'Paper swans whose wings beat faster as a visitor comes closer.',
       },
     ],
   },
@@ -108,39 +109,33 @@ const groups: MitGroup[] = [
     name: 'Tangible Media',
     heading: 'Exploring a physical model together',
     index: 'Shuffle and shared interaction',
-    intro: 'Shuffle makes a tradeoff something you can feel. I want to see what happens when two people with different weeks share one board.',
+    intro: 'Shuffle makes a tradeoff something you can feel, but its rule stays hidden in code. Tangible Media’s inTouch let two people feel each other through a shared object; Shuffle adds something to disagree about.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
-    next: 'I’d build a shared Shuffle for two strangers. Each feels the other’s pushes on the sliders, and together they agree on one rule to change. Who gives way, and why?',
+    next: 'Two strangers with different weeks would share one board and agree on one rule to change. I’d record who holds a slider, who lets go first and which rule they choose. Our board can’t yet feel a hand holding back; building that sensing is the engineering I want to learn.',
     projects: [
       {
         name: 'Shuffle',
         image: '/Assets/mockups/projects/shuffle_16x9.webp',
         alt: 'The original Shuffle board with labeled motorized faders',
-        description: 'Aarya Bansal and I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time. Moving one slider changes the others according to rules we set.',
+        description: 'Aarya Bansal and I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time, after Fragmentin’s G80. Push one slider, and motors move the others according to rules we set.',
         to: '/shuffle#cs-film',
         action: 'Watch the physical board in use',
       },
     ],
-  },
-]
-
-const moreWork: MitSupportingProject[] = [
-  {
-    name: 'Jugalbandi',
-    image: '/Assets/mockups/projects/jugalbandi_16x9.webp',
-    description: 'A neural network instrument that plays a duet with human musicians.',
-    to: '/jugalbandi',
-  },
-  {
-    name: 'The Omakase',
-    image: '/Assets/mockups/projects/the-omakase_16x9.webp',
-    description: 'A two-player sushi arcade cabinet with custom controllers.',
-    to: '/the-omakase',
-  },
-  {
-    name: 'Swans at Sunset',
-    image: '/Assets/Projects/swans-at-sunset/photos/wall.webp',
-    description: 'Paper swans whose wings beat faster as a visitor comes closer.',
+    supporting: [
+      {
+        name: 'Jugalbandi',
+        image: '/Assets/mockups/projects/jugalbandi_16x9.webp',
+        description: 'Mechanical instruments and digital MIDI play a duet with a human performer. Shown at the ITP Spring Show and Maker Faire.',
+        to: '/jugalbandi',
+      },
+      {
+        name: 'The Omakase',
+        image: '/Assets/mockups/projects/the-omakase_16x9.webp',
+        description: 'Two players share one arcade cabinet with custom controllers.',
+        to: '/the-omakase',
+      },
+    ],
   },
 ]
 
@@ -186,6 +181,7 @@ export default function MitPortfolioPage() {
               <p className="mit-kicker">Research question</p>
               <p>{researchQuestion}</p>
             </div>
+            <p className="mit-question-note">Each proposed study starts from Shuffle, a board Aarya Bansal and I built. It is under Tangible Media.</p>
           </header>
           <nav className="mit-group-nav" aria-label="Research groups">
             <ul className="gd-all-topics">
@@ -233,19 +229,12 @@ export default function MitPortfolioPage() {
                   </Link>
                 )}
                 <div className="gd-example mit-next">
-                  <h3>Proposed study</h3>
+                  <h3>{group.nextLabel ?? 'Proposed study'}</h3>
                   <p>{group.next}</p>
                   <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
                 </div>
               </section>
             ))}
-            <section id="more-work" aria-labelledby="more-work-heading">
-              <header className="mit-group-heading">
-                <p className="mit-kicker">Also at NYU ITP</p>
-                <h2 id="more-work-heading">Instruments, games, and light</h2>
-              </header>
-              <SupportingList label="More work from NYU ITP" items={moreWork} />
-            </section>
             <section id="industry" aria-labelledby="industry-heading">
               <header className="mit-group-heading">
                 <p className="mit-kicker">Industry</p>
