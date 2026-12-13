@@ -27,7 +27,6 @@ type MitGroup = {
   id: string
   name: string
   heading: string
-  index: string
   intro: string
   guide: string
   nextLabel?: string
@@ -43,7 +42,6 @@ const groups: MitGroup[] = [
     id: 'future-sketches',
     name: 'Future Sketches',
     heading: 'Tools for learning by making',
-    index: 'Enigma, Shuffle’s rules, and teaching',
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU, I was a graduate assistant for 100 Days of Making, Interaction as Art Medium, Applications and Physical Computing.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
     nextLabel: 'What I’d make here',
@@ -77,7 +75,6 @@ const groups: MitGroup[] = [
     id: 'critical-matter',
     name: 'Critical Matter',
     heading: 'What an object makes people believe',
-    index: 'Black Hole, KeyData, and Swans at Sunset',
     intro: 'A black hole model borrows the authority of physics. Shuffle has none, only our picture of a week, which leaves out every week unlike ours. Yet when a motor moves a slider for you, that opinion can start to feel like a fact.',
     guide: 'https://www.media.mit.edu/groups/critical-matter/applicant-information/',
     next: 'Two Shuffle boards would carry the same rule: on one, motors move the sliders; on the other, the change appears only as numbers. I’d ask each person whether the rule fits their own week, and compare the answers.',
@@ -108,7 +105,6 @@ const groups: MitGroup[] = [
     id: 'tangible-media',
     name: 'Tangible Media',
     heading: 'Exploring a physical model together',
-    index: 'Shuffle and shared interaction',
     intro: 'Shuffle makes a tradeoff something you can feel, but its rule stays hidden in code. Tangible Media’s inTouch let two people feel each other through a shared object; Shuffle carries a rule two people could disagree about.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
     next: 'Two strangers with different weeks would share one board and agree on one rule to change. I’d record who holds a slider, who lets go first and which rule they choose. Our board can only drive a slider to a position; I want to learn to make it resist with a force the rule sets.',
@@ -176,23 +172,20 @@ export default function MitPortfolioPage() {
           <header className="mit-intro">
             <p className="mit-kicker">Parth Pawar · Fall 2027</p>
             <h1>{mitPortfolio.label}</h1>
-            <p>I give abstract ideas a body someone can hold: time slowing near a black hole, a neural network guessing a letter, the hours in a student’s week. These projects trace that idea through installations, creative tools, and teaching.</p>
-            <div className="mit-question">
-              <p className="mit-kicker">Research question</p>
-              <p>{researchQuestion}</p>
-            </div>
-            <p className="mit-question-note">Each proposed study starts from Shuffle, a board Aarya Bansal and I built.</p>
+            <p>{researchQuestion}</p>
           </header>
           <nav className="mit-group-nav" aria-label="Research groups">
-            <ul className="gd-all-topics">
+            <ul className="gd-cards mit-group-cards">
               {groups.map(group => (
                 <li key={group.id}>
-                  <Link to={`#${group.id}`}>
-                    <strong>{group.name}</strong>
-                    <span>{group.index}</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                  <Link className="gd-card" to={`#${group.id}`}>
+                    <div className="gd-card-art mit-project-art">
+                      <img src={group.projects[0].image} alt="" decoding="async" />
+                    </div>
+                    <div className="mit-card-copy">
+                      <span className="gd-card-label">{group.name} <span aria-hidden="true">↓</span></span>
+                      <span className="mit-card-project">{group.projects[0].name}</span>
+                    </div>
                   </Link>
                 </li>
               ))}
@@ -204,7 +197,6 @@ export default function MitPortfolioPage() {
                 <header className="mit-group-heading">
                   <p className="mit-kicker">{group.name}</p>
                   <h2 id={`${group.id}-heading`}>{group.heading}</h2>
-                  <p>{group.intro}</p>
                 </header>
                 <ul className="mit-projects">
                   {group.projects.map(project => (
@@ -228,22 +220,26 @@ export default function MitPortfolioPage() {
                     See my teaching experience <span aria-hidden="true">↗</span>
                   </Link>
                 )}
-                <div className="gd-example mit-next">
-                  <h3>{group.nextLabel ?? 'Proposed study'}</h3>
+                <details className="gd-example mit-next">
+                  <summary>{group.nextLabel ?? 'Proposed study'}</summary>
+                  <p>{group.intro}</p>
                   <p>{group.next}</p>
                   <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
-                </div>
+                </details>
               </section>
             ))}
             <section id="industry" aria-labelledby="industry-heading">
               <header className="mit-group-heading">
                 <p className="mit-kicker">Industry</p>
                 <h2 id="industry-heading">Designing so no one is left confused</h2>
-                <p>As Lead Product Designer at TransFi, I designed how people buy and sell cryptocurrency. As Head of Design at Mentra Labs, I designed interfaces for AI smart glasses. There, a confused user was a failure. At the Media Lab, I want to study what people do with the questions an object leaves them.</p>
               </header>
-              <Link className="mit-action" to="/about#experience">
-                See my full experience <span aria-hidden="true">↗</span>
-              </Link>
+              <details className="gd-example mit-next">
+                <summary>Industry experience</summary>
+                <p>As Lead Product Designer at TransFi, I designed how people buy and sell cryptocurrency. As Head of Design at Mentra Labs, I designed interfaces for AI smart glasses. There, a confused user was a failure. At the Media Lab, I want to study what people do with the questions an object leaves them.</p>
+                <Link className="mit-action" to="/about#experience">
+                  See my full experience <span aria-hidden="true">↗</span>
+                </Link>
+              </details>
             </section>
           </div>
         </main>
