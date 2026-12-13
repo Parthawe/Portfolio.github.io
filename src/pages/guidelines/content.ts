@@ -221,7 +221,7 @@ export const groups: GuideGroup[] = [
   {
     article: article('library', 'Use the design system', 'Try the web components, download a starter, or give the Project Design Standard to Codex.', 'controls',
       section('try', 'Try the web library', 'Try buttons, form recovery, dialogs, surfaces, and AI review in the playground. Change their states, inspect the resulting HTML, and compare live color tokens in both appearances.', {
-        links: [{ label: 'Open the component demo', to: libraryLinks.demo }, topicLink('Search the complete portfolio component reference', 'components', 'topics')],
+        links: [{ label: 'Open the component demo', to: libraryLinks.demo }, topicLink('Search the complete portfolio component reference', 'components', 'topics'), topicLink('Try a complete review flow with Handoff', 'handoff')],
       }),
       section('download', 'Download the web starter', 'Unzip the starter and open demo/index.html. Copy the token and component styles into your project. The README includes the GitHub package import and the optional script for theme controls and dialogs.', {
         links: [{ label: 'Download web starter ZIP', to: libraryLinks.starter }, { label: 'View the public GitHub repository', to: libraryLinks.github }],
@@ -233,6 +233,22 @@ export const groups: GuideGroup[] = [
     children: [],
   },
   index('patterns', 'Patterns', 'Combine components into a complete journey, including the states between screens.', 'layers', [
+    article('handoff', 'Handoff review flow', 'Try a complete release review. Handoff combines navigation, search, status badges, evidence disclosures, form validation, and a confirmation dialog.', 'activity',
+      section('try', 'Try the full flow', 'Open the review queue, choose a release, and inspect its prepared evidence. Approve the handoff or request changes with a note. Confirm your decision, then find it in review history.', {
+        links: [
+          { label: 'Open Handoff', to: libraryLinks.handoff },
+          { label: 'Open the checkout receipt handoff', to: libraryLinks.handoff + '#/review/checkout-receipt' },
+          { label: 'Browse review history', to: libraryLinks.handoff + '#/history' },
+        ],
+      }),
+      section('components', 'See the components work together', 'The queue pairs search and status filters with cards and badges. The detail page keeps evidence next to the decision. The form preserves entered values on review or cancellation, asks for a note when changes are requested, and shows a receipt after confirmation.', {
+        links: [
+          topicLink('Search, filters, and results', 'search-and-filters'),
+          topicLink('Forms and validation', 'forms-and-feedback'),
+          topicLink('Dialogs and focus', 'overlays'),
+        ],
+      }),
+      section('data', 'About the review data', 'The releases, evidence, and sample decisions are illustrative. New reviews are saved in the current browser and appear in the queue, the handoff detail, and review history.')),
     article('navigate-and-return', 'Navigate and return', 'Help someone find a detail, inspect it, and resume the original task.', 'layout',
       section('entry', 'Make the entry recognizable', 'Give the destination or object a specific name. Keep the current view, filters, and selection visible before someone opens a detail.', {
         links: [topicLink('Navigation bars and wayfinding', 'navigation'), topicLink('Search, filters, and results', 'search-and-filters')],
@@ -256,7 +272,7 @@ export const groups: GuideGroup[] = [
         links: [topicLink('AI assistants, chat, and review', 'ai-assistants'), topicLink('Evidence and citations', 'evidence')],
       }),
       section('review', 'Give the person a choice', 'Make it possible to inspect the source, edit or dismiss the suggestion, and explicitly approve a change. Keep a person’s input available when generation fails or stops.', {
-        links: [topicLink('See the ExecutiveLens evidence', 'project-executivelens', 'public-evidence'), topicLink('See the proposed Clawed approval flow', 'project-clawed-chat', 'public-evidence')],
+        links: [topicLink('See the ExecutiveLens evidence', 'project-executivelens', 'public-evidence'), topicLink('See the proposed Clawed approval flow', 'project-clawed-chat', 'public-evidence'), topicLink('Try human approval and review history in Handoff', 'handoff')],
       }),
       section('outcome', 'Confirm what happened', 'Show the recorded result after approval. Identify what the system did, what is still pending, and how a person can recover.')),
   ]),

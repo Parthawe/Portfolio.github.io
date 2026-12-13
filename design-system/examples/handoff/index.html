@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review queue · Handoff</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/tokens.css">
+  <link rel="stylesheet" href="../src/components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="../src/interactions.js" defer></script>
+  <script type="module" src="./review.js"></script>
+</head>
+<body class="dw">
+  <a class="dw-button skip-link" href="#main-content">Skip to content</a>
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/queue"><span aria-hidden="true">↳</span> Handoff</a>
+      <nav class="dw-nav" aria-label="Handoff">
+        <a href="#/queue" data-page="queue">Review queue</a>
+        <a href="#/history" data-page="history">History</a>
+      </nav>
+      <label class="appearance">Appearance
+        <select class="dw-select" data-dw-theme>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="wrap workspace" id="main-content" tabindex="-1">
+    <noscript><p class="dw-callout">Turn on JavaScript to browse the queue and save a review.</p></noscript>
+  </main>
+  <footer class="wrap app-footer"><span>Illustrative release data. Reviews stay in this browser.</span><a href="../../#guidelines/handoff">Back to the Designwhich guide</a></footer>
+</body>
+</html>

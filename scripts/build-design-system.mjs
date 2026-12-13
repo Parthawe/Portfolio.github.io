@@ -50,6 +50,7 @@ try {
   for (const folder of ['demo', 'src', 'docs', 'skills']) {
     cpSync(join(packagePath, folder), join(preview, folder), { recursive: true })
   }
+  cpSync(join(root, 'design-system/examples/handoff'), join(preview, 'handoff'), { recursive: true })
   writeArchive(name, temporary, 'designwhich-web-library.zip')
   writeArchive(name, skillParent, 'designwhich-design-system-skill.zip')
 
