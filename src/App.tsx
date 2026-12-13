@@ -118,6 +118,7 @@ const ExperiencePreviewPage = experiencePreviewsEnabled ? lazy(() => import('./p
 const TypefaceWorkshopPage=lazy(()=>import('./pages/TypefaceWorkshopPage'))
 const PhysicalWorldPage = lazy(() => import('./pages/PhysicalWorldPage'))
 const ShuffleSimulationPage = lazy(() => import('./pages/ShuffleSimulationPage'))
+const GuidelinesPage = lazy(() => import('./pages/guidelines/GuidelinesPage'))
 
 export default function App() {
   return (
@@ -136,6 +137,7 @@ export default function App() {
         <Route path="/:project/world" element={<PhysicalWorldPage />} />
         <Route path="/shuffle/simulation" element={<ShuffleSimulationPage />} />
         <Route element={<RootLayout />}>
+          <Route path="/guidelines" element={<GuidelinesPage />} />
           {ExperiencePreviewPage && <Route path="/experience-preview" element={<ExperiencePreviewPage />} />}
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />

@@ -16,6 +16,8 @@ const footerGroups = [
       { label: 'Experiences', to: experiencePreviewsEnabled ? '/experience-preview' : '/project-experiences' },
       { label: 'About', to: '/about' },
       { label: 'Playbook', to: '/playbook' },
+      { label: 'Design guidelines', to: '/guidelines/' },
+      { label: 'Design system library', to: '/guidelines/#guidelines/library' },
       { label: 'Accessibility', to: '/accessibility' },
     ],
   },

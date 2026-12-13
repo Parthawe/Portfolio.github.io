@@ -10,9 +10,9 @@ const groups = [
     name: 'Future Sketches',
     heading: 'Tools for learning by making',
     index: 'Enigma, creative tools, and teaching',
-    intro: 'I make tools that let people change an input and see what it does. At NYU ITP, I was a graduate assistant for Physical Computing, Interaction as Art Medium, and 100 Days of Making.',
+    intro: 'I’m interested in creative tools that let people see what a rule does, then change it to make something of their own. At NYU ITP, I was a graduate assistant for Physical Computing, Interaction as Art Medium, and 100 Days of Making.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
-    next: 'I’d build a workshop where participants change one rule in a drawing tool, show what it changes, then recreate the result on their own.',
+    next: 'I’d build a short workshop around one editable drawing rule. Participants would use it to make two distinct sketches, then try to recreate one without the instructions. Where they get stuck would tell me what the tool or lesson needs to explain.',
     projects: [
       {
         name: 'Enigma',
@@ -46,7 +46,7 @@ const groups = [
     index: 'Why the Sea is Salt',
     intro: 'I use light, sound, and material to make processes people can sense. In Why the Sea is Salt, people encounter the traces left by others who came before them.',
     guide: 'https://www.media.mit.edu/groups/critical-matter/applicant-information/',
-    next: 'In a tabletop follow-up to Enigma, I’d show the same letter classifier on a screen and a physical light panel. I’d ask visitors what they saw when the model hesitated between two letters and how they interpreted that hesitation.',
+    next: 'I’d compare two versions of the installation: one with a clean platform and one with salt left by earlier visitors. I’d ask what people think the salt is and watch whether it changes how they pace their own telling.',
     projects: [
       {
         name: 'Why the Sea is Salt',
@@ -65,13 +65,13 @@ const groups = [
     index: 'Shuffle and shared interaction',
     intro: 'Shuffle makes a tradeoff something you can feel. I want to see what happens when two people can change the same model and compare how they understand it.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
-    next: 'I’d build a shared version of Shuffle where two people can inspect and change one rule linking the sliders. I’d ask each person to explain a choice, then observe which assumptions they question or revise together.',
+    next: 'I’d give pairs the same scheduling task twice: once with fixed rules and once with one rule they can change together. I’d look for moments when moving a slider prompts one person to explain a tradeoff or reconsider the other person’s priorities.',
     projects: [
       {
         name: 'Shuffle',
         image: '/Assets/mockups/projects/shuffle_16x9.webp',
         alt: 'The original Shuffle board with labeled motorized faders',
-        description: 'Aarya Bansal and I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time. Moving one slider changes the others according to rules we set.',
+        description: 'I created Shuffle with Aarya Bansal at NYU ITP. The board has eight motorized sliders for competing demands on a student’s time. Move one and the others respond according to the model’s rules.',
         to: '/shuffle#cs-film',
         action: 'Watch the physical board in use',
       },
@@ -88,7 +88,7 @@ export default function MitPortfolioPage() {
           <header className="mit-intro">
             <p className="mono-label">Parth Pawar · Fall 2027</p>
             <h1>{mitPortfolio.label}</h1>
-            <p>I build tools and physical interfaces that let people see, hear, and change how a system responds. These projects trace that idea through creative coding, installations, and musical instruments.</p>
+            <p>I build tools and physical interfaces that make the rules of a system easier to see and question. These projects explore how people learn a rule, how a material changes their experience, and what two people can work out together.</p>
             <nav className="mit-group-nav" aria-label="Research groups">
               {groups.map(group => (
                 <Link key={group.id} to={`#${group.id}`}>
