@@ -15,6 +15,7 @@ const CoverPreview = lazy(() => import('./CoverPreview'))
 
 interface ProjectCardProps {
   slug: string
+  to?: string
   name: string
   image: string
   hoverMediaSrc?: string
@@ -41,7 +42,7 @@ interface ProjectCardProps {
 }
 
 export default memo(function ProjectCard({
-  slug, name, image, hoverMediaSrc, hoverMediaKind = 'image',
+  slug, to, name, image, hoverMediaSrc, hoverMediaKind = 'image',
   tag, year, desc, marqueeText, marqueeSpeed = 20,
   loading = 'lazy', deferUntilNearView = false, preloadMargin = '600px 0px', featured = false, coverShape, preferWide = false, useProvidedImage = false, tilt = false, tiltIntensity = 4, nda = false,
 }: ProjectCardProps) {
@@ -155,7 +156,7 @@ export default memo(function ProjectCard({
       data-cover-preview-kind={coverPreview?.kind}
       data-cover-tone={coverPreview?.tone}
       className={`pcard figma-hover${featured ? ' pcard--featured' : ''}${legacyHoverMedia ? ' pcard--has-hover-media' : ''}${requestAccess ? ' pcard--request-access' : ''}`}
-      to={`/${slug}`}
+      to={to ?? `/${slug}`}
       onMouseEnter={handlePrefetch}
       onFocus={handlePrefetch}
     >
@@ -225,7 +226,7 @@ export default memo(function ProjectCard({
         )}
         <span className="sr-only">
           {safeDesc || safeMarqueeText}{' '}
-          {requestAccess ? 'Public preview. Full case study available by request.' : 'View project.'}
+          {requestAccess ? 'Public preview. Full case study available by request.' : to?.startsWith('#') ? 'View section.' : 'View project.'}
         </span>
       </div>
       <FigmaSelect />

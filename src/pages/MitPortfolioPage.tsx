@@ -2,9 +2,14 @@ import { Link } from 'react-router-dom'
 import mitPortfolio from '../data/mitPortfolio.json'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
-import { useThemeMode } from '../hooks/useThemeMode'
-import './guidelines/guidelines.css'
+import { lazy, Suspense } from 'react'
+import ProjectCard from '../components/ProjectCard'
+import '../styles/landing.css'
+import '../styles/ai-hero.css'
+import '../styles/crypto.css'
 import '../styles/mit-portfolio.css'
+
+const CategoryAsciiArtifact = lazy(() => import('../components/CategoryAsciiArtifact'))
 
 type MitProject = {
   name: string
@@ -137,7 +142,7 @@ const groups: MitGroup[] = [
 
 function SupportingList({ label, title, items }: { label: string, title?: string, items: MitSupportingProject[] }) {
   return (
-    <aside className="gd-topic-list mit-supporting" aria-label={label}>
+    <aside className="mit-supporting" aria-label={label}>
       {title && <h3>{title}</h3>}
       <ul>
         {items.map(project => {
@@ -162,36 +167,52 @@ function SupportingList({ label, title, items }: { label: string, title?: string
 }
 
 export default function MitPortfolioPage() {
-  const dark = useThemeMode()
-
   return (
     <>
       <Nav />
-      <div className="gd mit-portfolio" data-guide-theme={dark ? 'dark' : 'light'} data-preserve-copy>
-        <main id="main-content" className="gd-width gd-landing" tabIndex={-1}>
-          <header className="mit-intro">
-            <p className="mit-kicker">Parth Pawar · Fall 2027</p>
-            <h1>{mitPortfolio.label}</h1>
-            <p>{researchQuestion}</p>
+      <div className="category-page mit-portfolio" data-preserve-copy>
+        <main id="main-content" className="wrap" tabIndex={-1}>
+          <header className="ch ch--landing ch--crypto ch--mit">
+            <div className="ch-copy">
+              <div className="crypto-hero-copy">
+                <p className="ch-eyebrow crypto-hero-eyebrow">
+                  <i className="ch-eyebrow-dot" aria-hidden="true" />
+                  Parth Pawar · Fall 2027
+                </p>
+                <h1 className="crypto-hero-title"><span>Selected work for</span> <em>MIT Media Lab</em></h1>
+                <p className="crypto-hero-description">{researchQuestion}</p>
+              </div>
+            </div>
+            <div className="ch-3d ch-3d--side">
+              <Suspense fallback={<img className="mit-hero-fallback" src={mitPortfolio.image} alt="" />}>
+                <CategoryAsciiArtifact slug="installations" fallbackImage={mitPortfolio.image} />
+              </Suspense>
+            </div>
+            <div className="ch-hero-footer">
+              <Link to="#lp-work" className="ch-work-link figma-hover">
+                See the work <span aria-hidden="true">↓</span>
+              </Link>
+            </div>
           </header>
-          <nav className="mit-group-nav" aria-label="Research groups">
-            <ul className="gd-cards mit-group-cards">
+          <nav id="lp-work" tabIndex={-1} aria-label="Research groups">
+            <p className="lp-section-label">Selected work</p>
+            <ul className="mit-group-cards">
               {groups.map(group => (
                 <li key={group.id}>
-                  <Link className="gd-card" to={`#${group.id}`}>
-                    <div className="gd-card-art mit-project-art">
-                      <img src={group.projects[0].image} alt="" decoding="async" />
-                    </div>
-                    <div className="mit-card-copy">
-                      <span className="gd-card-label">{group.name} <span aria-hidden="true">↓</span></span>
-                      <span className="mit-card-project">{group.projects[0].name}</span>
-                    </div>
-                  </Link>
+                  <ProjectCard
+                    slug={group.id}
+                    to={`#${group.id}`}
+                    name={group.projects[0].name}
+                    image={group.projects[0].image}
+                    tag={group.name}
+                    coverShape="wide"
+                    useProvidedImage
+                  />
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="gd-article mit-groups">
+          <div className="mit-groups">
             {groups.map(group => (
               <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
                 <header className="mit-group-heading">
@@ -201,7 +222,7 @@ export default function MitPortfolioPage() {
                 <ul className="mit-projects">
                   {group.projects.map(project => (
                     <li key={project.name}>
-                      <div className="gd-card-art mit-project-art">
+                      <div className="mit-project-art">
                         <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
                       </div>
                       <div>
@@ -220,7 +241,7 @@ export default function MitPortfolioPage() {
                     See my teaching experience <span aria-hidden="true">↗</span>
                   </Link>
                 )}
-                <details className="gd-example mit-next">
+                <details className="mit-next">
                   <summary>{group.nextLabel ?? 'Proposed study'}</summary>
                   <p>{group.intro}</p>
                   <p>{group.next}</p>
@@ -233,7 +254,7 @@ export default function MitPortfolioPage() {
                 <p className="mit-kicker">Industry</p>
                 <h2 id="industry-heading">Designing so no one is left confused</h2>
               </header>
-              <details className="gd-example mit-next">
+              <details className="mit-next">
                 <summary>Industry experience</summary>
                 <p>As Lead Product Designer at TransFi, I designed how people buy and sell cryptocurrency. As Head of Design at Mentra Labs, I designed interfaces for AI smart glasses. There, a confused user was a failure. At the Media Lab, I want to study what people do with the questions an object leaves them.</p>
                 <Link className="mit-action" to="/about#experience">

@@ -1,115 +1,141 @@
-.mit-portfolio .mit-kicker {
-  margin: 0 0 8px;
-  color: var(--gd-secondary);
-  font-size: 14px;
-  font-weight: 700;
-}
+.mit-portfolio { --lp-accent: var(--select-blue); }
+.mit-portfolio main { padding-bottom: var(--space-12); }
 
-.mit-intro > p:not(.mit-kicker) { max-width: 51ch; text-wrap: pretty; }
+.ch--crypto.ch--mit { --crypto-violet: var(--lp-accent); }
+.ch--mit .ch-eyebrow-dot { background: var(--lp-accent); }
+.ch--mit .ch-3d--side { visibility: visible; }
 
-.mit-group-nav { margin-top: clamp(22px, 4vw, 48px); }
-.mit-portfolio .mit-group-cards { list-style: none; padding: 0; }
+.mit-portfolio [id] { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
 
-.gd .mit-group-cards .mit-project-art { background: var(--gd-surface); border-color: var(--gd-rule); }
-.mit-group-cards .mit-project-art img { object-fit: cover; }
-.mit-card-project { color: var(--gd-secondary); font-size: 15px; }
-
-.mit-portfolio .mit-groups {
-  margin-top: clamp(34px, 3.7vw, 54px);
-  padding: 0;
-}
-
-.mit-portfolio .mit-projects {
+.mit-group-cards,
+.mit-projects,
+.mit-supporting ul {
   list-style: none;
   padding: 0;
-  margin-block: 18px;
+  margin: 0;
 }
 
+.mit-group-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mit-groups { margin-top: var(--space-10); }
+.mit-groups > section {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--ink-15);
+}
+
+.mit-group-heading h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  line-height: 1.1;
+}
+
+.mit-kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-70);
+  font: 600 var(--text-xs)/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.mit-projects { margin-block: var(--space-5); }
 .mit-projects li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(16px, 2.55vw, 32px);
+  gap: var(--space-5);
 }
 
-.mit-projects .mit-project-art {
-  background: var(--gd-surface);
-  border-color: var(--gd-rule);
+.mit-project-art {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--ink-15);
+  border-radius: var(--radius-md);
 }
-
-.mit-project-art::after { content: none; }
 
 .mit-project-art img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.mit-projects h3 { font-size: 19px; }
-.mit-next summary { font-weight: 700; }
-.mit-portfolio .mit-next p { margin-top: 8px; }
+.mit-projects h3, .mit-supporting h3 { margin: 0; }
+.mit-groups p:not(.mit-kicker) {
+  max-width: 62ch;
+  color: var(--ink-70);
+  margin: var(--space-2) 0 0;
+}
 
 .mit-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   min-height: 44px;
-  margin-top: 4px;
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
-@media (max-width: 720px) {
-  .mit-portfolio .mit-group-cards,
-  .mit-projects li { grid-template-columns: 1fr; }
-
-  .gd .mit-group-cards .gd-card {
-    display: grid;
-    grid-template-columns: minmax(96px, 31%) minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    padding: 8px;
-    border: 1px solid var(--gd-rule);
-    border-radius: 14px;
-    background: var(--gd-surface);
-  }
-
-  .mit-group-cards .mit-project-art { border-radius: 8px; box-shadow: none; }
-  .mit-group-cards .gd-card-label { margin-top: 0; }
-  .mit-card-copy { padding-inline-end: 6px; }
+.mit-next {
+  max-width: 68ch;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ink-15);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
-.mit-supporting .mit-supporting__item {
+.mit-next summary { cursor: pointer; font-weight: 600; }
+
+.mit-supporting ul {
   display: grid;
-  gap: 2px 12px;
-  height: 100%;
-  align-content: start;
-  padding: 14px 0 18px;
-  border-bottom: 1px solid var(--gd-rule);
-}
-
-.mit-supporting__item strong { color: var(--gd-ink); }
-
-.mit-supporting__item span {
-  grid-row: 2;
-  color: var(--gd-secondary);
-  font-size: 15px;
-  line-height: 1.4;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-4);
 }
 
 .mit-supporting a,
-.mit-supporting .mit-supporting__item {
+.mit-supporting__item {
+  display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  align-items: center;
+  gap: 2px var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--ink-15);
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.mit-supporting a img,
-.mit-supporting__item img {
+.mit-supporting a:hover strong { text-decoration: underline; }
+.mit-supporting img {
   grid-row: span 2;
   width: 72px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: 1px solid var(--gd-rule);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
+}
+.mit-supporting span { grid-column: 2; color: var(--ink-70); font-size: var(--text-sm); }
+
+@media (max-width: 720px) {
+  .mit-group-cards, .mit-projects li, .mit-supporting ul { grid-template-columns: 1fr; }
 }
 
-.mit-supporting a span,
-.mit-supporting__item span { grid-column: 2; }
+.mit-group-cards .pcard-visual { aspect-ratio: 16 / 9; }
+.mit-group-cards .pcard-year:empty { display: none; }
+.mit-portfolio #lp-work .pcard-name { bottom: var(--space-3); }
+.mit-group-cards .pcard--light .pcard-visual::after {
+  background: linear-gradient(transparent 52%, rgba(255, 255, 255, .95));
+  opacity: 1;
+}
+.ch--mit .ch-work-link { color: var(--ink); }
+
+.ch--mit .mit-hero-fallback,
+.ch--mit .ascii-hero-image__fallback {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
