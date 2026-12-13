@@ -1,24 +1,39 @@
 .mit-portfolio { --lp-accent: var(--select-blue); }
 .mit-portfolio main { padding-bottom: var(--space-12); }
 
-.ch--crypto.ch--mit { --crypto-violet: var(--lp-accent); }
+.ch--crypto.ch--mit { --crypto-violet: #2469bb; }
+[data-theme="dark"] .ch--crypto.ch--mit { --crypto-violet: #83b9ff; }
 .ch--mit .ch-eyebrow-dot { background: var(--lp-accent); }
 .ch--mit .ch-3d--side { visibility: visible; }
 
 .mit-portfolio [id] { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
 
-.mit-group-cards,
-.mit-projects,
-.mit-supporting ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.ch--mit .crypto-hero-title { font-size: clamp(2.6rem, 5.15vw, 4.65rem); }
+.ch--mit .crypto-hero-copy { width: 100%; }
+
+.mit-group-nav .ch-hero-stat {
+  min-height: 44px;
+  align-content: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mit-group-nav .ch-hero-stat:hover .mit-nav-project { text-decoration: underline; }
+.mit-nav-project { font-size: clamp(1.05rem, 1.7vw, 1.55rem); line-height: 1.05; }
+.mit-nav-project span { font-size: .65em; color: var(--ink-70); }
+.mit-nav-group {
+  color: var(--ink-70);
+  font: 600 var(--text-2xs)/1.35 var(--mono);
+  text-transform: uppercase;
 }
 
-.mit-group-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+.mit-group-cards, .mit-supporting ul { list-style: none; padding: 0; margin: 0; }
+
+.mit-portfolio #lp-work > .mit-group-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mit-portfolio #lp-work .mit-group-cards .pcard-visual { aspect-ratio: 4 / 3; }
+.mit-portfolio #lp-work .pcard-year:empty { display: none; }
+.mit-portfolio #lp-work .pcard--light .pcard-visual::after {
+  background: linear-gradient(transparent 52%, rgba(255, 255, 255, .95));
+  opacity: 1;
 }
 
 .mit-groups { margin-top: var(--space-10); }
@@ -42,30 +57,8 @@
   letter-spacing: .1em;
 }
 
-.mit-projects { margin-block: var(--space-5); }
-.mit-projects li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-5);
-}
+.mit-supporting h3 { margin: var(--space-4) 0 0; }
 
-.mit-project-art {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--ink-15);
-  border-radius: var(--radius-md);
-}
-
-.mit-project-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.mit-projects h3, .mit-supporting h3 { margin: 0; }
 .mit-groups p:not(.mit-kicker) {
   max-width: 62ch;
   color: var(--ink-70);
@@ -119,18 +112,28 @@
 }
 .mit-supporting span { grid-column: 2; color: var(--ink-70); font-size: var(--text-sm); }
 
-@media (max-width: 720px) {
-  .mit-group-cards, .mit-projects li, .mit-supporting ul { grid-template-columns: 1fr; }
+@media (min-width: 901px) {
+  .ch--crypto.ch--mit:has(.ch-3d--side) .ch-copy { padding-right: 43%; }
+  .ch--mit.ch--landing { min-height: clamp(36rem, calc(100svh - var(--nav-h) - 11.5rem), 47.5rem); }
 }
 
-.mit-group-cards .pcard-visual { aspect-ratio: 16 / 9; }
-.mit-group-cards .pcard-year:empty { display: none; }
-.mit-portfolio #lp-work .pcard-name { bottom: var(--space-3); }
-.mit-group-cards .pcard--light .pcard-visual::after {
-  background: linear-gradient(transparent 52%, rgba(255, 255, 255, .95));
-  opacity: 1;
+@media (max-width: 540px) {
+  .ch--mit .crypto-hero-title { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .mit-portfolio #lp-work > .mit-group-cards,
+  .mit-supporting ul { grid-template-columns: 1fr; }
+
+  .ch--mit .mit-group-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    width: 100%;
+  }
+  .mit-group-nav .ch-hero-stat {
+    padding-inline: .45rem;
+  }
+  .mit-group-nav .ch-hero-stat:first-child { padding-inline-start: 0; }
 }
-.ch--mit .ch-work-link { color: var(--ink); }
+
+.ch--mit .ch-work-link { color: var(--crypto-violet); }
 
 .ch--mit .mit-hero-fallback,
 .ch--mit .ascii-hero-image__fallback {

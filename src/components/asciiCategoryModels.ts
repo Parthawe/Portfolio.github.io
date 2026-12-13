@@ -7,12 +7,12 @@ export const categoryModels: Record<string, string> = {
   'ux-research': 'lens', 'design-engineering': 'cube', 'design-engineer': 'cube',
   'creative-tech': 'cube', crypto: 'coin', fintech: 'coins',
   brand: 'rings', 'brand-visual': 'rings', 'visual-brand': 'rings',
-  installations: 'arch', healthcare: 'cross', 'design-for-good': 'teapot',
+  mit: 'enigma', installations: 'arch', healthcare: 'cross', 'design-for-good': 'teapot',
 }
 export const modelNames: Record<string, string> = {
   reel: 'film reel', orbit: 'orbital sphere', glasses: 'glasses', knot: 'torus knot', lens: 'magnifying lens',
   cube: 'engineering frame', coin: 'coin', coins: 'coin stack', rings: 'interlocking rings',
-  arch: 'sculptural arch', cross: 'medical cross', teapot: 'Utah teapot',
+  enigma: 'study of Enigma’s light layers', arch: 'sculptural arch', cross: 'medical cross', teapot: 'Utah teapot',
 }
 
 /** Reusable Three.js primitives, assembled and normalized for one shared slot. */
@@ -96,6 +96,37 @@ export function createAsciiModel(model: string, material: THREE.Material) {
   } else if (model === 'rings') {
     add(ring(.62, .14), [-.38, .18, 0], [.35, .25, -.15])
     add(ring(.62, .14), [.38, .18, .12], [-.4, -.35, .2])
+  } else if (model === 'enigma') {
+    // An abstract study of the sculpture's stepped layers, not its original network.
+    const layers = [
+      { x: -.73, y: -.5, height: .95, depth: .64, rows: 5, columns: 4 },
+      { x: 0, y: .02, height: .79, depth: .52, rows: 4, columns: 3 },
+      { x: .73, y: .53, height: .63, depth: .4, rows: 3, columns: 2 },
+    ]
+    for (const { x, y, height, depth, rows, columns } of layers) {
+      const bottom = y - height / 2
+      const top = y + height / 2
+      const near = -depth / 2
+      const far = depth / 2
+      for (const z of [near, far]) strut([x, bottom, z], [x, top, z], .025)
+      for (const level of [bottom, top]) strut([x, level, near], [x, level, far], .025)
+      for (let row = 0; row < rows; row++) {
+        const level = bottom + height * (row + 1) / (rows + 1)
+        strut([x, level, near], [x, level, far], .013)
+        for (let column = 0; column < columns; column++) {
+          bead([x, level, near + depth * (column + 1) / (columns + 1)], .055)
+        }
+      }
+    }
+    for (let i = 0; i < layers.length - 1; i++) {
+      const from = layers[i]
+      const to = layers[i + 1]
+      for (const side of [-1, 1]) {
+        strut([from.x, from.y - .19, side * from.depth / 3], [to.x, to.y + .13, -side * to.depth / 3], .018)
+        strut([from.x, from.y + .17, side * from.depth / 3], [to.x, to.y - .12, side * to.depth / 3], .018)
+      }
+    }
+    group.rotation.y = -.42
   } else if (model === 'arch') {
     add(new THREE.BoxGeometry(.35, 1.6, .5), [-.65, 0, 0])
     add(new THREE.BoxGeometry(.35, 1.6, .5), [.65, 0, 0])
@@ -194,7 +225,7 @@ export function createAsciiModel(model: string, material: THREE.Material) {
       ])
       add(new THREE.TubeGeometry(curve, 12, .018, 5, false))
     }
-  } else {
+  } else if (model !== 'enigma') {
     add(new THREE.TorusKnotGeometry(.78, .045, 128, 8, 2, 3), [0, 0, 0], [0, Math.PI / 2, .4])
     add(new THREE.IcosahedronGeometry(.22, 0))
     bead([.25, .7, .25], .1)

@@ -106,8 +106,9 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
       effect.domElement.remove()
     }
   }, [model, motionEnabled])
-  return <span ref={host} className={`${className} ascii-hero-image`} data-ascii-ready={ready} tabIndex={0}
-    role="group" aria-label={`Interactive ASCII ${modelNames[model]}. Drag or use arrow keys to rotate. Press Space to pause or resume.`}>
+  const showingFallback = Boolean(src) && !ready
+  return <span ref={host} className={`${className} ascii-hero-image`} data-ascii-ready={ready} tabIndex={showingFallback ? undefined : 0}
+    role="group" aria-label={showingFallback ? 'Sculpture preview' : `Interactive ASCII ${modelNames[model]}. Drag or use arrow keys to rotate. Press Space to pause or resume.`}>
     {src ? <img src={src} alt="" draggable={false} fetchPriority="high" className="ascii-hero-image__fallback" /> : !ready && <span className="ascii-hero-image__unavailable">3D {modelNames[model]}</span>}
 
   </span>

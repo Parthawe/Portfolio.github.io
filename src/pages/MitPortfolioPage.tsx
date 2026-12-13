@@ -14,10 +14,8 @@ const CategoryAsciiArtifact = lazy(() => import('../components/CategoryAsciiArti
 type MitProject = {
   name: string
   image: string
-  alt: string
   description: string
   to: string
-  action: string
 }
 
 type MitSupportingProject = {
@@ -54,11 +52,9 @@ const groups: MitGroup[] = [
     projects: [
       {
         name: 'Enigma',
-        image: mitPortfolio.image,
-        alt: mitPortfolio.imageAlt,
+        image: '/Assets/mockups/projects/enigma_16x9.webp',
         description: 'Inspired by panGenerator’s The Abacus, Enigma is a light sculpture that lets visitors follow a handwritten letter through a neural network. The film shows the original installation responding.',
         to: '/enigma#cs-film',
-        action: 'Watch the original installation',
       },
     ],
     supporting: [
@@ -87,10 +83,8 @@ const groups: MitGroup[] = [
       {
         name: 'Black Hole',
         image: '/Assets/Projects/black-hole-assets/time-trap.jpg',
-        alt: 'The Black Hole’s Time Trap: two clocks on a curved black base around a central sphere, beside its exhibit label',
         description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, shown at the Horological Society of New York.',
         to: '/black-hole#cs-film',
-        action: 'Watch the time dilation model',
       },
     ],
     supporting: [
@@ -117,10 +111,8 @@ const groups: MitGroup[] = [
       {
         name: 'Shuffle',
         image: '/Assets/mockups/projects/shuffle_16x9.webp',
-        alt: 'The original Shuffle board with labeled motorized faders',
         description: 'Aarya Bansal and I designed and fabricated a board with eight motorized sliders for competing demands on a student’s time, inspired by Fragmentin’s G80. Push one slider, and motors move the others according to rules we set.',
         to: '/shuffle#cs-film',
-        action: 'Watch the physical board in use',
       },
     ],
     supporting: [
@@ -177,74 +169,89 @@ export default function MitPortfolioPage() {
               <div className="crypto-hero-copy">
                 <p className="ch-eyebrow crypto-hero-eyebrow">
                   <i className="ch-eyebrow-dot" aria-hidden="true" />
-                  Parth Pawar · Fall 2027
+                  Portfolio · Fall 2027
                 </p>
-                <h1 className="crypto-hero-title"><span>Selected work for</span> <em>MIT Media Lab</em></h1>
+                <p className="crypto-hero-number">Parth Pawar</p>
+                <h1 className="crypto-hero-title"><span>Selected work</span> <em>for MIT Media Lab</em></h1>
                 <p className="crypto-hero-description">{researchQuestion}</p>
+                <ul className="crypto-hero-tags" aria-label="Areas of work">
+                  <li>Creative coding</li>
+                  <li>Physical models</li>
+                  <li>Teaching</li>
+                </ul>
               </div>
             </div>
             <div className="ch-3d ch-3d--side">
               <Suspense fallback={<img className="mit-hero-fallback" src={mitPortfolio.image} alt="" />}>
-                <CategoryAsciiArtifact slug="installations" fallbackImage={mitPortfolio.image} />
+                <CategoryAsciiArtifact slug="mit" fallbackImage={mitPortfolio.image} />
               </Suspense>
             </div>
             <div className="ch-hero-footer">
               <Link to="#lp-work" className="ch-work-link figma-hover">
-                See the work <span aria-hidden="true">↓</span>
+                See {groups.length} projects <span aria-hidden="true">↓</span>
               </Link>
+              <nav className="ch-hero-stats mit-group-nav" aria-label="Research groups">
+                {groups.map(group => (
+                  <Link key={group.id} className="ch-hero-stat" to={`#${group.id}`}>
+                    <span className="mit-nav-project" aria-hidden="true">{group.projects[0].name} <span>↓</span></span>
+                    <span className="mit-nav-group">{group.name}</span>
+                  </Link>
+                ))}
+              </nav>
             </div>
           </header>
-          <nav id="lp-work" tabIndex={-1} aria-label="Research groups">
-            <p className="lp-section-label">Selected work</p>
-            <ul className="mit-group-cards">
-              {groups.map(group => (
-                <li key={group.id}>
-                  <ProjectCard
-                    slug={group.id}
-                    to={`#${group.id}`}
-                    name={group.projects[0].name}
-                    image={group.projects[0].image}
-                    tag={group.name}
-                    coverShape="wide"
-                    useProvidedImage
-                  />
-                </li>
-              ))}
+          <section id="lp-work" tabIndex={-1} aria-label="Selected work">
+            <p className="lp-section-label">Flagship</p>
+            <ProjectCard
+              slug="enigma"
+              to={groups[0].projects[0].to}
+              name={groups[0].projects[0].name}
+              image={groups[0].projects[0].image}
+              tag={groups[0].name}
+              desc="A handwritten letter, traced through light"
+              useProvidedImage
+              featured
+            />
+            <p className="lp-section-label">More projects</p>
+            <ul className="pcard-masonry mit-group-cards">
+              {groups.slice(1).map(group => {
+                const project = group.projects[0]
+                return (
+                  <li key={group.id}>
+                    <ProjectCard
+                      slug={project.to.split('#')[0].slice(1)}
+                      to={project.to}
+                      name={project.name}
+                      image={project.image}
+                      tag={group.name}
+                      desc={project.description}
+                      useProvidedImage
+                    />
+                  </li>
+                )
+              })}
             </ul>
-          </nav>
-          <div className="mit-groups">
+          </section>
+          <section className="mit-groups" aria-label="Research directions">
             {groups.map(group => (
               <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
                 <header className="mit-group-heading">
                   <p className="mit-kicker">{group.name}</p>
                   <h2 id={`${group.id}-heading`}>{group.heading}</h2>
                 </header>
-                <ul className="mit-projects">
-                  {group.projects.map(project => (
-                    <li key={project.name}>
-                      <div className="mit-project-art">
-                        <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
-                      </div>
-                      <div>
-                        <h3>{project.name}</h3>
-                        <p>{project.description}</p>
-                        <Link className="mit-action" to={project.to}>{project.action} <span aria-hidden="true">↗</span></Link>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                {group.supporting && (
-                  <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
-                )}
-                {group.id === 'future-sketches' && (
-                  <Link className="mit-action" to="/about#experience">
-                    See my teaching experience <span aria-hidden="true">↗</span>
-                  </Link>
-                )}
+                {group.projects.map(project => (
+                  <p key={project.name}>{project.description}</p>
+                ))}
                 <details className="mit-next">
                   <summary>{group.nextLabel ?? 'Proposed study'}</summary>
                   <p>{group.intro}</p>
                   <p>{group.next}</p>
+                  {group.supporting && (
+                    <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
+                  )}
+                  {group.id === 'future-sketches' && (
+                    <Link className="mit-action" to="/about#experience">See my teaching experience <span aria-hidden="true">↗</span></Link>
+                  )}
                   <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
                 </details>
               </section>
@@ -262,7 +269,7 @@ export default function MitPortfolioPage() {
                 </Link>
               </details>
             </section>
-          </div>
+          </section>
         </main>
       </div>
       <Footer />
