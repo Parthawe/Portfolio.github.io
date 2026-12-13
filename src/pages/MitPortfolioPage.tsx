@@ -47,7 +47,7 @@ const groups: MitGroup[] = [
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU, I was a graduate assistant for 100 Days of Making, Interaction as Art Medium, Applications and Physical Computing.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
     nextLabel: 'What I’d make here',
-    next: 'Today Shuffle’s rules are scattered through eight copied blocks of our Arduino code. I’d pull them into a short list anyone can edit, and a small library that makes any motorized slider obey it. In a workshop, people would change one rule, feel what changes, then label and wire a board about their own life, deciding what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
+    next: 'Shuffle’s rules live in its code: which slider moves which, and by how much. I’d open them as a small library that makes any motorized slider obey them. In a workshop, people would change one rule, feel what changes, then build a board about their own lives and decide what to leave unsaid. It works when someone I’ve never met builds a board about something I never thought of.',
     projects: [
       {
         name: 'Enigma',
@@ -86,7 +86,7 @@ const groups: MitGroup[] = [
         name: 'Black Hole',
         image: '/Assets/Projects/black-hole-assets/time-trap.jpg',
         alt: 'The Black Hole’s Time Trap: two clocks on a curved black base around a central sphere, beside its exhibit label',
-        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, built for an exhibit at the Horological Society of New York.',
+        description: 'Working from Saee Joshi’s mathematics, I designed and fabricated five models of how a black hole slows time and bends light, built for exhibition at the Horological Society of New York.',
         to: '/black-hole#cs-film',
         action: 'Watch the time dilation model',
       },
@@ -111,7 +111,7 @@ const groups: MitGroup[] = [
     index: 'Shuffle and shared interaction',
     intro: 'Shuffle makes a tradeoff something you can feel, but its rule stays hidden in code. Tangible Media’s inTouch let two people feel each other through a shared object; Shuffle carries a rule two people could disagree about.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
-    next: 'Two strangers with different weeks would share one board and agree on one rule to change. I’d record who holds a slider, who lets go first and which rule they choose. Our board can only drive a slider to a position; I want to learn to make it resist with a force the rule sets.',
+    next: 'Two strangers with different weeks would share one board and agree on one rule to change. I’d record who holds a slider, who lets go first and which rule they choose. Our board can’t feel a hand holding back; building that sensing is the engineering I want to learn.',
     projects: [
       {
         name: 'Shuffle',

@@ -191,7 +191,7 @@ function getRouteMeta(pathname: string): RouteMeta {
   if (pathname === '/about') {
     return {
       title: 'About · Parth Pawar',
-      description: 'About Parth Pawar, Product Designer and Head of UI/UX at Mentra. Experience across AI wearables, fintech, civic tools, and design engineering.',
+      description: 'About Parth Pawar, Product Designer and former Head of Design at Mentra. Experience across AI wearables, fintech, civic tools, and design engineering.',
       image: toAbsoluteUrl('/Assets/character/me/1.webp'),
       url,
       type: 'website',
