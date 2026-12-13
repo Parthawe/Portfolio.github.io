@@ -965,7 +965,7 @@ export const projects: Project[] = [
     summaryRole: 'Co-creator with Aarya Bansal of the motorized slider board, its system logic, and the exhibition interaction.',
     summaryTeam: 'Physical-computing project at NYU ITP, co-built with Aarya Bansal.',
     summaryTimeline: '2023',
-    summaryOutcome: 'Built an embodied system where changing one priority physically affected the others, making the invisible trade-off legible.',
+    summaryOutcome: 'Built an embodied system where changing one priority physically moves the others.',
     summaryStats: [
       { label: 'Medium', value: 'Motor sliders' },
       { label: 'Interaction', value: 'Coupled sliders' },
