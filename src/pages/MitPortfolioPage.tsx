@@ -30,6 +30,7 @@ type MitGroup = {
   id: string
   name: string
   heading: string
+  studyImage: { src: string, alt: string }
   intro: string
   guide: string
   nextLabel?: string
@@ -45,6 +46,7 @@ const groups: MitGroup[] = [
     id: 'future-sketches',
     name: 'Future Sketches',
     heading: 'Tools for learning by making',
+    studyImage: { src: '/Assets/Projects/Enigma/photos/neuron-closeup.webp', alt: 'Close-up of the lights in Enigma’s neural network sculpture' },
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU, I was a graduate assistant for 100 Days of Making, Interaction as Art Medium, Applications and Physical Computing.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
     nextLabel: 'What I’d make here',
@@ -76,6 +78,7 @@ const groups: MitGroup[] = [
     id: 'critical-matter',
     name: 'Critical Matter',
     heading: 'What an object makes people believe',
+    studyImage: { src: '/Assets/Projects/black-hole-assets/gravitational-lensing.jpg', alt: 'Physical model of gravitational lensing from the Black Hole exhibit' },
     intro: 'A black hole model borrows the authority of physics. Shuffle has none, only our picture of a week, which leaves out every week unlike ours. Yet when a motor moves a slider for you, that opinion can start to feel like a fact.',
     guide: 'https://www.media.mit.edu/groups/critical-matter/applicant-information/',
     next: 'Two Shuffle boards would carry the same rule: on one, motors move the sliders; on the other, the change appears only as numbers. I’d ask each person whether the rule fits their own week, and compare the answers.',
@@ -104,6 +107,7 @@ const groups: MitGroup[] = [
     id: 'tangible-media',
     name: 'Tangible Media',
     heading: 'Exploring a physical model together',
+    studyImage: { src: '/Assets/Projects/Shuffle/photos/hand-sliding.jpg', alt: 'A hand moving the Food slider on the original Shuffle board' },
     intro: 'Shuffle makes a tradeoff something you can feel, but its rule stays hidden in code. Tangible Media’s inTouch let two people feel each other through a shared object; Shuffle carries a rule two people could disagree about.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
     next: 'Two strangers with different weeks would share one board and agree on one rule to change. I’d record who holds a slider, who lets go first and which rule they choose. Our board can’t feel a hand holding back; building that sensing is the engineering I want to learn.',
@@ -169,10 +173,10 @@ export default function MitPortfolioPage() {
               <div className="crypto-hero-copy">
                 <p className="ch-eyebrow crypto-hero-eyebrow">
                   <i className="ch-eyebrow-dot" aria-hidden="true" />
-                  Portfolio · Fall 2027
+                  MIT Media Lab · Fall 2027
                 </p>
                 <p className="crypto-hero-number">Parth Pawar</p>
-                <h1 className="crypto-hero-title"><span>Selected work</span> <em>for MIT Media Lab</em></h1>
+                <h1 className="crypto-hero-title"><span>Ideas you can</span> <em>hold</em></h1>
                 <p className="crypto-hero-description">{researchQuestion}</p>
                 <ul className="crypto-hero-tags" aria-label="Areas of work">
                   <li>Creative coding</li>
@@ -232,30 +236,40 @@ export default function MitPortfolioPage() {
               })}
             </ul>
           </section>
-          <section className="mit-groups" aria-label="Research directions">
-            {groups.map(group => (
-              <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
-                <header className="mit-group-heading">
-                  <p className="mit-kicker">{group.name}</p>
-                  <h2 id={`${group.id}-heading`}>{group.heading}</h2>
-                </header>
-                {group.projects.map(project => (
-                  <p key={project.name}>{project.description}</p>
-                ))}
-                <details className="mit-next">
-                  <summary>{group.nextLabel ?? 'Proposed study'}</summary>
-                  <p>{group.intro}</p>
-                  <p>{group.next}</p>
-                  {group.supporting && (
-                    <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
-                  )}
-                  {group.id === 'future-sketches' && (
-                    <Link className="mit-action" to="/about#experience">See my teaching experience <span aria-hidden="true">↗</span></Link>
-                  )}
-                  <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
-                </details>
-              </section>
-            ))}
+          <section className="mit-groups" aria-labelledby="mit-research-heading">
+            <h2 className="lp-section-label" id="mit-research-heading">Research directions</h2>
+            <div className="mit-study-grid">
+              {groups.map(group => {
+                const project = group.projects[0]
+                return (
+                  <section className="mit-study-card" key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
+                    <Link className="mit-study-cover" to={project.to} aria-label={`Watch ${project.name}`}>
+                      <img src={group.studyImage.src} alt={group.studyImage.alt} loading="lazy" decoding="async" />
+                      <span>{project.name} <span aria-hidden="true">↗</span></span>
+                    </Link>
+                    <div className="mit-study-body">
+                      <header className="mit-group-heading">
+                        <p className="mit-kicker">{group.name}</p>
+                        <h3 id={`${group.id}-heading`}>{group.heading}</h3>
+                      </header>
+                      <details className="mit-next">
+                        <summary>{group.nextLabel ?? 'Proposed study'}</summary>
+                        <p>{project.description}</p>
+                        <p>{group.intro}</p>
+                        <p>{group.next}</p>
+                        {group.supporting && (
+                          <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
+                        )}
+                        {group.id === 'future-sketches' && (
+                          <Link className="mit-action" to="/about#experience">See my teaching experience <span aria-hidden="true">↗</span></Link>
+                        )}
+                        <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
+                      </details>
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
             <section id="industry" aria-labelledby="industry-heading">
               <header className="mit-group-heading">
                 <p className="mit-kicker">Industry</p>

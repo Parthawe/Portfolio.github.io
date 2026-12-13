@@ -142,3 +142,73 @@
   border-radius: var(--radius-md);
   object-fit: contain;
 }
+
+.mit-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.mit-study-card {
+  min-width: 0;
+  border: 1px solid var(--ink-15);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.mit-study-cover {
+  display: block;
+  position: relative;
+  color: white;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.mit-study-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: inherit;
+  background: var(--ink-08);
+}
+
+.mit-study-cover > span {
+  position: absolute;
+  inset: auto auto var(--space-2) var(--space-2);
+  padding: .3rem .6rem;
+  background: #171717;
+  border-radius: var(--radius-pill);
+  font: 600 var(--text-xs)/1.4 var(--mono);
+}
+
+.mit-study-cover:hover > span { text-decoration: underline; }
+
+.mit-study-body { padding: var(--space-4); }
+
+.mit-study-card h3 {
+  margin: 0;
+  min-height: 2.2em;
+  font: 400 clamp(1.45rem, 2.4vw, 1.9rem)/1.1 var(--serif);
+  text-wrap: balance;
+}
+
+.mit-study-card .mit-next {
+  padding: var(--space-2) 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink-15);
+  border-radius: 0;
+  background: transparent;
+}
+.mit-study-card summary {
+  min-height: 44px;
+  align-content: center;
+}
+.mit-study-card .mit-supporting h3 { min-height: 0; font: 600 var(--text-sm)/1.4 var(--sans); }
+.mit-study-card .mit-supporting ul { grid-template-columns: 1fr; }
+.mit-groups > #industry { margin-top: var(--space-6); }
+
+@media (max-width: 720px) {
+  .mit-study-grid { grid-template-columns: 1fr; }
+  .mit-study-card h3 { min-height: 0; }
+}
