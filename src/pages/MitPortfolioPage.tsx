@@ -32,6 +32,7 @@ type MitGroup = {
   id: string
   name: string
   heading: string
+  contribution: string
   studyImage: { src: string, alt: string }
   intro: string
   guide: string
@@ -48,6 +49,7 @@ const groups: MitGroup[] = [
     id: 'future-sketches',
     name: 'Future Sketches',
     heading: 'Tools for learning by making',
+    contribution: 'I built Enigma’s 200-light sculpture to show how a neural network reads letters.',
     studyImage: { src: '/Assets/Projects/Enigma/photos/neuron-closeup.webp', alt: 'Close-up of the lights in Enigma’s neural network sculpture' },
     intro: 'I make tools that let people change an input and see what it does. For a lecturer interview at the University of Maryland, I taught “Tangible Thinking,” an Arduino lesson connecting abstract ideas with physical interaction. At NYU, I was a graduate assistant for 100 Days of Making, Interaction as Art Medium, Applications and Physical Computing.',
     guide: 'https://www.media.mit.edu/groups/future-sketches/applicant-information/',
@@ -80,6 +82,7 @@ const groups: MitGroup[] = [
     id: 'critical-matter',
     name: 'Critical Matter',
     heading: 'What an object makes people believe',
+    contribution: 'I designed and fabricated five black hole models from Saee Joshi’s mathematics.',
     studyImage: { src: '/Assets/Projects/black-hole-assets/gravitational-lensing.jpg', alt: 'Physical model of gravitational lensing from the Black Hole exhibit' },
     intro: 'A black hole model borrows the authority of physics. Shuffle has none, only our picture of a week, which leaves out every week unlike ours. Yet when a motor moves a slider for you, that opinion can start to feel like a fact.',
     guide: 'https://www.media.mit.edu/groups/critical-matter/applicant-information/',
@@ -109,6 +112,7 @@ const groups: MitGroup[] = [
     id: 'tangible-media',
     name: 'Tangible Media',
     heading: 'Exploring a physical model together',
+    contribution: 'Aarya Bansal and I built Shuffle’s board with eight motorized sliders.',
     studyImage: { src: '/Assets/Projects/Shuffle/photos/hand-sliding.jpg', alt: 'A hand moving the Food slider on the original Shuffle board' },
     intro: 'Shuffle makes a tradeoff something you can feel, but its rule stays hidden in code. Tangible Media’s inTouch let two people feel each other through a shared object; Shuffle carries a rule two people could disagree about.',
     guide: 'https://www.media.mit.edu/groups/tangible-media/applicant-information/',
@@ -262,6 +266,7 @@ export default function MitPortfolioPage() {
                       <header className="mit-group-heading">
                         <p className="mit-kicker">{group.name}</p>
                         <h3 id={`${group.id}-heading`}>{group.heading}</h3>
+                        <p>{group.contribution}</p>
                       </header>
                       <details className="mit-next" id={`${group.id}-study`}>
                         <summary>{group.nextLabel ?? 'Proposed study'}</summary>
