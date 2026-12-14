@@ -1,3 +1,4 @@
+import { useMitNavigation } from '../hooks/useMitNavigation'
 import { Link } from 'react-router-dom'
 import mitPortfolio from '../data/mitPortfolio.json'
 import Footer from '../components/Footer'
@@ -164,11 +165,13 @@ function SupportingList({ label, title, items }: { label: string, title?: string
 }
 
 export default function MitPortfolioPage() {
+  const { main, rememberPosition } = useMitNavigation()
+
   return (
     <>
       <Nav />
       <div className="category-page mit-portfolio" data-preserve-copy>
-        <main id="main-content" className="wrap" tabIndex={-1}>
+        <main id="main-content" className="wrap" tabIndex={-1} ref={main} onClickCapture={rememberPosition}>
           <header className="ch ch--landing ch--crypto ch--mit">
             <div className="ch-copy">
               <div className="crypto-hero-copy">
@@ -178,6 +181,9 @@ export default function MitPortfolioPage() {
                 </p>
                 <h1 className="crypto-hero-title"><span>Ideas you can</span> <em>hold</em></h1>
                 <p className="crypto-hero-description">{researchQuestion}</p>
+                <Link to={groups[0].projects[0].to} className="ch-work-link mit-mobile-feature">
+                  Watch Enigma <span aria-hidden="true">↗</span>
+                </Link>
                 <ul className="crypto-hero-tags" aria-label="Areas of work">
                   <li>Creative coding</li>
                   <li>Physical models</li>
@@ -247,7 +253,7 @@ export default function MitPortfolioPage() {
               {groups.map(group => {
                 const project = group.projects[0]
                 return (
-                  <section className="mit-study-card" key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`}>
+                  <section className="mit-study-card" key={group.id} id={group.id} tabIndex={-1} aria-labelledby={`${group.id}-heading`}>
                     <Link className="mit-study-cover" to={project.to} aria-label={`Watch ${project.name}`}>
                       <img src={group.studyImage.src} alt={group.studyImage.alt} loading="lazy" decoding="async" />
                       <span>{project.name} <span aria-hidden="true">↗</span></span>
@@ -257,7 +263,7 @@ export default function MitPortfolioPage() {
                         <p className="mit-kicker">{group.name}</p>
                         <h3 id={`${group.id}-heading`}>{group.heading}</h3>
                       </header>
-                      <details className="mit-next">
+                      <details className="mit-next" id={`${group.id}-study`}>
                         <summary>{group.nextLabel ?? 'Proposed study'}</summary>
                         <p>{project.description}</p>
                         <p>{group.intro}</p>
@@ -275,12 +281,12 @@ export default function MitPortfolioPage() {
                 )
               })}
             </div>
-            <section id="industry" aria-labelledby="industry-heading">
+            <section id="industry" tabIndex={-1} aria-labelledby="industry-heading">
               <header className="mit-group-heading">
                 <p className="mit-kicker">Industry</p>
                 <h2 id="industry-heading">Designing so no one is left confused</h2>
               </header>
-              <details className="mit-next">
+              <details className="mit-next" id="industry-study">
                 <summary>Industry experience</summary>
                 <p>As Lead Product Designer at TransFi, I designed how people buy and sell cryptocurrency. As Head of Design at Mentra Labs, I designed interfaces for AI smart glasses. There, a confused user was a failure. At the Media Lab, I want to study what people do with the questions an object leaves them.</p>
                 <Link className="mit-action" to="/about#experience">

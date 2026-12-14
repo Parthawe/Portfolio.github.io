@@ -168,8 +168,8 @@ export default function RootLayout() {
     // Their query-string history entries must not reset the reading position.
     const preserveProcessPosition = location.pathname.startsWith('/process/') && previous?.pathname === location.pathname && previous.hash === location.hash;
     if (!preserveProcessPosition) clearBodyScrollLocks();
-    // Guidelines resolves its topic and section from the fragment before scrolling.
-    if (isGuidelinesRoute) return;
+    // These routes resolve their own anchors and reading position.
+    if (isGuidelinesRoute || isMitRoute) return;
     const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
     const top = preserveProcessPosition ? window.scrollY : navigationType === 'POP' ? scrollPositions.get(location.key) ?? 0 : 0;
@@ -195,7 +195,7 @@ export default function RootLayout() {
       cancelAnimationFrame(frame);
       history.scrollRestoration = previousRestoration;
     };
-  }, [location.key, location.pathname, location.hash, navigationType, isGuidelinesRoute]);
+  }, [location.key, location.pathname, location.hash, navigationType, isGuidelinesRoute, isMitRoute]);
 
   // Rulers change page padding and fixed-control offsets. Apply the saved
   // preference in the commit, before the route's first visible frame.

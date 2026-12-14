@@ -251,3 +251,27 @@
 .mit-archive-progress p { margin: 0; }
 .mit-archive-progress button { min-height: 44px; color: var(--ink); cursor: pointer; }
 .mit-archive-progress { overflow-anchor: none; }
+
+.ch--mit .mit-mobile-feature { display: none; }
+
+@media (max-width: 768px) {
+  .ch--crypto.ch--mit .ch-copy { padding-top: clamp(8rem, 34vw, 11rem); }
+  .ch--crypto.ch--mit .ch-3d--side {
+    left: 50%;
+    right: auto;
+    width: clamp(7rem, 31vw, 10.5rem);
+    translate: -50% 0;
+  }
+
+  .ch--mit .mit-mobile-feature {
+    display: inline-flex;
+    min-height: 44px;
+    margin-top: var(--space-3);
+    border-color: var(--crypto-violet);
+    background: var(--crypto-violet);
+    color: var(--surface);
+  }
+  .ch--mit .mit-mobile-feature:hover {
+    background: color-mix(in srgb, var(--crypto-violet) 85%, var(--ink));
+  }
+}
