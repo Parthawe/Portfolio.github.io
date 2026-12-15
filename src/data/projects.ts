@@ -1347,7 +1347,7 @@ export const projects: Project[] = [
     summaryRole: 'Designed and fabricated the full set of physical models, interactives, and exhibition-ready storytelling surfaces.',
     summaryTeam: 'Built with applied mathematics collaboration from Saee Joshi and mentorship from Jeffrey J Feddersen.',
     summaryTimeline: '2025',
-    summaryOutcome: 'Turned five astrophysics concepts into tangible experiences for museum exhibition, making time dilation, lensing, and mergers legible through form.',
+    summaryOutcome: 'Turned five astrophysics concepts into tangible models, shown at the Horological Society of New York, making time dilation, lensing, and mergers legible through form.',
     summaryImage: '/Assets/Projects/black-hole-assets/time-trap.jpg',
     summaryImageAlt: 'Black Hole installation showing the time dilation physical model.',
     summaryStats: [
