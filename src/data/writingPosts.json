@@ -1,0 +1,143 @@
+{
+  "title": "Writing",
+  "description": "Notes on making physical work, from a revolving stage in Pune to interactive installations at NYU ITP.",
+  "posts": [
+    {
+      "slug": "the-omakase",
+      "subject": "The Omakase",
+      "title": "When a button tells you what to do",
+      "description": "How we made color part of a two-player sushi arcade game, from the shared screen to the buttons under your hands.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/the-omakase/photos/play-dark-buttons-screen.webp",
+        "alt": "Players’ hands on glowing arcade buttons beneath The Omakase game screen",
+        "width": 1550,
+        "height": 2324
+      },
+      "projects": [
+        {
+          "slug": "the-omakase",
+          "title": "The Omakase"
+        }
+      ]
+    },
+    {
+      "slug": "firodia-karandak",
+      "subject": "Firodia Karandak",
+      "title": "The stage turned while the actors kept talking",
+      "description": "Two things I made for Firodia Karandak in Pune, and what they taught me about building for a live audience.",
+      "minutes": 3,
+      "cover": {
+        "src": "/Assets/Projects/RevolvingStage/photos/stage-vs-render.png",
+        "alt": "The built shopfront with two actors, beside the design render",
+        "width": 1338,
+        "height": 603
+      },
+      "projects": [
+        {
+          "slug": "revolving-stage",
+          "title": "Revolving Stage"
+        },
+        {
+          "slug": "sculpture",
+          "title": "Sculpture"
+        }
+      ]
+    },
+    {
+      "slug": "jugalbandi-itp",
+      "subject": "Jugalbandi",
+      "title": "What does a machine sound like when it answers?",
+      "description": "A build note from Jugalbandi, the acoustic duet I made at NYU ITP.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/Jugalbandi/Photos/538A3938_nsquare_23.webp",
+        "alt": "Original photograph of the Hexa-18 controller",
+        "width": 2400,
+        "height": 1599
+      },
+      "projects": [
+        {
+          "slug": "jugalbandi",
+          "title": "Jugalbandi"
+        }
+      ]
+    },
+    {
+      "slug": "enigma",
+      "subject": "Enigma",
+      "title": "A letter, traced through light",
+      "description": "Building Enigma, a 200-light sculpture that lets you follow a handwritten letter through a neural network.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/Enigma/photos/full-sculpture-wide.webp",
+        "alt": "The original Enigma sculpture with stepped rows of lights, exposed wires, and the alphabet above them",
+        "width": 1321,
+        "height": 881
+      },
+      "projects": [
+        {
+          "slug": "enigma",
+          "title": "Enigma"
+        }
+      ]
+    },
+    {
+      "slug": "black-hole",
+      "subject": "Black Hole",
+      "title": "Five ways to make a black hole visible",
+      "description": "What happened when I had to explain five ideas about black holes with clocks, fabric, a lens, and things I could build.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/black-hole-assets/time-trap.jpg",
+        "alt": "Two clocks sit on a dark platform beside a black sphere",
+        "width": 1280,
+        "height": 720
+      },
+      "projects": [
+        {
+          "slug": "black-hole",
+          "title": "Black Hole"
+        }
+      ]
+    },
+    {
+      "slug": "shuffle",
+      "subject": "Shuffle",
+      "title": "Move one slider and the others move",
+      "description": "The motorized board Aarya Bansal and I made to give the tradeoffs of student life a physical form.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/Shuffle/photos/hand-sliding.jpg",
+        "alt": "A hand on the Food slider of the original Shuffle board",
+        "width": 2000,
+        "height": 1333
+      },
+      "projects": [
+        {
+          "slug": "shuffle",
+          "title": "Shuffle"
+        }
+      ]
+    },
+    {
+      "slug": "why-the-sea-is-salt",
+      "subject": "Why the Sea is Salt",
+      "title": "The story left salt on the table",
+      "description": "How Audrey Oh and I used a mill and a slider to give a folktale a consequence you could see.",
+      "minutes": 2,
+      "cover": {
+        "src": "/Assets/Projects/sea-of-salt/photos/overview.webp",
+        "alt": "A white salt mill sits on a dark platform scattered with salt",
+        "width": 2400,
+        "height": 1600
+      },
+      "projects": [
+        {
+          "slug": "sea-of-salt",
+          "title": "Why the Sea is Salt"
+        }
+      ]
+    }
+  ]
+}

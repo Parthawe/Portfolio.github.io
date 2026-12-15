@@ -1,4 +1,5 @@
 import mitPortfolio from '../data/mitPortfolio.json'
+import writing from '../data/writingPosts.json'
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import { categories } from '../data/categories'
@@ -64,6 +65,8 @@ interface RouteMeta {
   type: 'website' | 'article'
   robots: string
   imageAlt?: string
+  imageWidth?: number
+  imageHeight?: number
   schema?: Record<string, unknown>
 }
 
@@ -117,6 +120,31 @@ function getHomeSchema() {
 function getRouteMeta(pathname: string): RouteMeta {
   const url = pathname === '/' ? SITE_URL : `${SITE_URL}${pathname}`
   const robots = (NOINDEX_ROUTES.has(pathname) || pathname.startsWith('/experience-preview')) ? 'noindex, nofollow' : 'index, follow'
+
+  if (pathname === '/writing') {
+    return {
+      title: `${writing.title} · Parth Pawar`,
+      description: writing.description,
+      image: toAbsoluteUrl(DEFAULT_IMAGE),
+      url,
+      type: 'website',
+      robots,
+    }
+  }
+  const post = writing.posts.find(item => pathname === `/writing/${item.slug}`)
+  if (post) {
+    return {
+      title: `${post.title} · Parth Pawar`,
+      description: post.description,
+      image: toAbsoluteUrl(post.cover.src),
+      imageAlt: post.cover.alt,
+      imageWidth: post.cover.width,
+      imageHeight: post.cover.height,
+      url,
+      type: 'article',
+      robots,
+    }
+  }
 
   if (pathname === '/process' || pathname.startsWith('/process/')) {
     const project = getProject(pathname.split('/')[2] || '')
@@ -449,8 +477,8 @@ export default function RouteSeo() {
       <meta property="og:description" content={meta.description} />
       <meta property="og:image" content={meta.image} />
       <meta property="og:image:alt" content={meta.imageAlt || DEFAULT_OG_IMAGE_ALT} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content={String(meta.imageWidth ?? 1200)} />
+      <meta property="og:image:height" content={String(meta.imageHeight ?? 630)} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />

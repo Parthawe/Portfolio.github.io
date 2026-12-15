@@ -18,6 +18,8 @@ const indexHtml = readFileSync(indexPath, 'utf8')
 const siteOrigin = 'https://designwhich.works'
 const defaultDescription = 'Portfolio of Parth Pawar, a Product Designer crafting trusted systems across AI wearables, fintech, civic tools, design engineering, and physical interaction.'
 const mitPortfolio = JSON.parse(readFileSync(join(root, 'src/data/mitPortfolio.json'), 'utf8'))
+const writing = JSON.parse(readFileSync(join(root, 'src/data/writingPosts.json'), 'utf8'))
+const writingRoutes = ['writing', ...writing.posts.map(post => `writing/${post.slug}`)]
 const routeLabels = new Map([
   ['after-hours', 'After Hours'],
   ['work', 'Work'],
@@ -201,6 +203,9 @@ function withRouteMeta(html, route, { noindex = false } = {}) {
   output = replaceMeta(output, 'property', 'og:title', title)
   output = replaceMeta(output, 'property', 'og:description', description)
   output = replaceMeta(output, 'property', 'og:url', url)
+  if (canonicalRoute.startsWith('writing/')) {
+    output = replaceMeta(output, 'property', 'og:type', 'article')
+  }
   output = replaceMeta(output, 'name', 'twitter:title', title)
   output = replaceMeta(output, 'name', 'twitter:description', description)
   const socialPreview = routeSocialPreviews.get(canonicalRoute)
@@ -239,6 +244,23 @@ const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     }
   })
   .filter(Boolean)
+routeLabels.set('writing', writing.title)
+routeDescriptions.set('writing', writing.description)
+for (const post of writing.posts) {
+  const route = `writing/${post.slug}`
+  routeLabels.set(route, post.title)
+  routeDescriptions.set(route, post.description)
+  routeSocialPreviews.set(route, {
+    image: post.cover.src,
+    alt: post.cover.alt,
+    width: post.cover.width,
+    height: post.cover.height,
+  })
+}
+const writingSitemapEntries = writingRoutes
+  .filter(route => !sitemapRoutes.includes(route))
+  .map(route => `  <url><loc>${siteOrigin}/${route}</loc></url>`)
+writeFileSync(join(distDir, 'sitemap.xml'), sitemap.replace('</urlset>', [...writingSitemapEntries, '</urlset>'].join('\n')))
 const processSlugs = [...readFileSync(join(root, 'src/data/projectRoutes.ts'), 'utf8').matchAll(/slug: '([^']+)'/g)].map(match => match[1])
 routeLabels.set('process', 'References & process')
 routeDescriptions.set('process', 'Public project artifacts, influences, experiments, alternatives, and design decisions.')
@@ -258,6 +280,7 @@ const routes = [...new Set([
   'mit',
   'accessibility',
   'notes',
+  ...writingRoutes,
   'book',
   'graveyard',
   'studio',

@@ -10,6 +10,7 @@ import FigmaSelect from '../FigmaSelect'
 import { useDeferredMount } from '../../hooks/useDeferredMount'
 import { getProject } from '../../data/projects'
 import { projectReadingPaths } from '../../data/projectReadingPaths'
+import writing from '../../data/writingPosts.json'
 import { isLowPowerDevice } from '../../utils/performance'
 import {
   projectTimelineMilestones,
@@ -117,6 +118,12 @@ export default function ProjectHeader({
   const currentSlug = location.pathname.split('/').filter(Boolean).pop() ?? ''
   useProjectMediaPause(currentSlug)
   const readingPath = projectReadingPaths[currentSlug]
+  const essay = writing.posts.find(post => post.projects.some(item => item.slug === currentSlug))
+  const essayLink = essay && (
+    <Link className="glass-action" to={`/writing/${essay.slug}`} aria-label={`Read the essay: ${essay.title}`}>
+      Read the essay <span aria-hidden="true">↗</span>
+    </Link>
+  )
   const project = getProject(currentSlug)
   const story = project?.storyline
   const resolvedHeroImage =
@@ -242,6 +249,7 @@ export default function ProjectHeader({
           <Link className="glass-action" to={backLink}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>{backLabel}</Link>
           <div className="proj-reading-destinations">
             {project && <Link className="glass-action" to={`/process/${encodeURIComponent(currentSlug)}`}>References &amp; process ↗</Link>}
+            {essayLink}
             <a className="glass-action" href="#project-overview">{readingPath ? 'Overview' : 'Project overview'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 14 7 7 7-7M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
             {readingPath && <a href={`#${readingPath.id}`} onClick={event => followProjectSection(event, readingPath.id)} className="proj-reading-evidence glass-action">{readingPath.label}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 14 7 7 7-7M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
           </div>
@@ -351,6 +359,7 @@ export default function ProjectHeader({
     <div className="wrap project-header">
       <div className="proj-back">
         {project && <Link className="glass-action" to={`/process/${encodeURIComponent(currentSlug)}`}>References &amp; process ↗</Link>}
+        {essayLink}
         <Link to={backLink} className="back-link figma-hover">
           &larr; {backLabel}
           <FigmaSelect />

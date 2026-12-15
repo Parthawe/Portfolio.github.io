@@ -73,13 +73,14 @@ export default function RootLayout() {
   const isStudioRoute = location.pathname === '/studio';
   const isGuidelinesRoute = /^\/guidelines\/?$/.test(location.pathname);
   const isMitRoute = /^\/mit\/?$/.test(location.pathname);
+  const isWritingRoute = /^\/writing(?:\/|$)/.test(location.pathname);
   const isUtilityRoute = location.pathname === '/book' || location.pathname === '/graveyard' || /^\/links\/?$/.test(location.pathname);
   const enablePortfolioInteractions = !isStudioRoute && !isUtilityRoute;
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)', true);
   const coarsePointer = useMediaQuery('(hover: none), (pointer: coarse)');
   const desktopCanvas = useMediaQuery('(min-width: 769px)', true);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const enableFinePointerEffects = enablePortfolioInteractions && finePointer && !prefersReducedMotion;
+  const enableFinePointerEffects = enablePortfolioInteractions && !isWritingRoute && finePointer && !prefersReducedMotion;
   const enableHandTracker = enableFinePointerEffects && !coarsePointer;
   const enableFigmaChrome = !isUtilityRoute && !coarsePointer;
   const handTrackerReady = useDeferredMount(enableHandTracker, { timeout: 9000, delayMs: 5200 })
@@ -443,7 +444,7 @@ export default function RootLayout() {
       >
         <Outlet />
       </div>
-      {enablePortfolioInteractions && !isMitRoute && <PortfolioChat cursorAvailable={enableFinePointerEffects && desktopCanvas && !coarsePointer} />}
+      {enablePortfolioInteractions && !isMitRoute && !isWritingRoute && <PortfolioChat cursorAvailable={enableFinePointerEffects && desktopCanvas && !coarsePointer} />}
       <Lightbox />
       {enableFinePointerEffects && desktopCanvas && !coarsePointer && <Suspense fallback={null}><CollaboratorCursor /></Suspense>}
       {/* AmbientAudio moved to Nav */}

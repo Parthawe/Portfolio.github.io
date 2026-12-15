@@ -88,6 +88,8 @@ const AboutPage = lazy(() => import('./pages/AboutPage'))
 const MitPortfolioPage = lazy(() => import('./pages/MitPortfolioPage'))
 const LinksPage = lazy(() => import('./pages/LinksPage'))
 const NotesPage = lazy(() => import('./pages/NotesPage'))
+const WritingIndexPage = lazy(() => import('./pages/WritingPage'))
+const WritingArticlePage = lazy(() => import('./pages/WritingPage').then(page => ({ default: page.WritingArticlePage })))
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
 const CategoryPage = lazy(() => import('./pages/CategoryPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
@@ -178,8 +180,8 @@ export default function App() {
           <Route path="/process/:slug" element={<ProcessLibraryPage />} />
           {/* Misc pages */}
           <Route path="/playbook" element={<PlaybookPage />} />
-          <Route path="/writing" element={<NotFoundPage />} />
-          <Route path="/writing/:slug" element={<NotFoundPage />} />
+          <Route path="/writing" element={<WritingIndexPage />} />
+          <Route path="/writing/:slug" element={<WritingArticlePage />} />
           <Route path="/book" element={<BookPage />} />
           <Route path="/graveyard" element={<GraveyardPage />} />
           <Route path="/studio" element={<StudioPage />} />

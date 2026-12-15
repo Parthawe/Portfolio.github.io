@@ -142,6 +142,7 @@ export default function Nav() {
           <div className="nav-left-pill surface-glass figma-hover">
             <Link to="/" className="nav-logo figma-hover" aria-label="Parth Pawar, home">Parth<FigmaSelect /></Link>
             <Link to="/work" data-label="Work" className={`pill-link nav-pill-link figma-hover${isWorkContext ? ' active' : ''}`}><span className="nav-pill-link__label">Work</span><FigmaSelect /></Link>
+            <Link to="/writing" data-label="Writing" aria-current={isWriting ? 'location' : undefined} className={`pill-link nav-pill-link figma-hover${isWriting ? ' active' : ''}`}><span className="nav-pill-link__label">Writing</span><FigmaSelect /></Link>
             <Link to="/about" data-label="About" className={`pill-link nav-pill-link figma-hover${isAbout ? ' active' : ''}`}><span className="nav-pill-link__label">About</span><FigmaSelect /></Link>
             <FigmaSelect />
           </div>
@@ -255,6 +256,7 @@ export default function Nav() {
         <CompactSheet title="Site navigation" id="mobile-navigation" onClose={closeMenu} returnFocus={toggleRef.current}>
           <ul className="mobile-nav-links">
             <li><Link to="/work" onClick={closeMenu}>Work</Link></li>
+            <li><Link to="/writing" aria-current={isWriting ? 'location' : undefined} onClick={closeMenu}>Writing</Link></li>
             <li><Link to="/about" onClick={closeMenu}>About</Link></li>
             <li><a href={`mailto:${CONTACT_EMAIL}`} onClick={closeMenu}>Let's Talk</a></li>
           </ul>
