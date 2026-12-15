@@ -26,6 +26,7 @@ type MitSupportingProject = {
   description: string
   /** Omit when the project has no public page yet; the entry then renders without a link. */
   to?: string
+  photoAlt?: string
 }
 
 type MitGroup = {
@@ -98,11 +99,13 @@ const groups: MitGroup[] = [
     supporting: [
       {
         name: 'KeyData',
+        photoAlt: 'Raised keyboard keys beside the 3D-printed data sculpture',
         image: '/Assets/Projects/Keyboard/photos/keyboard-data-hero.webp',
         description: 'A 2024 study that turned fourteen measurements of keyboards into 3D-printed objects.',
       },
       {
         name: 'Swans at Sunset',
+        photoAlt: 'Paper swans mounted on the installation wall',
         image: '/Assets/Projects/swans-at-sunset/photos/wall.webp',
         description: 'Paper swans whose wings beat faster as a visitor comes closer.',
       },
@@ -136,7 +139,7 @@ const groups: MitGroup[] = [
         name: 'The Omakase',
         image: '/Assets/mockups/projects/the-omakase_16x9.webp',
         description: 'Two players share one arcade cabinet with custom controllers.',
-        to: '/the-omakase',
+        to: '/the-omakase#cs-play',
       },
     ],
   },
@@ -159,7 +162,10 @@ function SupportingList({ label, title, items }: { label: string, title?: string
             <li key={project.name}>
               {project.to
                 ? <Link to={project.to}>{body}</Link>
-                : <div className="mit-supporting__item">{body}</div>}
+                : <details className="mit-photo-study">
+                    <summary className="mit-supporting__item">{body}<span>View photograph</span></summary>
+                    <img src={project.image} alt={project.photoAlt ?? project.name} loading="lazy" />
+                  </details>}
             </li>
           )
         })}
@@ -273,14 +279,14 @@ export default function MitPortfolioPage() {
                         <p>{project.description}</p>
                         <p>{group.intro}</p>
                         <p>{group.next}</p>
-                        {group.supporting && (
-                          <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
-                        )}
                         {group.id === 'future-sketches' && (
                           <Link className="mit-action" to="/about#experience">See my teaching experience <span aria-hidden="true">↗</span></Link>
                         )}
                         <a className="mit-action" href={group.guide}>{group.name} applicant information <span aria-hidden="true">↗</span></a>
                       </details>
+                      {group.supporting && (
+                        <SupportingList label={`Supporting work for ${group.name}`} title="Supporting work" items={group.supporting} />
+                      )}
                     </div>
                   </section>
                 )

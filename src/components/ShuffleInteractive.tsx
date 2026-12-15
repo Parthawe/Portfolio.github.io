@@ -1,8 +1,10 @@
+import ExperienceBoundary from './ExperienceBoundary'
+import { useInView } from '../hooks/useInView'
 import PortfolioSlider from './PortfolioSlider'
-import { lazy, Suspense, useCallback, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useThemeMode } from '../hooks/useThemeMode'
 import { usePrefersReduced } from '../hooks/usePrefersReduced'
-import { initValues, KEYS, propagate, type Key } from './shuffle/model'
+import { initValues, KEYS, RELATIONS, propagate, type Key } from './shuffle/model'
 import './shuffle/shuffle.css'
 
 const ShuffleScene = lazy(() => import('./shuffle/ShuffleScene'))
@@ -15,6 +17,11 @@ export default function ShuffleInteractive() {
   const [viewRevision, setViewRevision] = useState(0)
   const [active, setActive] = useState<Key | null>(null)
   const [failed, setFailed] = useState(false)
+  const [stage, nearby] = useInView(0, '400px')
+  const [started, setStarted] = useState(false)
+  useEffect(() => { if (nearby) setStarted(true) }, [nearby])
+  const linked = RELATIONS.filter(([source]) => source === active)
+    .map(([, target]) => target.toLowerCase() + ' ' + Math.round(values[target])).join(' · ')
   const reduced = usePrefersReduced()
   const dark = useThemeMode()
   const change = useCallback((key: Key, value: number) => {
@@ -37,23 +44,24 @@ export default function ShuffleInteractive() {
     <div className="shuffle-object" data-shuffle-theme={dark ? 'dark' : 'light'}>
       <div className="shuffle-toolbar">
         <p>Explore the board</p>
-        <div className="shuffle-views glass-segments" role="group" aria-label="Board view">
+        {!failed && <div className="shuffle-views glass-segments" role="group" aria-label="Board view">
           {(['Studio', 'Overhead', 'Construction', 'Room'] as const).map(item => (
             <button key={item} aria-pressed={view === item} onClick={() => { setView(item); setViewRevision(value => value + 1) }}>{item}</button>
           ))}
-        </div>
+        </div>}
         <button className="shuffle-reset glass-action" onClick={reset}>Reset</button>
       </div>
-      <div className="shuffle-stage">
-        {failed ? <div className="shuffle-loading" role="status"><p>3D is unavailable in this browser.</p><p>Use the slider controls below to explore the simulation.</p></div> :
+      <div ref={stage} className="shuffle-stage">
+        {failed ? <img src="/Assets/Projects/Shuffle/photos/product-angle.jpg" alt="Original Shuffle board with eight faders" style={{width:'100%',height:'100%',objectFit:'contain'}} /> :
+          started && <ExperienceBoundary onError={() => setFailed(true)}>
           <Suspense fallback={<div className="shuffle-loading" role="status"><span className="shuffle-loading-board" />Loading the 3D board…</div>}>
             <ShuffleScene values={values} view={view} viewRevision={viewRevision} reduced={reduced} dark={dark} onChange={change} onFail={() => setFailed(true)} />
-          </Suspense>}
-        <div className="shuffle-stage-note" aria-hidden="true">{view === 'Construction' ? 'Motorized faders · plywood · metal standoffs' : 'Drag a white cap to change the balance'}</div>
+          </Suspense></ExperienceBoundary>}
+        <div className="shuffle-stage-note" aria-hidden="true">{failed ? 'Original board photograph' : view === 'Construction' ? 'Motorized faders · plywood · metal standoffs' : 'Drag a white cap to change the balance'}</div>
       </div>
       <div className="shuffle-instructions">
-        <p>Drag a cap to adjust it. Drag the board to rotate. Pinch or scroll to zoom.</p>
-        <p className="shuffle-readout" role="status" aria-live="polite">{active ? `${active.toLowerCase()} · ${Math.round(values[active])} / 100` : 'Eight sliders. Connected choices.'}</p>
+        {failed ? <p>3D is unavailable. Use the sliders below to explore the connections.</p> : <p>Drag a cap to adjust it. Drag the board to rotate. Pinch or scroll to zoom.</p>}
+        <p className="shuffle-readout" role="status" aria-live="polite">{active ? `${active.toLowerCase()} · ${Math.round(values[active])} / 100${linked ? " → " + linked : ""}` : 'Eight sliders. Connected choices.'}</p>
       </div>
       <details className="shuffle-controls" open={failed || undefined}>
         <summary>Slider controls <span>Keyboard and touch</span></summary>

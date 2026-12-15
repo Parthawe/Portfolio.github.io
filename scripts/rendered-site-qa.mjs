@@ -7,6 +7,7 @@ const sitemapPath = process.env.QA_SITEMAP_PATH || 'public/sitemap.xml'
 const reportPath = process.env.QA_RENDERED_REPORT_PATH || 'qa-rendered-report.md'
 const concurrency = Math.max(1, Math.min(8, Number(process.env.QA_RENDERED_CONCURRENCY) || 2))
 const extraRoutes = [
+  '/mit',
   '/accessibility',
   '/book',
   '/graveyard',
@@ -146,7 +147,7 @@ async function inspectRoute(browser, route, viewport) {
     if (status >= 400) issues.push(`HTTP ${status}`)
     if (!result.title) issues.push('Document title missing')
     if (/page not found/i.test(result.title)) issues.push('P1: Routable page has a not-found title')
-    const utility = ['/studio', '/book', '/graveyard'].includes(route)
+    const utility = ['/mit', '/studio', '/book', '/graveyard'].includes(route)
     if (!utility && /noindex/.test(result.robots)) issues.push('P1: Public route is noindex')
     if (!utility && !/\bindex\s*,\s*follow\b/.test(result.robots)) issues.push('P1: Public route must explicitly allow index, follow')
     if (utility && !/noindex/.test(result.robots)) issues.push('P1: Utility route lost noindex')

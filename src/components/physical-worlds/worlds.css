@@ -144,3 +144,15 @@
  .experience-preview-page > .experience-intro { font-size:14px; margin-block:12px; }
  .experience-preview-page > .world-evidence { margin-block:12px; }
 }
+.physical-world[data-project="enigma"] .physical-world-loading img {width:100%;height:65%;object-fit:contain}
+@media(max-width:680px){
+  .physical-world[data-project="enigma"] .physical-world-hint {display:none}
+  .physical-world[data-project="enigma"] .world-primary {gap:8px; padding:12px}
+  .physical-world[data-project="enigma"] .world-primary label {width:100%;justify-content:space-between;flex-wrap:wrap}
+  .physical-world[data-project="enigma"] .world-primary button {padding-inline:8px;flex:1}
+}
+.physical-world .enigma-signal-path button {min-height:44px;width:fit-content;border-color:var(--world-rule)}
+.enigma-signal-path button[aria-pressed="true"] {background:var(--world-selected)}
+@media(max-width:680px){
+  .enigma-signal-path li {grid-template-columns:100px minmax(0,1fr);align-items:center}
+}

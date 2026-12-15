@@ -106,9 +106,9 @@ export default function JugalbandiPage() {
         <CsSection title="Follow a call and its answer">
           <CsBody><p>The performer plays Hexa-18. The separate acoustic instruments answer through air, plucked strings, and falling grains. These pairings follow the original project; synchronized sensor and actuator logs are not included.</p></CsBody>
           <ol className="study-explorer__flow">
-            <li><span>Flute · top</span><p>Touch input → robotic flute fingers and air supply.</p></li>
-            <li><span>Tanpura · sides</span><p>Hand movement → servo-driven harp plucks.</p></li>
-            <li><span>Tabla · inside</span><p>Percussive input → eight rotating rainsticks.</p></li>
+            <li><span>Flute · top</span><p>Touch input → robotic flute fingers and air supply.</p><a href="#cs-flute-story">See the flute mechanism ↘</a></li>
+            <li><span>Tanpura · sides</span><p>Hand movement → servo-driven harp plucks.</p><a href="#cs-harp-story">See the harp mechanism ↘</a></li>
+            <li><span>Tabla · inside</span><p>Percussive input → eight rotating rainsticks.</p><a href="#cs-rain-story">See the rainsticks ↘</a></li>
           </ol>
         </CsSection>
 
@@ -123,9 +123,9 @@ export default function JugalbandiPage() {
           <CsBody><p>The Hindustani duet gives the project its name. Hexa-18 is the human-played MIDI instrument; the separate acoustic mechanisms answer the performer. The original performance is the evidence for how those voices sound together.</p></CsBody>
           {experiencePreviewsEnabled&&<p><a className="glass-action" href="/experience-preview/jugalbandi">Play the browser call and response ↗</a></p>}
         </CsSection>
-        <CsExpandPreview expanded={viewMode === 'full'} onExpand={() => setViewMode('full')} sectionIds={['cs-background','cs-instrument','cs-harp-story','cs-process','cs-reflection']} cta="Inspect the instruments and decisions" note="Compare the controller, acoustic mechanisms and their original construction photographs.">
+        <CsExpandPreview expanded={viewMode === 'full'} onExpand={() => setViewMode('full')} sectionIds={['cs-background','cs-instrument','cs-harp-story','cs-flute-story','cs-rain-story','cs-process','cs-reflection']} cta="Inspect the instruments and decisions" note="Compare the controller, acoustic mechanisms and their original construction photographs.">
         <CsSection id="cs-instrument" title="Follow the gesture into its mechanism">
-          <div id="cs-harp-story"><JugalbandiMechanismStudy /></div>
+          <JugalbandiMechanismStudy />
         </CsSection>
         <CsSection id="cs-background" title="The constraints are physical">
           <CsBody><p>A string responds when a pick releases it. A flute needs both an open air path and a stable blowing angle. A rainstick continues sounding as its contents fall. Those differences give each machine its own attack and decay; the same response timing cannot describe all three.</p></CsBody>

@@ -307,19 +307,19 @@
     }
   ],
   "protectedFiles": {
-    "src/pages/projects/ShufflePage.tsx": "86117e3df6499d098a470f7c40cafb959fc500e703560eff1894ccf169356f24",
+    "src/pages/projects/ShufflePage.tsx": "4dd4a456a650e26d403e2707738139f44b6fe48d4cb0b984defaac5e4da1bedc",
     "src/pages/ShuffleSimulationPage.tsx": "2fe068c1d84f9006daa112741a1ad9f064a985bd4f2a4825d30a44e79431454f",
-    "src/components/ShuffleInteractive.tsx": "65d0d8562cb7c2b84fef7ca91c732644e818b8c7d73364105679391d233176c8",
+    "src/components/ShuffleInteractive.tsx": "8c9fe1c4c9fa9118bd9fdc6a20f4ac74fee4184aac5666ace8615754889463d7",
     "public/Assets/captions/shuffle.en.vtt": "5c4f907203d52d89c82b983a5636546595d04b99d7faf6b0aebe46059915fe88",
     "public/Assets/films/shuffle.mp4": "ac9ba5490a8b3a332677d265aedc0c3d53ce6a9f82e9aee3cdd4b00cdb5a02d1",
     "src/data/projectFilmCaptions.ts": "dd54d23a56cdfcb6c1eaec1efed70f09c0a92b7baa89355b24b4d385dc6a843f",
     "src/components/ExternalVideo.tsx": "a48ebf931b3c2a2aad1243c32aad2b91a417c117c1ddd423c8b0f7e6a24cce93",
     "src/components/Footer.tsx": "cd3aba5bc2d5ff813cf9dec42b308551885f809f9b3df811e9fa1d9bc7a25f2e",
-    "src/components/FooterContent.tsx": "8e721cbd514c12580317ed21e22e822a5d5e4384802fea30b3f51fc6cdf587d8",
+    "src/components/FooterContent.tsx": "2575ef82dd7eab9e60cc281dd134e0076658157d875c131a6fd6a9dd5b087755",
     "src/styles/footer.css": "fd7d547d108a5cf96d20691c6b0cd1ee3128588d52bc937ef786a3b9aaaef0ba",
-    "src/data/projectExperiences.ts": "42f68157f574d3dd696a9331d6b45f014ee564dd2968f70dd1e5a5d5f08bb84d",
+    "src/data/projectExperiences.ts": "1120c45444d81cf4dd50432da294c7a283e10c2ff3230222c78a348bd8ad8327",
     "src/components/shuffle/model.ts": "bec0220b001e1131604d95fd447bca3f7f976019b33a4c69b4db40bd7e0345a5",
-    "src/components/shuffle/shuffle.css": "3982740b3bf619f2678b92502080c13c2aaae2bef17905ac0389b48914a31e09",
-    "src/components/shuffle/ShuffleScene.tsx": "f56dc49378bcd2befe4bcba616663b649a31098cf4af895b8f766baebeabca36"
+    "src/components/shuffle/shuffle.css": "676975d68b302235c04e697971278b56fe7d26323324a8a5e3b27dc958df7e56",
+    "src/components/shuffle/ShuffleScene.tsx": "ffa62a991432411769968e2e00bc05c0f818eaea25773f911a0bf67115a6d481"
   }
 }

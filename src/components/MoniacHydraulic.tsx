@@ -1,3 +1,4 @@
+import { useInView } from '../hooks/useInView'
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 
 export type MoniacControls = {taxRate:number;govSpending:number;interestRate:number;investmentRate:number;consumerSpending:number;imports:number;exports:number}
@@ -36,6 +37,7 @@ function FaceLabel({at,lines}:{at:Point;lines:string[]}){
  return <text className="hydraulic-label" transform={`translate(${x} ${y}) rotate(30)`}>{lines.map((line,i)=><tspan key={line} x="0" dy={i?28:0}>{line}</tspan>)}</text>
 }
 export default function MoniacHydraulic({values,income,timeLeft,enabled,active,onInspect,onChange}:{values:MoniacControls;income:number;timeLeft:number;enabled:boolean;active:PolicyKey;onInspect:(key:PolicyKey)=>void;onChange:(key:PolicyKey,value:number)=>void}){
+ const [screen, visible] = useInView()
  const [enlarged,setEnlarged]=useState(false)
  const id=useId().replace(/:/g,''),drag=useRef<{id:number;key:PolicyKey;x:number;y:number;value:number}|null>(null)
  const adjust=(key:PolicyKey,value:number)=>onChange(key,Math.round(Math.max(0,Math.min(100,value))*10)/10)
@@ -55,15 +57,16 @@ export default function MoniacHydraulic({values,income,timeLeft,enabled,active,o
   const delta=event.key==='ArrowUp'||event.key==='ArrowRight'?1:event.key==='ArrowDown'||event.key==='ArrowLeft'?-1:event.key==='PageUp'?10:event.key==='PageDown'?-10:0
   if(delta||event.key==='Home'||event.key==='End'){event.preventDefault();adjust(key,event.key==='Home'?0:event.key==='End'?100:values[key]+delta)}
  }
- return <div className="moniac-isometric-screen" data-active-policy={active}>
+ return <div ref={screen} className="moniac-isometric-screen" data-active-policy={active}>
   <div className="hydraulic-view-controls"><span>Original game layout · browser rules</span><button type="button" className="glass-action" aria-pressed={enlarged} onClick={()=>setEnlarged(value=>!value)}>{enlarged?'Fit diagram':'Enlarge diagram'}</button></div><div className="hydraulic-drawing-viewport" tabIndex={enlarged?0:undefined} aria-label={enlarged?'Enlarged hydraulic diagram, scroll to inspect':undefined} data-enlarged={enlarged}><svg viewBox="0 0 960 1280" role="group" aria-label="MONIAC isometric hydraulic game" style={{'--water-gradient':`url(#${id}-water)`} as React.CSSProperties}>
    <title>MONIAC hydraulic economic game</title><desc>Six valve wheels control the labelled economic policies. Drag a wheel right or up to increase its setting, or use arrow keys. Interest is an additional browser-model control in the inspector.</desc>
-   <defs><linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#159eff"/><stop offset="1" stopColor="#21dae8"/></linearGradient></defs>
+   <defs><linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#67e9fc"/><stop offset=".16" stopColor="#19c9f0"/><stop offset="1" stopColor="#086cd0"/></linearGradient></defs>
    <g className="hydraulic-floor" aria-hidden="true">{Array.from({length:22},(_,i)=>{const n=-420+i*40;return <g key={i}><path d={`M${project([-420,n,-212])} L${project([440,n,-212])}`}/><path d={`M${project([n,-420,-212])} L${project([n,440,-212])}`}/></g>})}</g>
    <g aria-hidden="true">
     {/* Blue return loop, behind the cabinet's central hydraulic column. */}
     <g className="hydraulic-return-loop">
      <path className="return-body" d="M460 1006 L350 1070 L110 930 L110 155 L300 45 L540 185"/>
+     {enabled && visible && <path aria-hidden="true" className="moniac-flow" fill="none" stroke="#c8fbff" strokeWidth="4" strokeLinecap="round" strokeDasharray="16 44" d="M460 1006 L350 1070 L110 930 L110 155 L300 45 L540 185"/>}
      <path className="return-edge" d="M466 1019 L350 1084 L98 940 L98 148 L300 31 L550 176"/>
      <path className="return-edge" d="M454 993 L350 1056 L122 920 L122 162 L300 59 L530 194"/>
      <path className="return-edge return-seam" d="M110 930 L110 155 L300 45 L540 185 M98 148 L122 162 M300 31 L300 59 M98 940 L122 920"/>

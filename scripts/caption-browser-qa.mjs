@@ -10,8 +10,8 @@ mkdirSync(out, {recursive:true})
 const results = [], failures = []
 const routes = ['/jugalbandi','/enigma','/shuffle','/drowning','/moniac-machine','/motion/vishwa-conclave-motion','/motion/editing-motion-stories','/the-omakase']
 const seekChecks = {
-  '/Assets/captions/jugalbandi.en.vtt': [[14.6, 'we have Parth.'], [274.2, 'Keep it going for Parth.'], [278, 'That was [unclear].'], [293, 'rainstick'], [297, 'tanpura']],
-  '/Assets/captions/theme-release.en.vtt': [[21, '[unclear]'], [41, '[unclear]'], [47, 'Flap your wings'], [60, '[unclear]']],
+  '/Assets/captions/jugalbandi.en.vtt': [[14.6, 'we have Parth.'], [274.2, 'Keep it going for Parth.'], [278, 'That was Jugalbandi.'], [293, 'rainstick'], [297, 'tanpura']],
+  '/Assets/captions/theme-release.en.vtt': [[21, 'radicle to a plant'], [41, 'shroud of the leaves'], [47, 'Flap your wings'], [60, "all about man's attempt"]],
 }
 for (const [engine, width, theme] of [[chromium,1440,'light'],[chromium,390,'dark'],[webkit,1440,'dark'],[webkit,390,'light']]) {
   const browser = await engine.launch()
@@ -64,7 +64,7 @@ for (const [engine, width, theme] of [[chromium,1440,'light'],[chromium,390,'dar
         const source=page.locator('.vishwa-production-credit')
         await source.getByText('Read automatic captions',{exact:true}).click()
         await expect(source.locator('.campaign-transcript')).toContainText('Flap your wings')
-        await expect(source.locator('.campaign-transcript')).toContainText('[unclear]')
+        await expect(source.locator('.campaign-transcript')).toContainText('the shroud of the leaves')
         await expect(source.locator('.campaign-transcript')).not.toContainText('Slap your wings')
         await source.locator('.campaign-transcript').screenshot({path:`${out}/campaign-transcript-${engine.name()}-${width}-${theme}.png`})
       }

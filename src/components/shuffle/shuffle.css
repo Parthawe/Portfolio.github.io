@@ -14,7 +14,7 @@
 .shuffle-loading-board { width: 150px; height: 100px; background: #d9c9ac; border: 1px solid #b5a587; transform: skewY(-8deg); }
 .shuffle-instructions { padding: 1rem 1.25rem; display: flex; gap: 1rem; justify-content: space-between; border-top: 1px solid var(--shuffle-line); }
 .shuffle-instructions p { margin: 0; font-size: .8rem; line-height: 1.6; }
-.shuffle-readout { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.shuffle-readout { white-space: normal; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .shuffle-controls { border-top: 1px solid var(--shuffle-line); }
 .shuffle-controls summary { cursor: pointer; padding: 1rem 1.25rem; font-size: .85rem; }
 .shuffle-controls summary span { float: right; font-size: .75rem; }

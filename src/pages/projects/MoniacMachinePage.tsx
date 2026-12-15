@@ -38,7 +38,9 @@ export default function MoniacMachinePage() {
           backLabel="Back to Work"
           tags={['Creative Technology', 'Game Design']}
           title="Moniac Machine"
-          subtitle="Economic strategy game inspired by the legendary 1949 Phillips hydraulic computer"
+          heroImage="/Assets/Projects/Moniac/photos/hero-cabinet.png"
+          heroAlt="The MONIAC game cabinet with its physical controls and hydraulic display"
+          subtitle="Turn a valve on the cabinet and watch the balance shift across a virtual economy."
           info={[
             { label: 'Year', value: '2024' },
             { label: 'Role', value: 'Creator' },

@@ -1,0 +1,75 @@
+.enigma-diagram {
+  border: 1px solid var(--ink-15);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.enigma-diagram-layers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 3vw, 44px);
+  padding: clamp(16px, 4vw, 44px);
+  background: #090909;
+  color: white;
+}
+.enigma-diagram-layers figure {
+  margin: 0;
+  min-width: 0;
+}
+.enigma-diagram-layers figcaption {
+  font: 500 14px/1.4 var(--sans);
+  margin-bottom: 12px;
+}
+.enigma-diagram-layers svg {
+  width: 100%;
+  display: block;
+}
+.enigma-diagram-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 3vw, 32px);
+}
+.enigma-diagram-controls > div:first-child {
+  flex: 1 1 300px;
+  max-width: 54ch;
+}
+.enigma-diagram-controls > div > div:not(.drawing-pad) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.enigma-diagram-controls p {
+  font: 400 16px/1.5 var(--sans);
+  margin: 0 0 12px;
+}
+.enigma-diagram-controls input {
+  width: 56px;
+  min-height: 44px;
+  margin-left: 8px;
+  border: 1px solid var(--ink-30);
+  text-align: center;
+  background: var(--surface);
+  color: var(--ink);
+  font: 20px var(--sans);
+}
+.enigma-diagram-controls output {
+  display: block;
+  margin-top: 16px;
+}
+.enigma-diagram-controls .drawing-pad {
+  --pad-ink: var(--ink);
+  --pad-rule: var(--ink-30);
+}
+.enigma-diagram-controls .drawing-pad-message {
+  color: var(--ink-70);
+  margin: 8px 0 0;
+  font: 14px/1.4 var(--sans);
+}
+@media (max-width: 640px) {
+  .enigma-diagram-layers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

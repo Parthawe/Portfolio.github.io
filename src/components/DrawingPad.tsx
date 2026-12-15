@@ -4,11 +4,12 @@ import './drawing-pad.css'
 
 interface Props {
   onRecognize: (letter: string, confidence: number) => void
+  onInk?: (context: CanvasRenderingContext2D) => void
   size?: number
   appearance?: 'default' | 'world'
 }
 
-export default function DrawingPad({ onRecognize, size = 200, appearance = 'default' }: Props) {
+export default function DrawingPad({ onRecognize, onInk, size = 200, appearance = 'default' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -80,6 +81,7 @@ export default function DrawingPad({ onRecognize, size = 200, appearance = 'defa
     if (pointer.current !== null && canvas.hasPointerCapture(pointer.current)) canvas.releasePointerCapture(pointer.current)
     pointer.current = null
     canvas.getContext('2d')!.clearRect(0, 0, size, size)
+    onInk?.(canvas.getContext('2d')!)
     distance.current = 0
     setHasInk(false)
     setResult('')
@@ -112,6 +114,7 @@ export default function DrawingPad({ onRecognize, size = 200, appearance = 'defa
           drawPoint(position(e))
           pointer.current = null
           if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+          onInk?.(e.currentTarget.getContext('2d')!)
           timer.current = setTimeout(recognize, 1000)
         }}
         onPointerCancel={e => {

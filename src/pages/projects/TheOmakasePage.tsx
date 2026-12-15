@@ -1,7 +1,7 @@
 import { projectImageProps } from '../../utils/projectImage'
 import ExternalVideo from '../../components/ExternalVideo'
-import { useState } from 'react'
-import OmakaseArcade from '../../components/omakase/OmakaseArcade'
+import { lazy, Suspense, useState } from 'react'
+import ExperienceBoundary from '../../components/ExperienceBoundary'
 import { Helmet } from 'react-helmet-async'
 import Nav from '../../components/Nav'
 import Footer from '../../components/Footer'
@@ -14,8 +14,14 @@ import CsThanks from '../../components/case-study/CsThanks'
 import BottomNav from '../../components/case-study/BottomNav'
 import NextProject from '../../components/case-study/NextProject'
 
+const OmakaseArcade = lazy(() => import('../../components/omakase/OmakaseArcade'))
+
 function GameEmbed() {
-  return <CsSection id="cs-play" label="Play" title="Try The Omakase"><OmakaseArcade /></CsSection>
+  return <CsSection id="cs-play" label="Play" title="Try The Omakase">
+    <ExperienceBoundary fallback={<a href="#cs-film">Game unavailable. Watch the original cabinet in action.</a>}>
+      <Suspense fallback={<p role="status">Loading the arcade…</p>}><OmakaseArcade /></Suspense>
+    </ExperienceBoundary>
+  </CsSection>
 }
 
 export default function TheOmakasePage() {
@@ -75,6 +81,7 @@ export default function TheOmakasePage() {
         />
 
         <CsExpandPreview
+          sectionIds={['cs-play']}
           expanded={viewMode === 'full'}
           onExpand={() => handleViewModeChange('full')}
           cta="Open the build and exhibition proof"

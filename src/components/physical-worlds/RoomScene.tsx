@@ -1,3 +1,6 @@
+import { mix, sampleInk, typeLetter } from '../enigmaSignal'
+import { buildTimeTrap } from './TimeTrapModel'
+import { buildEnigma, layerTop, layerZ } from './EnigmaModel'
 import { useEffect, useRef } from 'react'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
@@ -97,34 +100,12 @@ export default function RoomScene(props: Props) {
     const plywood=mat('#f0dbc0');plywood.map=woodTexture
 
     if (props.project === 'enigma') {
-      table(3.4,3.2);black.color.set('#333333');white.color.set('#e5e5e5');hemisphere.color.set('#ffffff');hemisphere.groundColor.set('#404040');key.color.set('#ffffff');fill.color.set('#ffffff'); (root.children[0] as T.Mesh).material=black
-      const layers=[64,64,46,26], points:T.Vector3[][]=[]
-      const nodes=new T.InstancedMesh(new T.SphereGeometry(.053,14,10),new T.MeshStandardMaterial({color:'#ffffff',roughness:.6,emissive:'#ffffff',emissiveIntensity:1.8}),200)
-      materials.add(nodes.material as T.Material);(nodes.material as T.MeshStandardMaterial).onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance *= clamp((vColor - vec3(0.1)) / 0.9, vec3(0.0), vec3(1.0));\n#endif')};nodes.castShadow=true;root.add(nodes)
-      const dummy=new T.Object3D();let offset=0
-      layers.forEach((count,layer)=>{
-        const z=.6-layer*.56, top=2.14+layer*.36, rows=layer===3?3:8, cols=Math.ceil(count/rows)
-        points[layer]=[]
-        for(let i=0;i<count;i++){
-          const row=layer===3?(i<9?0:i<17?1:2):Math.floor(i/cols)
-          const col=layer===3?(row===0?i:row===1?i-9:i-17):i%cols
-          const rowCols=layer===3?(row===1?8:9):cols
-          const point=V((col-(rowCols-1)/2)*.19,top-row*.17,z)
-          points[layer].push(point);dummy.position.copy(point);dummy.updateMatrix();nodes.setMatrixAt(offset++,dummy.matrix)
-          if(layer===3){const letter=label(String.fromCharCode(65+i),.13,.09,root,point.x,point.y+.095,z+.057,'#dedede','transparent');pick(letter,0,i);const target=sphere(.071,black,root,point.x,point.y,z);target.visible=false;pick(target,0,i)}
-        }
-        for(const x of [-1.08,1.08])box(.025,top-.79,.025,black,root,x,(top+.79)/2,z)
-        rod(V(-1.08,top+.17,z),V(1.08,top+.17,z),.012,black)
-        rod(V(-1.08,.81,z),V(1.08,.81,z),.012,black)
-      })
-      const wirePoints:number[]=[]
-      for(let layer=0;layer<3;layer++)for(let i=0;i<points[layer].length;i++)for(let branch=0;branch<2;branch++){
-        const a=points[layer][i],b=points[layer+1][(i*7+branch*13)%points[layer+1].length];wirePoints.push(a.x,a.y,a.z,b.x,b.y,b.z)
-      }
-      const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(wirePoints,3))
-      const wireMaterial=new T.LineBasicMaterial({color:'#b6b6b6',transparent:true,opacity:.35});materials.add(wireMaterial);root.add(new T.LineSegments(geometry,wireMaterial))
-      const tablet=new T.Group();tablet.position.set(0,.86,1.12);tablet.rotation.x=-Math.PI*.34;root.add(tablet)
-      box(.90,.60,.035,black,tablet);box(.83,.53,.006,white,tablet,0,0,.023)
+      key.color.set('#ffffff')
+      fill.color.set('#ffffff')
+      hemisphere.color.set('#ffffff')
+      const sculpture = buildEnigma(root,textures,pick)
+      const tablet=new T.Group();tablet.position.set(0,.977,1.19);tablet.rotation.x=-Math.PI*.34;root.add(tablet)
+      box(.90,.60,.035,black,tablet);box(.72,.15,.26,black,root,0,.89,1.12);box(.83,.53,.006,white,tablet,0,0,.023)
       inkCanvas=document.createElement('canvas');inkCanvas.width=512;inkCanvas.height=326
       clearInk()
       const inkTexture=new T.CanvasTexture(inkCanvas);inkTexture.colorSpace=T.SRGBColorSpace;textures.add(inkTexture)
@@ -137,33 +118,22 @@ export default function RoomScene(props: Props) {
         const nextMode=input?.mode??'type'
         if(input&&input.clear!==inkClear){inkClear=input.clear;if(nextMode==='draw')clearInk()}
         if(nextMode==='type'&&(inkMode!=='type'||values[0]!==previous||previousInk<0)){
-          const ctx=inkContext();clearInk();ctx.fillStyle='#fff';ctx.font='bold 270px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String.fromCharCode(65+values[0]),256,174);inkVersion++
+          clearInk()
+          typeLetter(inkContext(),String.fromCharCode(65+values[0]))
+          inkVersion++
         }
         inkMode=nextMode;previous=values[0]
         if(inkVersion!==previousInk){
           previousInk=inkVersion;age=0;inkTexture.needsUpdate=true
-          // Area coverage preserves thin strokes that point-sampling an 8 × 8 image misses.
-          const pixels=inkContext().getImageData(0,0,512,326).data,coverage=new Float64Array(64),counts=new Uint16Array(64)
-          for(let y=0;y<326;y++)for(let x=0;x<512;x++){const cell=Math.floor(y*8/326)*8+Math.floor(x/64);coverage[cell]+=pixels[(y*512+x)*4]/255;counts[cell]++}
-          signals=[Array.from(coverage,(sum,i)=>Math.min(1,sum/counts[i]*5))]
+          signals=mix(sampleInk(inkContext()))
           renderer.domElement.dataset.enigmaInput=JSON.stringify(signals[0].map(n=>Math.round(n*255)))
-          for(let layer=1;layer<3;layer++)signals[layer]=points[layer].map(point=>{
-            let sum=0,weights=0
-            points[layer-1].forEach((other,i)=>{const weight=Math.exp(-Math.pow(point.x-other.x,2)*4-Math.pow(point.y-other.y+.36,2)*4);sum+=signals[layer-1][i]*weight;weights+=weight})
-            return sum/Math.max(.001,weights)
-          })
-
         }
         if(previewVersion!==inkVersion&&(elapsed-previewAt>.08||inkPointer===null)){
           previewVersion=inkVersion;previewAt=elapsed;latest.current.onInput?.(signals[0]??Array(64).fill(0))
         }
         age=latest.current.reduced?1:age+delta
-        let k=0
-        layers.forEach((count,layer)=>{for(let i=0;i<count;i++){
-          const strength=age>layer*.16?(layer===3?(i===(inkMode==='draw'?latest.current.enigma?.label:values[0])?1:0):signals[layer]?.[i]??0):0
-          nodes.setColorAt(k++,new T.Color('#515151').lerp(new T.Color('#ffffff'),strength))
-        }})
-        if(nodes.instanceColor)nodes.instanceColor.needsUpdate=true
+        tablet.visible=latest.current.focus===0 || latest.current.focus===4
+        sculpture.light(camera,latest.current.focus,signals,inkMode==='draw'?latest.current.enigma?.label??null:values[0],age)
         renderer.domElement.dataset.enigmaOutput=String(inkMode==='draw'?(latest.current.enigma?.label??''):values[0])
         renderer.domElement.dataset.enigmaStrokes=String(inkStrokes)
         display.updateWorldMatrix(true,false)
@@ -205,23 +175,8 @@ export default function RoomScene(props: Props) {
     let blackExhibits:T.Group[]|null=null
     if (props.project === 'black-hole') {
       const exhibits=[new T.Group(),new T.Group(),new T.Group()];exhibits.forEach(e=>root.add(e));blackExhibits=exhibits
-      box(3.0,.08,2.0,black,root,0,.04,0)
-      cylinder(1.1,.30,black,exhibits[0],0,.23,0)
-      for(let i=0;i<32;i++){const a=i/32*Math.PI*2;box(.026,.27,.026,black,exhibits[0],Math.sin(a)*1.12,.23,Math.cos(a)*1.12)}
-      cylinder(.018,.40,black,exhibits[0],0,.58,0);sphere(.13,black,exhibits[0],0,.91,0)
-      const clocks:T.Group[]=[],hands:T.Group[]=[],minuteHands:T.Group[]=[]
+      const trap=buildTimeTrap(exhibits[0],textures,pick)
       let referencePhase=0, adjustablePhase=0, previousTime=0, previousStep=0
-      for(let i=0;i<2;i++){
-        const c=new T.Group();c.position.set(i?.82:-.82,.62,.22);exhibits[0].add(c)
-        const face=cylinder(.17,.04,white,c);face.rotation.x=Math.PI/2
-        mesh(new T.TorusGeometry(.18,.012,8,32),silver,c,0,0,.025)
-        for(let tick=0;tick<12;tick++){const a=tick/12*Math.PI*2;box(.012,.025,.007,black,c,Math.sin(a)*.14,Math.cos(a)*.14,.027)}
-        const minute=new T.Group();c.add(minute);box(.014,.10,.006,black,minute,0,.035,.038)
-        const hand=new T.Group();c.add(hand);box(.006,.145,.006,black,hand,0,.055,.047);sphere(.014,black,c,0,0,.053)
-        if(i===1){const hitMaterial=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});materials.add(hitMaterial);const hit=sphere(.23,hitMaterial,c);hit.castShadow=false;hit.receiveShadow=false;hit.userData.dragKind='clock-distance';pick(hit,1)}
-        cylinder(.018,.12,silver,c,0,-.17,0);box(.28,.025,.20,black,c,0,-.24,0)
-        hands.push(hand);minuteHands.push(minute);clocks.push(c)
-      }
       const fabric=new T.RingGeometry(0,.80,64,24);fabric.rotateX(-Math.PI/2)
       const cloth=mat('#30332f',.95);cloth.side=T.DoubleSide
       mesh(fabric,cloth,exhibits[1],0,1.28,0)
@@ -247,12 +202,11 @@ export default function RoomScene(props: Props) {
         if(values[0]===0){referencePhase+=advance;adjustablePhase+=advance*(.15+.85*values[1]/100)}
         cells.forEach((cell,i)=>{cell.visible=i===(values[2]??0);cell.position.set(0,.1,0)})
         exhibits.forEach((e,i)=>e.visible=values[0]===i)
-        clocks[0].position.x=-.88;clocks[1].position.x=.35+values[1]/100*.50
-        hands[0].rotation.z=-referencePhase;hands[1].rotation.z=-adjustablePhase
-        minuteHands[0].rotation.z=-referencePhase/60-.6;minuteHands[1].rotation.z=-adjustablePhase/60-.6
+        trap.update(values[1],referencePhase,adjustablePhase)
         root.updateMatrixWorld(true);camera.updateMatrixWorld()
-        const point=clocks[1].getWorldPosition(new T.Vector3()).project(camera),rect=renderer.domElement.getBoundingClientRect()
+        const point=trap.movable.getWorldPosition(new T.Vector3()).project(camera),rect=renderer.domElement.getBoundingClientRect()
         renderer.domElement.dataset.timeTrap=JSON.stringify({reference:referencePhase,adjustable:adjustablePhase,rate:.15+.85*values[1]/100,distance:values[1],x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2})
+        renderer.domElement.dataset.clockTimes=renderer.domElement.dataset.timeTrap
         const depth=.08+values[1]/100*.30,pos=fabric.attributes.position
         if(depth!==previousDepth){previousDepth=depth;for(let i=0;i<pos.count;i++){const r=Math.min(1,Math.hypot(pos.getX(i),pos.getZ(i))/.8);pos.setY(i,-depth*Math.pow(1-r,2))}pos.needsUpdate=true;fabric.computeVertexNormals()}
         mass.position.y=1.28-depth+.14
@@ -270,7 +224,7 @@ export default function RoomScene(props: Props) {
       if(latest.current.values[3]&&!latest.current.reduced)studyTime+=delta
       const state=latest.current
       if(revolvingStage&&(state.values[1]>15)!==lastMechanism){lastMechanism=state.values[1]>15;lastRevision=-1}
-      if(state.dark!==lastDark){lastDark=state.dark;const lights=props.project==='enigma';scene.background=new T.Color(lights?'#111111':state.dark?'#171a1b':'#efede9');roomMaterial.color.set(state.dark?'#343d35':'#d9d3c6');wall2.color.set(state.dark?'#29332c':'#bfc4b7');floorMaterial.color.set(lights?'#181818':state.dark?(props.project==='black-hole'?'#40464b':'#272a2b'):'#e1ded8');hemisphere.intensity=lights?.55:state.dark?1.1:1.8;key.intensity=lights?1.3:state.dark?2.4:3;fill.intensity=lights?.55:props.project==='black-hole'&&state.dark?2.6:1;scene.fog=new T.Fog(scene.background as T.Color,8,30)}
+      if(state.dark!==lastDark){lastDark=state.dark;const lights=props.project==='enigma';scene.background=new T.Color(lights?'#070708':state.dark?'#171a1b':'#efede9');roomMaterial.color.set(state.dark?'#343d35':'#d9d3c6');wall2.color.set(state.dark?'#29332c':'#bfc4b7');floorMaterial.color.set(lights?'#050505':state.dark?(props.project==='black-hole'?'#40464b':'#272a2b'):'#e1ded8');hemisphere.intensity=lights?1:state.dark?1.1:1.8;key.intensity=lights?2.2:state.dark?2.4:3;fill.intensity=lights?2.4:props.project==='black-hole'&&state.dark?2.6:1;scene.fog=lights?new T.Fog(scene.background as T.Color,4,10):new T.Fog(scene.background as T.Color,8,30)}
       if(state.revision!==lastRevision){
         lastRevision=state.revision;cameraMoving=true
         target.set(0,props.project==='enigma'?1.65:props.project==='black-hole'?.8:1.1,0);destination.copy(cameras[state.cameraView])
@@ -278,29 +232,33 @@ export default function RoomScene(props: Props) {
           root.updateMatrixWorld(true)
           const bounds=blackExhibits?new T.Box3().setFromObject(blackExhibits[state.values[0]]):new T.Box3().setFromObject(root)
           if(props.project==='sea-of-salt'&&state.cameraView===1)bounds.set(V(-.65,.80,-.90),V(.65,1.60,.40))
+          if(blackExhibits && state.values[0]===0)bounds.set(V(-1.16,-.05,-.39),V(1.16,1.1,1.15))
           bounds.getCenter(target)
-          const direction=(state.cameraView===2?V(0,1,.001):state.cameraView===1?V(.16,.38,1):V(.48,.50,1)).normalize()
+          const direction=(state.cameraView===2?V(0,1,.001):state.cameraView===1?V(.16,.38,1):blackExhibits&&state.values[0]===0?V(.09,.41,1):V(.48,.50,1)).normalize()
           const vertical=T.MathUtils.degToRad(camera.fov/2),horizontal=Math.atan(Math.tan(vertical)*camera.aspect),right=V(0,1,0).cross(direction).normalize(),up=direction.clone().cross(right).normalize()
           let distance=.6
           for(const x of[bounds.min.x,bounds.max.x])for(const y of[bounds.min.y,bounds.max.y])for(const z of[bounds.min.z,bounds.max.z]){const point=V(x,y,z).sub(target),depth=point.dot(direction);distance=Math.max(distance,Math.abs(point.dot(right))/Math.tan(horizontal)+depth,Math.abs(point.dot(up))/Math.tan(vertical)+depth)}
-          controls.minDistance=.6;destination.copy(target).add(direction.multiplyScalar(distance*1.12))
+          const timeTrap=blackExhibits && state.values[0]===0 && state.cameraView===0
+          controls.minDistance=.6
+          if(timeTrap) target.set(0,.382,.24)
+          destination.copy(target).add(direction.multiplyScalar(distance*(timeTrap ? .97 : 1.12)))
         }
         if(props.project==='enigma'){
           controls.minDistance=state.focus===4?.35:state.focus>0?.8:3.4;controls.enabled=state.focus!==4&&inkPointer===null
-          const bounds=new T.Box3().setFromObject(root);bounds.min.y=Math.max(.68,bounds.min.y);bounds.getCenter(target)
-          const direction=(state.cameraView===2?V(0,1,.001):state.cameraView===1?V(.2,.18,1):V(.27,.22,1)).normalize()
           const vertical=T.MathUtils.degToRad(camera.fov/2),horizontal=Math.atan(Math.tan(vertical)*camera.aspect)
-          const right=V(0,1,0).cross(direction).normalize(),up=direction.clone().cross(right).normalize()
-          let distance=1
-          for(const x of[bounds.min.x,bounds.max.x])for(const y of[bounds.min.y,bounds.max.y])for(const z of[bounds.min.z,bounds.max.z]){const point=V(x,y,z).sub(target),depth=point.dot(direction);distance=Math.max(distance,Math.abs(point.dot(right))/Math.tan(horizontal)+depth,Math.abs(point.dot(up))/Math.tan(vertical)+depth)}
-          destination.copy(target).add(direction.multiplyScalar(distance*1.04))
+          const side=state.cameraView===0
+          target.set(0,2.06,-.1)
+          let direction=state.cameraView===2?V(0,1,.001):side?V(-1.05,.26,1):V(0,.06,1)
+          let width=side?2.12:1.27,height=side?2.05:1.95
           if(state.focus>0&&state.focus<4){
-            const layer=state.focus===1?0:state.focus===2?1:3,z=.6-layer*.56,top=2.14+layer*.36
-            target.set(0,state.focus===3?top-.17:top-.60,z)
-            const direction=V(1,.30,1).normalize(),halfWidth=1.15,halfHeight=state.focus===3?.6:1.05
-            const distance=Math.max(halfWidth/Math.tan(horizontal),halfHeight/Math.tan(vertical))
-            destination.copy(target).add(direction.multiplyScalar(distance*1.04))
+            const layer=state.focus===1?0:state.focus===2?1:3
+            target.set(0,layerTop(layer)-(layer===3?.23:layer===1?.44:.64),layerZ(layer)-(layer===1?.34:0))
+            direction=layer===1?V(-1,.35,1):V(0,.06,1)
+            width=layer===1?1.49:1.02
+            height=layer===1?1.35:layer===3?.61:.88
           }
+          if(state.cameraView===2){target.y=1.85;height=2.2}
+          destination.copy(target).add(direction.normalize().multiplyScalar(Math.max(width/Math.tan(horizontal),height/Math.tan(vertical))))
         }
         if(props.project==='enigma'&&state.focus===4&&inkSurface){
           inkSurface.updateWorldMatrix(true,false);inkSurface.getWorldPosition(target)
@@ -358,7 +316,7 @@ export default function RoomScene(props: Props) {
     const crankAngle=(event:PointerEvent)=>{crankPlane.constant=props.project==='revolving-stage'?-(.32+latest.current.values[1]/100*.9):-1.33;const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);return ray.ray.intersectPlane(crankPlane,crankPoint)?Math.atan2(crankPoint.z+(props.project==='sea-of-salt'?.25:0),crankPoint.x):null}
     const clockPlane=new T.Plane(V(0,1,0),-.62),clockPoint=new T.Vector3()
     const clockX=(event:PointerEvent)=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);return ray.ray.intersectPlane(clockPlane,clockPoint)?clockPoint.x:null}
-    const tabletHit=(event:PointerEvent)=>{if(!inkSurface)return null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObject(inkSurface)[0]?.uv??null}
+    const tabletHit=(event:PointerEvent)=>{if(!inkSurface||!inkSurface.parent?.visible)return null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObject(inkSurface)[0]?.uv??null}
     const finishInk=(event:PointerEvent)=>{if(inkPointer!==event.pointerId)return false;const cancelled=event.type!=='pointerup';if(cancelled&&inkSnapshot){inkContext().putImageData(inkSnapshot,0,0);inkVersion++}else inkStrokes++;inkPointer=null;inkLast=null;inkSnapshot=null;latest.current.onInk?.(inkStrokes);controls.enabled=!(props.project==='enigma'&&latest.current.focus===4);if(renderer.domElement.hasPointerCapture(event.pointerId))renderer.domElement.releasePointerCapture(event.pointerId);activity?.wake();return true}
     const down=(event:PointerEvent)=>{if(inkPointer!==null){event.stopImmediatePropagation();return}if(event.button!==0||drag)return;
       const uv=tabletHit(event)
@@ -371,7 +329,7 @@ export default function RoomScene(props: Props) {
     renderer.domElement.addEventListener('pointerdown',down,true);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up,true);renderer.domElement.addEventListener('pointercancel',up,true);renderer.domElement.addEventListener('lostpointercapture',up,true)
     const lost=(event:Event)=>{event.preventDefault();activity?.dispose();latest.current.onFail()};renderer.domElement.addEventListener('webglcontextlost',lost)
     cleanup=()=>{disposed=true;window.removeEventListener('blur',blur);wake.current=null;activity?.dispose();resizeObserver.disconnect();controls.dispose();renderer.domElement.removeEventListener('pointerdown',down,true);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up,true);renderer.domElement.removeEventListener('pointercancel',up,true);renderer.domElement.removeEventListener('lostpointercapture',up,true);renderer.domElement.removeEventListener('webglcontextlost',lost)
-      const geometries=new Set<T.BufferGeometry>();scene.traverse(object=>{if(object instanceof T.Mesh||object instanceof T.LineSegments){geometries.add(object.geometry);const ms=Array.isArray(object.material)?object.material:[object.material];ms.forEach(m=>materials.add(m))}});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());renderer.dispose();renderer.domElement.remove()}
+      const geometries=new Set<T.BufferGeometry>();scene.traverse(object=>{if(object instanceof T.InstancedMesh)object.dispose();if(object instanceof T.Mesh||object instanceof T.LineSegments){geometries.add(object.geometry);const ms=Array.isArray(object.material)?object.material:[object.material];ms.forEach(m=>materials.add(m))}});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());renderer.dispose();renderer.domElement.remove()}
     }
     void setup().catch(() => { cleanup?.(); if (!controller.signal.aborted) latest.current.onFail() })
     return () => { controller.abort(); cleanup?.() }

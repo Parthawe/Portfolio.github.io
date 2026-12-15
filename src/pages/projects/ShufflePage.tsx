@@ -60,6 +60,18 @@ export default function ShufflePage() {
           />
         </CsMediaSpotlight>
 
+        {/* Interactive demo */}
+        <CsSection id="cs-interactive" label="Interactive" title="Redistribute Your Time">
+          <CsBody>
+            <p className="cs-caption">Browser interpretation of the coupled faders. The film shows the original motorized hardware.</p>
+            <p>Drag a slider to explore the relationships in this browser model. The weights are illustrative design choices, not measured relationships between student habits and outcomes.</p>
+          </CsBody>
+          <div className="project-content-block--roomy">
+            <ShuffleInteractive />
+            <p><Link to="/shuffle/simulation">Open the 3D simulation</Link></p>
+          </div>
+        </CsSection>
+
         <CsExpandPreview
           cta="Open the physical build proof"
           note="Product photos, interaction shots, hardware details, process, and exhibition notes."
@@ -73,18 +85,6 @@ export default function ShufflePage() {
             </div>
           </div>
         </section>
-
-        {/* Interactive demo */}
-        <CsSection id="cs-interactive" label="Interactive" title="Redistribute Your Time">
-          <CsBody>
-            <p className="cs-caption">Browser interpretation of the coupled faders. The film shows the original motorized hardware.</p>
-            <p>Drag a slider to explore the relationships in this browser model. The weights are illustrative design choices, not measured relationships between student habits and outcomes.</p>
-          </CsBody>
-          <div className="project-content-block--roomy">
-            <ShuffleInteractive />
-            <p><Link to="/shuffle/simulation">Open the 3D simulation</Link></p>
-          </div>
-        </CsSection>
 
         <CsSection title="What one slider changes">
           <CsBody>

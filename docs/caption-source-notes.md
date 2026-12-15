@@ -30,3 +30,9 @@ The [caption audit](reviews/caption-source-check/README.md) maps the 14 rendered
 - The remaining music/ambience descriptions are unchanged. The fresh small-model pass found no sustained intelligible narration in those eight tracks. Three music-only campaign passes returned the isolated token “You”; it was rejected as insufficient speech evidence. Automatic speech recognition, including a no-speech result, is not proof that every background voice has been captured.
 
 All tracks remain labelled automatic. No caption has been promoted to human-reviewed status, and the rendered QA warning is intentionally retained. The original recordings, original `project-film-sources.json` provenance record, Shuffle player/captions, and production/unfinished footer sources remain unchanged. Raw camera audio and an authoritative written narration script were not available in this checkout.
+
+## December 2026 playback check
+
+A second listening pass on the local recordings identified “That was Jugalbandi” at 04:36 and three phrases in the theme narration at 00:21, 00:41 and 01:00. “Radicle” is an interpretation of the plant reference. The visible transcript follows the timed captions. Independent human verification is pending.
+
+The protected file list retains all fourteen checks. Six interface hashes were refreshed for the current Shuffle presentation, footer and project registry. The original film, caption and player hashes in that list remain unchanged. The October review documents the earlier version.

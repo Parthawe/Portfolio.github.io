@@ -37,6 +37,7 @@ for(const [engine,width,theme,motion] of [[chromium,1440,'light','no-preference'
   await expect(launch).toBeFocused()
   width<600?await launch.tap():await launch.click()
   await expect(field).toHaveValue('Draft preserved')
+  await panel.getByText('Browse this page',{exact:true}).click()
   await panel.getByRole('button',{name:'Back to top ↑',exact:true}).click()
   await expect(panel).toBeVisible()
   const box=await panel.boundingBox()

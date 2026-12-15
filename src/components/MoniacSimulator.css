@@ -126,3 +126,9 @@
 .moniac-step-scroll { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
 .moniac-step-scroll:focus-visible { outline:2px solid var(--moniac-ink); outline-offset:2px; }
 .moniac-step-scroll .moniac-step-results { min-width:350px; }
+
+.moniac-water polygon.hydraulic-top { fill: #83eeff; stroke: #dcfcff; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .moniac-flow { animation: moniac-circulation 1.2s linear infinite; }
+}
+@keyframes moniac-circulation { to { stroke-dashoffset: -60; } }

@@ -145,3 +145,13 @@ body.site-tools-open .portfolio-chat-cursor { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-chat-panel *, .portfolio-chat-cursor { scroll-behavior: auto; transition: none; animation: none; }
 }
+
+/* Keep the touch launcher in the gap between the mobile navigation controls. */
+@media (max-width: 600px) {
+  body:has(.nav) .portfolio-chat-cursor {
+    left: 50%;
+    transform: translateX(-50%);
+    top: max(var(--chrome-block), calc(var(--ruler-block-offset, 0px) + .75rem));
+    bottom: auto;
+  }
+}

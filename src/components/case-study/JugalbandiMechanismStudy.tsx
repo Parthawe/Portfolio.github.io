@@ -11,9 +11,9 @@ const studies = [
 ] as const
 export default function JugalbandiMechanismStudy(){
  const [selected,setSelected]=useState(0),study=studies[selected]
- useEffect(()=>{const follow=()=>{if(location.hash==='#cs-harp-story')setSelected(2)};follow();addEventListener('hashchange',follow);return()=>removeEventListener('hashchange',follow)},[])
+ useEffect(()=>{const follow=()=>{const index=studies.findIndex(item=>location.hash===`#cs-${item.id}-story`);if(index>=0)setSelected(index)};follow();addEventListener('hashchange',follow);return()=>removeEventListener('hashchange',follow)},[])
  return <div className="mechanism-evidence">
-  <div className="mechanism-evidence__choices" role="group" aria-label="Choose a documented instrument">{studies.map((item,i)=><button className="glass-action" key={item.id} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{item.name}<small>{item.pair}</small></button>)}</div>
+  <div className="mechanism-evidence__choices" role="group" aria-label="Choose a documented instrument">{studies.map((item,i)=><button id={`cs-${item.id}-story`} style={{scrollMarginTop:96}} className="glass-action" key={item.id} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{item.name}<small>{item.pair}</small></button>)}</div>
   <figure className="service-evidence"><EvidenceImage key={study.id} src={`/Assets/Projects/Jugalbandi/Photos/${study.photo}`} alt={`Original annotated ${study.name} construction photograph`} /><figcaption aria-live="polite"><DecisionNote decision={study} /></figcaption></figure>
   {experiencePreviewsEnabled&&<div key={study.id} data-mechanism-study={study.id}><DeferredStory project={study.id}/></div>}
  </div>

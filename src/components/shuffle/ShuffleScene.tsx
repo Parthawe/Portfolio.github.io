@@ -304,7 +304,11 @@ export default function ShuffleScene(props: Props) {
       for (const item of caps) {
         const target = (latest.current.values[item.key] / 100 - .5) * TRAVEL
         if (Math.abs(item.cap.position.x - target) > .0001) { dirty = true; renderer.shadowMap.needsUpdate = true }
-        item.cap.position.x = latest.current.reduced || drag === item ? target : THREE.MathUtils.damp(item.cap.position.x, target, 12, delta)
+        // Limit motor travel while keeping the grabbed cap under the pointer.
+        const x = item.cap.position.x
+        const step = TRAVEL * delta * 1.8
+        item.cap.position.x = latest.current.reduced || drag === item ? target
+          : x + THREE.MathUtils.clamp(THREE.MathUtils.damp(x, target, 12, delta) - x, -step, step)
         item.hit.position.x = item.cap.position.x
       }
       controls.update()

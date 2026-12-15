@@ -1,0 +1,179 @@
+.bh-study,
+.bh-relief {
+  font: 400 16px/1.55 var(--sans);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.bh-study p,
+.bh-relief p {
+  margin: 12px 0 0;
+  color: var(--ink-70);
+}
+.bh-clock,
+.bh-sky,
+.bh-fabric {
+  width: 100%;
+  aspect-ratio: 2/1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  position: relative;
+  background: #06070b;
+}
+.bh-clock {
+  background: #edeae6;
+  max-height: 60vh;
+}
+.bh-clock img,
+.bh-study canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bh-sky {
+  cursor: crosshair;
+  touch-action: none;
+}
+.bh-sky span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: white;
+  font: 24px var(--sans);
+  pointer-events: none;
+}
+.bh-tools,
+.bh-tools label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.bh-tools {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink-15);
+  font-size: 15px;
+}
+.bh-tools label {
+  flex: 1 1 260px;
+}
+.bh-tools label > input {
+  flex: 1 1 110px;
+}
+.bh-tools button,
+.bh-relief button {
+  min-height: 44px;
+}
+.bh-relief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+}
+.bh-relief canvas {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: #35373b;
+  box-shadow: 0 6px 0 #161618;
+}
+.bh-relief .glass-segments {
+  display: inline-flex;
+}
+@media (max-width: 680px) {
+  .bh-relief {
+    grid-template-columns: 1fr;
+  }
+  .bh-clock,
+  .bh-fabric,
+  .bh-sky {
+    aspect-ratio: 1.24;
+  }
+  .bh-tools label {
+    flex-basis: 100%;
+  }
+  .bh-tools {
+    gap: 8px;
+  }
+}
+.bh-fabric {
+  aspect-ratio: 8/4.7;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(ellipse at top, #26303d, #07090c 80%);
+}
+.bh-fabric:active {
+  cursor: grabbing;
+}
+.bh-fabric svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bh-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.bh-bridge {
+  display: block;
+  width: 100%;
+  background: #050910;
+  fill: none;
+  stroke-width: 0.45;
+  border-radius: var(--radius-lg);
+}
+.bh-ticks {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.bh-ticks > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+}
+.bh-ticks > div > div {
+  background: var(--ink-08);
+}
+.bh-ticks > div > div > div {
+  height: 18px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 1%);
+  background-size: 100%;
+}
+.bh-ticks > div:last-child {
+  color: #b27230;
+}
+.bh-relief canvas {
+  box-shadow: none;
+  background: #050910;
+}
+.bh-relief p {
+  margin-bottom: 18px;
+}
+.project-main--black-hole .cs-section-content:has(.black-hole-interactive) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.project-main--black-hole .black-hole-interactive {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.project-main--black-hole .cs-section-content:has(.black-hole-interactive) figure {
+  margin: 0;
+  min-width: 0;
+}
+.project-main--black-hole .cs-section-content:has(.black-hole-interactive) figure img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+@media (max-width: 760px) {
+  .project-main--black-hole .cs-section-content:has(.black-hole-interactive) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.bh-ticks > div > div {
+  mask-image: repeating-linear-gradient(90deg, black 0 .44%, transparent .44% 1%);
+}
+.bh-ticks > div > div > div {background:currentColor}
+@media(max-width:600px){.bh-ticks > div {grid-template-columns:1fr;gap:4px}}
