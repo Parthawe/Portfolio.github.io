@@ -5,7 +5,7 @@ import { useThemeMode } from '../../hooks/useThemeMode'
 import { articles, groups, guideHash, projectCategories, resolveGuide, type GuideGroup } from './content'
 import GuideExample from './Examples'
 import ComponentPreview from './ComponentPreview'
-import { KickoffArtwork, KickoffExample } from './Kickoff'
+import { KickoffExample } from './Kickoff'
 import { componentEntries, componentReferencePath, familySources } from './componentCatalog'
 import ProjectStandard, { standardVersion } from './ProjectStandard'
 import { standardPath, starterCssPath } from './standardContent'
@@ -52,12 +52,6 @@ const featuredTopics = {
 type FeaturedTopic = keyof typeof featuredTopics
 const startCards: FeaturedTopic[] = ['start-project', 'foundations', 'review-release']
 const exampleCards: FeaturedTopic[] = ['components', 'patterns', 'projects']
-
-function Artwork({ icon }: { icon?: string }) {
-  return <span className="gd-card-art" aria-hidden="true">
-    <span className="gd-card-icon"><Icon name={icon || 'file'} /></span>
-  </span>
-}
 
 function GuideHeader({ isOverview, hash }: { isOverview: boolean; hash: string }) {
   const library = useRef<HTMLDetailsElement>(null)
@@ -112,8 +106,8 @@ function Contents({ topic, items, current, className }: { topic: string; items: 
   </nav>
 }
 
-function TopicIllustration({ topic }: { topic: FeaturedTopic }) {
-  switch (topic) {
+function TopicIllustration({ topic }: { topic: GuideGroup['article'] }) {
+  switch (topic.id) {
     case 'start-project':
       return <span className="gd-sketch gd-sketch-flow">
         {['Person', 'Journey', 'Prototype', 'Evidence'].map(step => <span key={step}>{step}</span>)}
@@ -138,24 +132,61 @@ function TopicIllustration({ topic }: { topic: FeaturedTopic }) {
         <span><Icon name="file" />Review</span><Icon name="arrow" />
         <span><Icon name="activity" />History</span>
       </span>
+    case 'portfolio':
+      return <span className="gd-sketch gd-sketch-journey">
+        <span><Icon name="layout" />Home</span>
+        <span><Icon name="layers" />Work</span>
+        <span><Icon name="book" />Case study</span>
+      </span>
+    case 'library':
+      return <span className="gd-sketch gd-sketch-checklist">
+        <span><Icon name="controls" />Playground</span>
+        <span><Icon name="file" />Starter ZIP</span>
+        <span><Icon name="book" />Codex skill</span>
+      </span>
+    case 'brand':
+      return <span className="gd-sketch gd-sketch-brand">
+        <strong>D</strong><span><b>Design for Studio</b><span className="gd-sketch-swatches"><i /><i /><i /></span></span>
+      </span>
     case 'projects':
       return <span className="gd-sketch gd-sketch-project">
         <img src="/Assets/Projects/SaidOverDinner/cover-wide.webp" alt="" width="160" height="90" loading="lazy" />
         <span><b>Said Over Dinner</b><i /><i /></span>
       </span>
+    default: {
+      if (topic.cover) return <span className="gd-guide-cover">
+        <Icon name={topic.icon || 'file'} />
+        <img src={topic.cover} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true }} />
+      </span>
+      const labels = topic.sections.find(section => section.id === 'states')?.checks
+        ?? topic.sections.filter(section => section.id !== 'resources').map(section => section.title)
+      return <span className="gd-sketch gd-sketch-topic">
+        <span className="gd-sketch-topic-icon"><Icon name={topic.icon || 'file'} /></span>
+        <span className="gd-sketch-topic-labels">{labels.slice(0, 3).map(label => <span key={label}>{label}</span>)}</span>
+      </span>
+    }
   }
 }
 
-function LandingTopicCard({ topic, featured }: { topic: GuideGroup['article']; featured?: FeaturedTopic }) {
+function TopicArtwork({ topic }: { topic: GuideGroup['article'] }) {
+  return <span className="gd-topic-illustration" data-topic={topic.id} data-cover={topic.cover ? '' : undefined} aria-hidden="true">
+    <TopicIllustration topic={topic} />
+  </span>
+}
+
+function TopicCard({ topic, featured, section, nested }: {
+  topic: GuideGroup['article']
+  featured?: FeaturedTopic
+  section?: string
+  nested?: boolean
+}) {
   const id = `gd-card-${featured ? 'featured-' : ''}${topic.id}`
+  const Heading = nested ? 'h4' : 'h3'
   return <li>
-    <a className="gd-topic-card" href={guideHash(topic.id)} aria-labelledby={id + '-title'} aria-describedby={id + '-summary'}>
-      {featured && <span className="gd-topic-illustration" data-topic={featured} aria-hidden="true">
-        <TopicIllustration topic={featured} />
-      </span>}
+    <a className="gd-topic-card" href={guideHash(topic.id, section)} aria-labelledby={id + '-title'} aria-describedby={id + '-summary'}>
+      <TopicArtwork topic={topic} />
       <div className="gd-topic-card-body">
-        {!featured && <span className="gd-topic-card-icon"><Icon name={topic.icon || 'file'} /></span>}
-        <h3 id={id + '-title'}>{topic.title}</h3>
+        <Heading id={id + '-title'}>{topic.title}</Heading>
         <span className="gd-topic-card-arrow"><Icon name="arrow" /></span>
         <p id={id + '-summary'}>{featured ? featuredTopics[featured] : topic.intro}</p>
       </div>
@@ -165,7 +196,7 @@ function LandingTopicCard({ topic, featured }: { topic: GuideGroup['article']; f
 
 function LandingCards({ cards }: { cards: FeaturedTopic[] }) {
   return <ul className="gd-cards">
-    {cards.map(id => <LandingTopicCard topic={articles.get(id)!} featured={id} key={id} />)}
+    {cards.map(id => <TopicCard topic={articles.get(id)!} featured={id} key={id} />)}
   </ul>
 }
 
@@ -222,9 +253,9 @@ function ComponentIndex({ group }: { group: GuideGroup }) {
       <input type="search" aria-label="Search component library" placeholder="Search components, states, or source files" value={query} onChange={event => setQuery(event.target.value)} />
     </label>
     <p role="status">{matches.length ? matches.length === 1 ? '1 component family' : `${matches.length} component families` : 'No matching families.'} {entries.length ? `· ${entries.length} individual ${entries.length === 1 ? 'component' : 'components'}` : ''}</p>
-    <div className="gd-topic-list"><ul>{matches.map(child => (
-      <li key={child.id}><a href={guideHash(child.id, 'preview')}><strong>{child.title}</strong><Icon name="chevron" /><span>{child.intro}</span></a></li>
-    ))}</ul></div>
+    <ul className="gd-article-cards">{matches.map(child => (
+      <TopicCard key={child.id} topic={child} section="preview" />
+    ))}</ul>
     {entries.length > 0 && <details className="gd-component-directory" open={term ? true : undefined}>
       <summary>Browse {entries.length} individual {entries.length === 1 ? 'component' : 'components'}</summary>
       <div className="gd-topic-list"><ul>{entries.map(entry => (
@@ -236,11 +267,11 @@ function ComponentIndex({ group }: { group: GuideGroup }) {
 
 function TopicList({ group }: { group: GuideGroup }) {
   const categories = group.article.id === 'projects' ? [...new Set(projectCategories.values())] : [null]
-  return categories.map(category => <div className="gd-topic-list" key={category || 'topics'}>
+  return categories.map(category => <div className="gd-topic-category" key={category || 'topics'}>
     {category && <h3>{category}</h3>}
-    <ul>
+    <ul className="gd-article-cards">
       {group.children.filter(child => !category || projectCategories.get(child.id) === category).map(child => (
-        <li key={child.id}><a href={guideHash(child.id)}><strong>{child.title}</strong><Icon name="chevron" /><span>{child.intro}</span></a></li>
+        <TopicCard key={child.id} topic={child} nested={Boolean(category)} />
       ))}
     </ul>
   </div>)
@@ -372,7 +403,7 @@ export default function GuidelinesPage() {
         <section id="all-topics">
           <h2>All topics</h2>
           <ul className="gd-all-topics">
-            {groups.map(({ article }) => <LandingTopicCard topic={article} key={article.id} />)}
+            {groups.map(({ article }) => <TopicCard topic={article} key={article.id} />)}
           </ul>
         </section>
       </main> : <div className="gd-width gd-columns">
@@ -401,7 +432,7 @@ export default function GuidelinesPage() {
               <li><a href={standardPath}>Read the plain-text standard</a></li>
               <li><a href={starterCssPath} download>Download web tokens</a></li>
             </ul>}
-            {article.id === 'start-project' ? <KickoffArtwork /> : <Artwork icon={article.icon} />}
+            <TopicArtwork topic={article} />
           </header>
           <Contents className="gd-inline-contents" topic={article.id} items={article.sections} current={readingSection} />
           {article.sections.map(item => <section key={item.id} id={item.id} tabIndex={-1} data-current={readingSection === item.id || undefined}>

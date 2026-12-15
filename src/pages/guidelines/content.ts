@@ -17,7 +17,7 @@ export type GuideSection = {
   componentEntries?: ComponentEntry[]
   demo?: 'mentra' | 'raahi' | 'jugalbandi' | 'evidence'
 }
-type GuideArticle = { id: string; title: string; intro: string; sections: GuideSection[]; icon?: string }
+type GuideArticle = { id: string; title: string; intro: string; sections: GuideSection[]; icon?: string; cover?: string }
 export type GuideGroup = { article: GuideArticle; children: GuideArticle[] }
 
 export function guideHash(topic?: string, section?: string) {
@@ -79,16 +79,18 @@ export const projectArticles = visibleProjects.flatMap(project => {
   const guide = projectGuides[project.slug]
   if (!guide) return []
   const demo = (['mentra', 'raahi-project', 'jugalbandi'] as const).find(id => project.slug === id)
-  return [article(`project-${project.slug}`, project.name, guide.context, 'file',
+  const requestAccess = isRequestAccessProject(project)
+  const cover = requestAccess ? project.access?.publicPreviewImage : project.cover16x9 || project.image
+  return [{ ...article(`project-${project.slug}`, project.name, guide.context, 'file',
     section('design-decision', 'Design decision', guide.decision),
     section('public-evidence', 'Public evidence', guide.evidence, {
-      links: [{ label: isRequestAccessProject(project) ? 'Open the public glimpse' : 'Open the case study and credits', to: `/${project.slug}/` }],
+      links: [{ label: requestAccess ? 'Open the public glimpse' : 'Open the case study and credits', to: `/${project.slug}/` }],
     }),
     ...(demo ? [section('example', 'Interactive example', 'Illustrative scenario based on the design principle.', {
       demo: demo === 'raahi-project' ? 'raahi' as const : demo,
     })] : []),
     section('review', 'Review the design', guide.review),
-  )]
+  ), cover }]
 })
 
 export const projectCategories = new Map(visibleProjects.map(project => [
