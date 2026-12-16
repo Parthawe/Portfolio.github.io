@@ -269,7 +269,7 @@ function TopicList({ group }: { group: GuideGroup }) {
   const categories = group.article.id === 'projects' ? [...new Set(projectCategories.values())] : [null]
   return categories.map(category => <div className="gd-topic-category" key={category || 'topics'}>
     {category && <h3>{category}</h3>}
-    <ul className="gd-article-cards">
+    <ul className={category ? 'gd-article-cards gd-project-cards' : 'gd-article-cards'}>
       {group.children.filter(child => !category || projectCategories.get(child.id) === category).map(child => (
         <TopicCard key={child.id} topic={child} nested={Boolean(category)} />
       ))}
