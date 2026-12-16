@@ -316,7 +316,6 @@ export const groups: GuideGroup[] = [
         { label: 'Read the plain-text component reference', to: componentReferencePath },
       ] },
       { id: 'resources', title: 'Design references', links: [
-        { label: 'NALEJ guidelines template', to: 'https://parthawe.github.io/nalej-design-guidelines/#guidelines/workbench' },
         { label: 'Apple Human Interface Guidelines', to: 'https://developer.apple.com/design/human-interface-guidelines' },
       ] },
     ),
