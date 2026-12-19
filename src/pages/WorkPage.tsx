@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react'
+import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, useSearchParams } from 'react-router-dom'
 import { experiencePreviewsEnabled } from '../utils/experiencePreview'
@@ -22,6 +22,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 import '../styles/work-page.css'
 
 const filters = CATEGORIES
+const WorkConnections = lazy(() => import('./work/WorkConnections'))
 const WORK_FILTER_EVENT = 'folio:set-work-filter'
 
 interface WorkFilterEventDetail {
@@ -507,6 +508,10 @@ export default function WorkPage() {
                 </nav>
               ) : null}
             </header>
+
+            {searchParams.get('connections') === '1' && (
+              <Suspense fallback={null}><WorkConnections /></Suspense>
+            )}
 
             {viewMode === 'editorial' ? (
               <>
