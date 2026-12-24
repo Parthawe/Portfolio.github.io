@@ -309,3 +309,8 @@
 }
 
 .mit-study-card .mit-next > summary:hover { color: var(--ink-70); }
+
+.mit-groups .mit-study-reflection:not(.mit-kicker) {
+  margin-top: var(--space-3);
+  color: var(--ink);
+}
