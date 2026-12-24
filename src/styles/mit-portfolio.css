@@ -282,7 +282,7 @@
 .mit-photo-study[open] summary span:last-child::before { content: '− '; }
 .mit-photo-study > img { display: block; width: 100%; height: auto; aspect-ratio: auto; margin-top: var(--space-3); }
 
-.mit-groups .mit-research-note {
+.mit-portfolio .mit-groups .mit-research-note {
   max-width: 39ch;
   margin: 0 0 var(--space-5);
   color: var(--ink);
