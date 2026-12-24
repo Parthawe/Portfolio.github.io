@@ -114,7 +114,7 @@
 
 @media (min-width: 901px) {
   .ch--crypto.ch--mit:has(.ch-3d--side) .ch-copy { padding-right: 43%; }
-  .ch--mit.ch--landing { min-height: clamp(36rem, calc(100svh - var(--nav-h) - 11.5rem), 47.5rem); }
+  .ch--mit.ch--landing { min-height: clamp(36rem, calc(100svh - var(--nav-h) - 15rem), 44rem); }
 }
 
 @media (max-width: 540px) {
@@ -167,7 +167,7 @@
 .mit-study-cover img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: inherit;
   background: var(--ink-08);
@@ -281,3 +281,31 @@
 .mit-photo-study summary span:last-child::before { content: '+ '; }
 .mit-photo-study[open] summary span:last-child::before { content: '− '; }
 .mit-photo-study > img { display: block; width: 100%; height: auto; aspect-ratio: auto; margin-top: var(--space-3); }
+
+.mit-groups .mit-research-note {
+  max-width: 39ch;
+  margin: 0 0 var(--space-5);
+  color: var(--ink);
+  font: 400 clamp(1.35rem, 2.8vw, 2.2rem)/1.22 var(--serif);
+  text-wrap: pretty;
+}
+
+.mit-study-card {
+  border-radius: var(--radius-lg);
+}
+
+.mit-study-cover { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+
+.mit-study-body { padding: clamp(16px, 2.1vw, 24px); }
+
+.mit-study-card .mit-next > summary:focus-visible,
+.mit-study-cover:focus-visible {
+  outline: 2px solid var(--select-blue);
+  outline-offset: 3px;
+}
+
+.mit-study-card .mit-next > summary {
+  color: var(--ink);
+}
+
+.mit-study-card .mit-next > summary:hover { color: var(--ink-70); }
