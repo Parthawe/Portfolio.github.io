@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import mitPortfolio from '../data/mitPortfolio.json'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import ExperienceBoundary from '../components/ExperienceBoundary'
 import ProjectCard from '../components/ProjectCard'
 import MitProjectArchive from './MitProjectArchive'
 import '../styles/landing.css'
@@ -12,6 +13,12 @@ import '../styles/crypto.css'
 import '../styles/mit-portfolio.css'
 
 const CategoryAsciiArtifact = lazy(() => import('../components/CategoryAsciiArtifact'))
+
+const enigmaLayers = [
+  { name: 'Input', description: 'The shape of an A lights up on the first layer.' },
+  { name: 'Middle', description: 'The next layer combines signals from those lights.' },
+  { name: 'Output', description: 'One light represents the letter the network recognized.' },
+]
 
 type MitProject = {
   name: string
@@ -180,6 +187,39 @@ function SupportingList({ label, title, items }: { label: string, title?: string
 
 export default function MitPortfolioPage() {
   const { main, rememberPosition } = useMitNavigation()
+  const [traceStep, setTraceStep] = useState(-1)
+  const [sculptureReady, setSculptureReady] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const lastLayer = enigmaLayers.length - 1
+  const layer = enigmaLayers[traceStep]
+
+  useEffect(() => {
+    if (!playing || !sculptureReady || traceStep >= lastLayer) return
+    const timer = window.setTimeout(() => {
+      setTraceStep(traceStep + 1)
+      if (traceStep + 1 === lastLayer) setPlaying(false)
+    }, 1350)
+    return () => window.clearTimeout(timer)
+  }, [playing, sculptureReady, traceStep, lastLayer])
+
+  const handleSculptureReady = useCallback((ready: boolean) => {
+    setSculptureReady(ready)
+    if (!ready) setPlaying(false)
+  }, [])
+
+  function advanceTrace() {
+    if (playing) {
+      setPlaying(false)
+      setTraceStep(lastLayer)
+      return
+    }
+    if (traceStep >= 0 && traceStep < lastLayer) {
+      setTraceStep(traceStep + 1)
+      return
+    }
+    setTraceStep(0)
+    setPlaying(sculptureReady && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }
 
   return (
     <>
@@ -198,6 +238,19 @@ export default function MitPortfolioPage() {
                 <Link to={groups[0].projects[0].to} className="ch-work-link mit-mobile-feature">
                   Watch Enigma <span aria-hidden="true">↗</span>
                 </Link>
+                <div className="mit-trace" id="enigma-trace">
+                  <button type="button" className="ch-work-link mit-trace__button" onClick={advanceTrace} aria-controls="enigma-trace-caption">
+                    <span aria-hidden="true">{playing ? '↠' : '▷'}</span>
+                    {playing ? 'Show result' : traceStep === lastLayer ? 'Trace A again' : layer ? 'Next layer' : 'Trace the letter A'}
+                  </button>
+                  <div className="mit-trace__caption" id="enigma-trace-caption" role="status" aria-atomic="true">
+                    <span className="mit-trace__stage">
+                      {layer ? `${traceStep + 1}/${enigmaLayers.length} · ${layer.name}` : 'Illustrated trace'}
+                      {layer && !sculptureReady && ' · Still preview'}
+                    </span>
+                    <span>{layer?.description ?? 'Follow one letter through three layers of light.'}</span>
+                  </div>
+                </div>
                 <ul className="crypto-hero-tags" aria-label="Areas of work">
                   <li>Creative coding</li>
                   <li>Physical models</li>
@@ -206,9 +259,11 @@ export default function MitPortfolioPage() {
               </div>
             </div>
             <div className="ch-3d ch-3d--side">
-              <Suspense fallback={<img className="mit-hero-fallback" src={mitPortfolio.image} alt="" />}>
-                <CategoryAsciiArtifact slug="mit" fallbackImage={mitPortfolio.image} />
-              </Suspense>
+              <ExperienceBoundary fallback={<img className="mit-hero-fallback" src={mitPortfolio.image} alt="" />}>
+                <Suspense fallback={<img className="mit-hero-fallback" src={mitPortfolio.image} alt="" />}>
+                  <CategoryAsciiArtifact slug="mit" fallbackImage={mitPortfolio.image} traceStep={traceStep} onReadyChange={handleSculptureReady} />
+                </Suspense>
+              </ExperienceBoundary>
             </div>
             <div className="ch-hero-footer">
               <div className="mit-hero-actions">

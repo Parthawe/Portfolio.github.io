@@ -6,15 +6,31 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { createAsciiModel, modelNames } from './asciiCategoryModels'
 import '../styles/ascii-hero-image.css'
 
-type Props = { src?: string; className: string; model?: string; motionEnabled?: boolean }
+type Props = {
+  src?: string
+  className: string
+  model?: string
+  motionEnabled?: boolean
+  traceStep?: number
+  onReadyChange?: (ready: boolean) => void
+}
 
 /** Shared interactive category sculpture rendered with the Three.js ASCII addon. */
-export default function AsciiHeroImage({ src, className, model: defaultModel = 'knot', motionEnabled = true }: Props) {
+export default function AsciiHeroImage({ src, className, model: defaultModel = 'knot', motionEnabled = true, traceStep, onReadyChange }: Props) {
   const host = useRef<HTMLSpanElement>(null)
   const [ready, setReady] = useState(false)
   const pausedRef = useRef(false)
+  const currentTraceStep = useRef(traceStep ?? -1)
+  const updateTrace = useRef<(step: number) => void>(undefined)
+  const traceEnabled = traceStep !== undefined
+  useEffect(() => {
+    currentTraceStep.current = traceStep ?? -1
+    updateTrace.current?.(currentTraceStep.current)
+  }, [traceStep])
+  useEffect(() => onReadyChange?.(ready), [ready, onReadyChange])
+
   const requestedModel = new URLSearchParams(window.location.search).get('model')
-  const model = requestedModel && modelNames[requestedModel] ? requestedModel : defaultModel
+  const model = !traceEnabled && requestedModel && modelNames[requestedModel] ? requestedModel : defaultModel
   useEffect(() => {
     const element = host.current
     if (!element) return
@@ -44,6 +60,29 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
     const mesh = createAsciiModel(model, material)
     mesh.rotation.set(.3, -.3, model === 'knot' ? -.3 : 0)
     scene.add(mesh)
+    const geometry = (mesh.children[0] as THREE.Mesh | undefined)?.geometry
+    const layer = geometry?.getAttribute('traceStage')
+    const light = geometry?.getAttribute('traceLight')
+    const colors = geometry?.getAttribute('color')
+    if (traceEnabled && layer && light && colors) {
+      const original = Float32Array.from(colors.array)
+      const active = new THREE.Color(0x32aafa)
+      updateTrace.current = step => {
+        for (let i = 0; i < colors.count; i++) {
+          const current = layer.getX(i) === step
+          const highlighted = step >= 0 && current && light.getX(i) === 1
+          const brightness = step < 0 ? 1 : current ? .85 : .28
+          const start = i * 3
+          colors.setXYZ(i, highlighted ? active.r : original[start] * brightness,
+            highlighted ? active.g : original[start + 1] * brightness,
+            highlighted ? active.b : original[start + 2] * brightness)
+        }
+        colors.needsUpdate = true
+        dirty = true
+        activity?.wake()
+      }
+      updateTrace.current(currentTraceStep.current)
+    }
     scene.add(new THREE.AmbientLight(0xffffff, .3))
     const key = new THREE.DirectionalLight(0xffffff, 1.8)
     key.position.set(-3, 4, 5)
@@ -66,6 +105,7 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
       const height = element.clientHeight
       if (!width || !height) return
       camera.aspect = width / height
+      if (traceEnabled) camera.zoom = width < 260 ? 1.35 : 1
       camera.updateProjectionMatrix()
       sizeEffect(width, height)
       dirty = true
@@ -85,12 +125,24 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
       mesh.rotation[axis] += ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -.18 : .18
       dirty = true
     }
+    const loseContext = (event: Event) => {
+      event.preventDefault()
+      setReady(false)
+    }
+    const restoreContext = () => {
+      dirty = true
+      activity?.wake()
+    }
+    if (traceEnabled) {
+      renderer.domElement.addEventListener('webglcontextlost', loseContext)
+      renderer.domElement.addEventListener('webglcontextrestored', restoreContext)
+    }
     element.addEventListener('keydown', onKey)
     activity = createSceneActivity(element, delta => {
-      controls.autoRotate = motionEnabled && !reducedMotion.matches && !pausedRef.current && !dragging
+      controls.autoRotate = motionEnabled && currentTraceStep.current < 0 && !reducedMotion.matches && !pausedRef.current && !dragging
       controls.enableDamping = !pausedRef.current && !reducedMotion.matches
       if (!pausedRef.current && !reducedMotion.matches) controls.update(delta)
-      if (!dirty && !controls.autoRotate) return
+      if (renderer.getContext().isContextLost() || (!dirty && !controls.autoRotate)) return
       effect.render(scene, camera)
       dirty = false
       setReady(true)
@@ -99,13 +151,16 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
       activity?.dispose()
       resize.disconnect()
       controls.dispose()
+      updateTrace.current = undefined
+      renderer.domElement.removeEventListener('webglcontextlost', loseContext)
+      renderer.domElement.removeEventListener('webglcontextrestored', restoreContext)
       element.removeEventListener('keydown', onKey)
       mesh.traverse(object => { if (object instanceof THREE.Mesh) object.geometry.dispose() })
       material.dispose()
       renderer.dispose()
       effect.domElement.remove()
     }
-  }, [model, motionEnabled])
+  }, [model, motionEnabled, traceEnabled])
   const showingFallback = Boolean(src) && !ready
   return <span ref={host} className={`${className} ascii-hero-image`} data-ascii-ready={ready} tabIndex={showingFallback ? undefined : 0}
     role="group" aria-label={showingFallback ? 'Sculpture preview' : `Interactive ASCII ${modelNames[model]}. Drag or use arrow keys to rotate. Press Space to pause or resume.`}>

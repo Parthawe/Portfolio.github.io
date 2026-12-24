@@ -20,11 +20,18 @@ export function createAsciiModel(model: string, material: THREE.Material) {
   const group = new THREE.Group()
   const palette = [0x126bc0, 0x16a690, 0xb89126].map(color => new THREE.Color(color))
   let part = 0
+  let traceStage = -1
+  let traceLight = 0
   const add = (geometry: THREE.BufferGeometry, position = [0, 0, 0], rotation = [0, 0, 0]) => {
     const colors = new Float32Array(geometry.getAttribute('position').count * 3)
     const color = palette[part++ % palette.length]
     for (let i = 0; i < colors.length; i += 3) color.toArray(colors, i)
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+    if (model === 'enigma') {
+      const count = geometry.getAttribute('position').count
+      geometry.setAttribute('traceStage', new THREE.BufferAttribute(new Float32Array(count).fill(traceStage), 1))
+      geometry.setAttribute('traceLight', new THREE.BufferAttribute(new Float32Array(count).fill(traceLight), 1))
+    }
     const mesh = new THREE.Mesh(geometry, material)
     mesh.position.set(...position as [number, number, number])
     mesh.rotation.set(...rotation as [number, number, number])
@@ -103,7 +110,9 @@ export function createAsciiModel(model: string, material: THREE.Material) {
       { x: 0, y: .02, height: .79, depth: .52, rows: 4, columns: 3 },
       { x: .73, y: .53, height: .63, depth: .4, rows: 3, columns: 2 },
     ]
-    for (const { x, y, height, depth, rows, columns } of layers) {
+    const letterA = ['0110', '1001', '1111', '1001', '1001']
+    for (const [index, { x, y, height, depth, rows, columns }] of layers.entries()) {
+      traceStage = index
       const bottom = y - height / 2
       const top = y + height / 2
       const near = -depth / 2
@@ -114,11 +123,17 @@ export function createAsciiModel(model: string, material: THREE.Material) {
         const level = bottom + height * (row + 1) / (rows + 1)
         strut([x, level, near], [x, level, far], .013)
         for (let column = 0; column < columns; column++) {
-          bead([x, level, near + depth * (column + 1) / (columns + 1)], .055)
+          // The input shows A, the middle shows one example activation pattern,
+          // and the output highlights one light. This is a simplified illustration.
+          traceLight = Number(index === 0 ? letterA[rows - row - 1][column] === '1'
+            : index === 1 ? (row + column) % 3 !== 0 : row === 1 && column === 0)
+          bead([x, level, near + depth * (column + 1) / (columns + 1)], .062)
+          traceLight = 0
         }
       }
     }
     for (let i = 0; i < layers.length - 1; i++) {
+      traceStage = i + 1
       const from = layers[i]
       const to = layers[i + 1]
       for (const side of [-1, 1]) {
@@ -247,7 +262,7 @@ export function createAsciiModel(model: string, material: THREE.Material) {
     const geometry = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone()
     geometry.applyMatrix4(object.matrixWorld)
     for (const key of Object.keys(geometry.attributes)) {
-      if (!['position', 'normal', 'color'].includes(key)) geometry.deleteAttribute(key)
+      if (!['position', 'normal', 'color', 'traceStage', 'traceLight'].includes(key)) geometry.deleteAttribute(key)
     }
     parts.push(geometry)
     object.geometry.dispose()
