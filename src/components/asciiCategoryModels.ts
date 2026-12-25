@@ -134,6 +134,7 @@ export function createAsciiModel(model: string, material: THREE.Material) {
     }
     for (let i = 0; i < layers.length - 1; i++) {
       traceStage = i + 1
+      traceLight = 1
       const from = layers[i]
       const to = layers[i + 1]
       for (const side of [-1, 1]) {

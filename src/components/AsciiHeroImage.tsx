@@ -66,16 +66,21 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
     const colors = geometry?.getAttribute('color')
     if (traceEnabled && layer && light && colors) {
       const original = Float32Array.from(colors.array)
-      const active = new THREE.Color(0x32aafa)
+      const active = new THREE.Color(0x50caff)
+      const followed = new THREE.Color(0x207fb4)
+      const inactive = new THREE.Color(0x34383f)
       updateTrace.current = step => {
         for (let i = 0; i < colors.count; i++) {
-          const current = layer.getX(i) === step
-          const highlighted = step >= 0 && current && light.getX(i) === 1
-          const brightness = step < 0 ? 1 : current ? .85 : .28
+          const stage = layer.getX(i)
+          const signal = light.getX(i) > 0
           const start = i * 3
-          colors.setXYZ(i, highlighted ? active.r : original[start] * brightness,
-            highlighted ? active.g : original[start + 1] * brightness,
-            highlighted ? active.b : original[start + 2] * brightness)
+          if (step < 0) {
+            colors.setXYZ(i, original[start], original[start + 1], original[start + 2])
+            continue
+          }
+          const color = signal && stage === step ? active
+            : signal && stage < step ? followed : inactive
+          colors.setXYZ(i, color.r, color.g, color.b)
         }
         colors.needsUpdate = true
         dirty = true
@@ -105,7 +110,7 @@ export default function AsciiHeroImage({ src, className, model: defaultModel = '
       const height = element.clientHeight
       if (!width || !height) return
       camera.aspect = width / height
-      if (traceEnabled) camera.zoom = width < 260 ? 1.35 : 1
+      if (traceEnabled) camera.zoom = 1.32
       camera.updateProjectionMatrix()
       sizeEffect(width, height)
       dirty = true
