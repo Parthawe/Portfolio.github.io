@@ -398,3 +398,16 @@
   color: var(--ink);
   font-weight: 600;
 }
+
+@media (max-width: 768px) {
+  .mit-trace {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding: var(--space-4);
+  }
+
+  .mit-trace__caption {
+    min-height: 3.75rem;
+    max-width: 42ch;
+  }
+}
