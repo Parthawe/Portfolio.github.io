@@ -238,11 +238,6 @@ export default function MitPortfolioPage() {
                 <Link to={groups[0].projects[0].to} className="ch-work-link mit-mobile-feature">
                   Watch Enigma <span aria-hidden="true">↗</span>
                 </Link>
-                <ul className="crypto-hero-tags" aria-label="Areas of work">
-                  <li>Creative coding</li>
-                  <li>Physical models</li>
-                  <li>Teaching</li>
-                </ul>
               </div>
             </div>
             <div className="mit-sculpture">
@@ -267,6 +262,11 @@ export default function MitPortfolioPage() {
                 </div>
               </div>
             </div>
+            <ul className="crypto-hero-tags" aria-label="Areas of work">
+              <li>Creative coding</li>
+              <li>Physical models</li>
+              <li>Teaching</li>
+            </ul>
             <div className="ch-hero-footer">
               <div className="mit-hero-actions">
                 <Link to="#lp-work" className="ch-work-link figma-hover">

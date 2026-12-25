@@ -345,9 +345,29 @@
   touch-action: pan-y !important;
 }
 
+@media (width > 768px) {
+  .ch--mit.ch--landing {
+    grid-template-rows: min-content 1fr auto;
+    row-gap: 0;
+  }
+
+  .ch--mit .mit-sculpture {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .ch--mit .crypto-hero-tags {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ch--mit .ch-hero-footer { margin-top: clamp(1rem, 3vw, 2.5rem); }
+}
+
 @media (max-width: 768px) {
   .ch--mit.ch--landing { grid-template-columns: minmax(0, 1fr); }
   .mit-sculpture__stage { aspect-ratio: 1.4; }
+  .ch--mit .crypto-hero-tags { margin-block: 0; }
 }
 
 .mit-trace {
